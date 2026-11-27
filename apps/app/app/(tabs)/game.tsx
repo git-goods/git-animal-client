@@ -1,6 +1,6 @@
 import { Image, Pressable, ScrollView, Text, View, type ImageSourcePropType } from 'react-native';
 import { colors } from '@gitanimals/ui-tailwind/theme';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShopBackground } from '../../src/shop/ShopArt';
@@ -19,8 +19,6 @@ export default function Game() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  // 퀴즈를 만들고 돌아오면 서버 메시지를 스낵바로 보여 준다
-  const { notice } = useLocalSearchParams<{ notice?: string }>();
 
   return (
     <View className="flex-1">
@@ -63,7 +61,7 @@ export default function Game() {
           />
         </View>
       </ScrollView>
-      <Snackbar message={notice} bottom={TAB_BAR_HEIGHT + insets.bottom + 16} />
+      <Snackbar bottom={TAB_BAR_HEIGHT + insets.bottom + 16} />
     </View>
   );
 }
@@ -83,7 +81,7 @@ function GameMenuCard({
 }) {
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={onPress ? 'button' : undefined}
       disabled={!onPress}
       onPress={onPress}
       className="flex-row items-center"

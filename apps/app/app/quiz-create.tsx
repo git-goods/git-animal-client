@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { createQuiz, type CreateQuizRequest } from '@gitanimals/api';
 import { userQueries } from '@gitanimals/react-query';
 import { colors } from '@gitanimals/ui-tailwind/theme';
@@ -7,13 +7,14 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { BottomDim } from '../src/ui/BottomDim';
+import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
 import { CanaryButton } from '../src/ui/CanaryButton';
 import { sans } from '../src/ui/sans';
+import { ScreenHeader } from '../src/ui/ScreenHeader';
+import { showSnackbar } from '../src/ui/Snackbar';
 
 const BG = colors.gray['050'];
 const MAX_LENGTH = 1000;
-const BOTTOM_SPACE = 160;
 
 // 피그마 Radio-button: 고르면 밝은 면 + 테두리, 아니면 어두운 면에 흐린 글자
 function Choices<T extends string>({ options, value, onChange }: { options: { label: string; value: T }[]; value: T; onChange: (v: T) => void }) {
@@ -83,7 +84,8 @@ export default function QuizCreate() {
         return;
       }
       void queryClient.invalidateQueries({ queryKey: userQueries.userKey() });
-      router.dismissTo({ pathname: '/game', params: { notice: res.message } });
+      showSnackbar(res.message);
+      router.back();
     } catch {
       Alert.alert(t('common.load_failed'));
     } finally {
@@ -93,14 +95,9 @@ export default function QuizCreate() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: BG, paddingTop: insets.top }}>
-      <View className="items-center justify-center" style={{ height: 44 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} onPress={() => router.back()} style={{ position: 'absolute', left: 16 }} hitSlop={10}>
-          <Image source={require('../assets/ui/chevron-left.png')} style={{ width: 24, height: 24 }} />
-        </Pressable>
-        <Text style={[sans(18, 1.2, true), { color: colors.white }]}>{t('quiz.create-quiz-card-title')}</Text>
-      </View>
+      <ScreenHeader title={t('quiz.create-quiz-card-title')} />
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 24, paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_SPACE + insets.bottom }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 24, paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_BAR_HEIGHT + insets.bottom }}>
         <Field title={t('quiz.difficulty-level')}>
           <Choices
             value={level}
@@ -153,15 +150,14 @@ export default function QuizCreate() {
         </Field>
       </ScrollView>
 
-      <BottomDim />
-      <View pointerEvents="box-none" className="absolute inset-x-0 bottom-0" style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: insets.bottom + 8 }}>
+      <BottomBar>
         <CanaryButton
           label={t('quiz.create-quiz-button')}
           className="h-10 px-4"
           disabled={saving || problem.trim().length === 0}
           onPress={() => void submit()}
         />
-      </View>
+      </BottomBar>
     </View>
   );
 }

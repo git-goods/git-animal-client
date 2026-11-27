@@ -13,8 +13,9 @@ import { PET_SIZE } from '../src/home/WanderingPet';
 import { HOME_PET_MAX, personaImageUrl, pickHomePets } from '../src/home/pickHomePets';
 import { toggleSelection } from '../src/home/toggleSelection';
 import { PixelSprite } from '../src/ui/pixel';
-import { BottomDim } from '../src/ui/BottomDim';
+import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
 import { CanaryButton } from '../src/ui/CanaryButton';
+import { ScreenHeader } from '../src/ui/ScreenHeader';
 import { sans } from '../src/ui/sans';
 
 const PREVIEW_HEIGHT = 220;
@@ -104,18 +105,13 @@ export default function SelectPet() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: BG, paddingTop: insets.top }}>
-      <View style={{ height: 44, justifyContent: 'center', alignItems: 'center' }}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} onPress={() => router.back()} style={{ position: 'absolute', left: 16 }} hitSlop={10}>
-          <Image source={require('../assets/ui/chevron-left.png')} style={{ width: 24, height: 24 }} />
-        </Pressable>
-        <Text style={[sans(18, 1.2, true), { color: colors.white }]}>{t('selectPet.title')}</Text>
-      </View>
+      <ScreenHeader title={t('selectPet.title')} />
       <FlatList
         data={all}
         keyExtractor={(p) => p.id}
         numColumns={4}
         columnWrapperStyle={{ gap: GAP }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 160, gap: GAP }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_BAR_HEIGHT, gap: GAP }}
         ListHeaderComponent={
           <View style={{ gap: 24, marginBottom: 12 - GAP }}>
             <View style={{ gap: 12 }}>
@@ -138,10 +134,9 @@ export default function SelectPet() {
           <PetCell persona={item} size={cell} selected={selected.has(item.id)} onToggle={toggle} />
         )}
       />
-      <BottomDim />
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 8, paddingBottom: insets.bottom + 8 }}>
+      <BottomBar>
         <CanaryButton label={t('selectPet.save')} className="h-10 px-4" disabled={!changed || saving} onPress={() => void save()} />
-      </View>
+      </BottomBar>
     </View>
   );
 }
