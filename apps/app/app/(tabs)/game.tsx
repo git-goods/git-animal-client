@@ -6,11 +6,16 @@ import { ShopBackground } from '../../src/shop/ShopArt';
 import { sans } from '../../src/ui/sans';
 import { TAB_BAR_HEIGHT } from '../../src/ui/TabBar';
 
+// 각 게임 카드의 보상 포인트. 설명 문구와 배지에 같이 쓴다
+const POINT = { createQuiz: 5000, solveQuiz: 32000, matchingCard: 1000 } as const;
+
+// 웹에서 가져온 문구는 i18next 보간 대신 [point] 자리표시를 쓴다
+const fillPoint = (text: string, point: number) => text.replace('[point]', String(point));
+
 // 피그마 943:29011 Game. 하늘·도시 배경은 상점과 같다
 export default function Game() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const fill = (text: string, point: number) => text.replace('[point]', String(point));
 
   return (
     <View className="flex-1">
@@ -32,23 +37,23 @@ export default function Game() {
 
         {/* ponytail: 카드는 아직 누를 곳이 없다. 퀴즈 만들기·풀기 화면이 붙을 때 onPress 를 단다 */}
         <View style={{ gap: 8 }}>
-          <GameCard
+          <GameMenuCard
             icon={require('../../assets/game/create-quiz.png')}
             title={t('quiz.create-quiz-card-title')}
-            description={fill(t('quiz.create-quiz-card-description'), 5000)}
-            badge="5000P"
+            description={fillPoint(t('quiz.create-quiz-card-description'), POINT.createQuiz)}
+            badge={`${POINT.createQuiz}P`}
           />
-          <GameCard
+          <GameMenuCard
             icon={require('../../assets/game/solve-quiz.png')}
             title={t('quiz.solve-quiz-card-title.not-started')}
-            description={fill(t('quiz.solve-quiz-card-description.not-started'), 32000)}
-            badge={fill(t('quiz.solve-quiz-card-point.not-started'), 32000)}
+            description={fillPoint(t('quiz.solve-quiz-card-description.not-started'), POINT.solveQuiz)}
+            badge={fillPoint(t('quiz.solve-quiz-card-point.not-started'), POINT.solveQuiz)}
           />
-          <GameCard
+          <GameMenuCard
             icon={require('../../assets/game/matching-card.png')}
             title={t('game.matching-card-title')}
             description={t('game.matching-card-description')}
-            badge="1000P"
+            badge={`${POINT.matchingCard}P`}
           />
         </View>
       </ScrollView>
@@ -56,7 +61,7 @@ export default function Game() {
   );
 }
 
-function GameCard({ icon, title, description, badge }: { icon: ImageSourcePropType; title: string; description: string; badge: string }) {
+function GameMenuCard({ icon, title, description, badge }: { icon: ImageSourcePropType; title: string; description: string; badge: string }) {
   return (
     <View
       className="flex-row items-center"
