@@ -310,10 +310,10 @@ function AnswerButton({ value, on, disabled, onPress }: { value: Answer; on: boo
       <Canvas pointerEvents="none" style={StyleSheet.absoluteFill}>
         {on ? (
           <Rect x={0} y={0} width={width} height={76}>
-            {/* 피그마 943:32764 */}
+            {/* 피그마 943:32764, 167.5×76 에서 153.67deg */}
             <LinearGradient
-              start={vec(0, 0)}
-              end={vec(width, 76)}
+              start={vec(width / 2 - 31.6, -25.8)}
+              end={vec(width / 2 + 31.6, 101.8)}
               colors={['rgba(255, 253, 201, 0.8)', 'rgba(150, 230, 216, 0.8)', 'rgba(125, 171, 241, 0.8)']}
               positions={[0.02192, 0.49239, 0.98207]}
             />
