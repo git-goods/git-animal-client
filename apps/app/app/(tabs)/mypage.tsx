@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { Alert, FlatList, Image, Pressable, Text, View } from 'react-native';
+import { Alert, FlatList, Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { userQueries } from '@gitanimals/react-query';
@@ -17,11 +17,11 @@ import { sans } from '../../src/ui/sans';
 import { TAB_BAR_HEIGHT } from '../../src/ui/TabBar';
 
 const SELL_PRICE = 100;
-const CELL = 52;
+const COLUMNS = 6;
 const GAP = 4;
 
 // 피그마 banner-pet-select: 고르면 밝은 면 + 테두리
-const PetCell = memo(function PetCell({ persona, selected, onPress }: { persona: Persona; selected: boolean; onPress: (id: string) => void }) {
+const PetCell = memo(function PetCell({ persona, selected, size, onPress }: { persona: Persona; selected: boolean; size: number; onPress: (id: string) => void }) {
   return (
     <Pressable
       accessibilityRole="radio"
@@ -30,15 +30,15 @@ const PetCell = memo(function PetCell({ persona, selected, onPress }: { persona:
       onPress={() => onPress(persona.id)}
       className="items-center justify-center overflow-hidden"
       style={{
-        width: CELL,
-        height: CELL,
+        width: size,
+        height: size,
         borderRadius: 8,
         backgroundColor: selected ? colors['white-alpha']['25'] : colors['white-alpha']['10'],
         borderWidth: selected ? 1 : 0,
         borderColor: colors['white-alpha']['50'],
       }}
     >
-      <PixelSprite source={personaImageUrl(persona.type)} maxWidth={CELL} maxHeight={CELL} scale={fitScale} />
+      <PixelSprite source={personaImageUrl(persona.type)} maxWidth={size} maxHeight={size} scale={fitScale} />
     </Pressable>
   );
 });
@@ -48,6 +48,8 @@ export default function MyPage() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const cell = (width - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
   const queryClient = useQueryClient();
   const user = useQuery(userQueries.userOptions());
   const username = user.data?.username ?? '';
@@ -90,7 +92,7 @@ export default function MyPage() {
       <FlatList
         data={list}
         keyExtractor={(p) => p.id}
-        numColumns={6}
+        numColumns={COLUMNS}
         columnWrapperStyle={{ gap: GAP }}
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: TAB_BAR_HEIGHT + insets.bottom + 16, gap: GAP }}
         ListHeaderComponent={
@@ -118,7 +120,7 @@ export default function MyPage() {
             <Text style={[sans(15, 1.5, true), { color: colors.white }]}>{t('mypage.petsList')}</Text>
           </View>
         }
-        renderItem={({ item }) => <PetCell persona={item} selected={item.id === current?.id} onPress={setSelectedId} />}
+        renderItem={({ item }) => <PetCell persona={item} selected={item.id === current?.id} size={cell} onPress={setSelectedId} />}
       />
       <ConfirmDialog
         visible={selling}
