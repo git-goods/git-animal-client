@@ -1,7 +1,7 @@
 import { Modal, Pressable, Text, View } from 'react-native';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 import { useTranslation } from 'react-i18next';
-import { CanaryButton } from '../ui/CanaryButton';
+import { Button } from '../ui/Button';
 import { sans } from '../ui/sans';
 
 type Props = { visible: boolean; price: number; busy: boolean; onCancel: () => void; onSell: () => void };
@@ -15,8 +15,8 @@ export function SellDialog({ visible, price, busy, onCancel, onSell }: Props) {
         <Pressable style={{ width: 300, gap: 20, padding: 24, borderRadius: 16, backgroundColor: colors.gray['150'] }}>
           <Text style={[sans(20, 1.2), { color: colors['white-alpha']['90'] }]}>{t('mypage.sellConfirm', { price })}</Text>
           <View className="flex-row" style={{ gap: 8 }}>
-            <CanaryButton tone="white" label={t('common.cancel')} onPress={onCancel} className="h-8 flex-1" />
-            <CanaryButton label={t('mypage.sellAction')} onPress={onSell} disabled={busy} className="h-8 flex-1" />
+            <Button variant="secondary" size="small" fill label={t('common.cancel')} onPress={onCancel} />
+            <Button size="small" fill label={t('mypage.sellAction')} onPress={onSell} disabled={busy} />
           </View>
         </Pressable>
       </Pressable>

@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { personaImageUrl } from '../../src/home/pickHomePets';
 import { SellDialog } from '../../src/mypage/SellDialog';
 import { cardTier, TIER_LABEL } from '../../src/shop/cardTier';
-import { CanaryButton } from '../../src/ui/CanaryButton';
+import { Button } from '../../src/ui/Button';
 import { PixelSprite } from '../../src/ui/pixel';
 import { fitScale } from '../../src/ui/pixel/scale';
 import { sans } from '../../src/ui/sans';
@@ -106,9 +106,9 @@ export default function MyPage() {
                   </View>
                 </View>
                 <View className="flex-row" style={{ gap: 8 }}>
-                  <CanaryButton tone="white" label={t('mypage.sell', { price: SELL_PRICE })} onPress={() => setSelling(true)} className="h-8 min-w-20 px-5" />
+                  <Button variant="secondary" size="small" label={t('mypage.sell', { price: SELL_PRICE })} onPress={() => setSelling(true)} />
                   {/* ponytail: 레벨 합치기는 #446 에서 연결 */}
-                  <CanaryButton tone="white" label={t('mypage.merge')} onPress={() => {}} disabled className="h-8 min-w-20 px-5" />
+                  <Button variant="secondary" size="small" label={t('mypage.merge')} onPress={() => {}} disabled />
                 </View>
               </View>
             )}
