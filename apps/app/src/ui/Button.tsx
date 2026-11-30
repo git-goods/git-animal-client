@@ -7,6 +7,8 @@ import { sans } from './sans';
 const FACES = {
   primary: { face: 'bg-brand-canary', pressed: 'bg-[#eae78a]', top: 'bg-[#fdfed2]', pressedTop: 'bg-[#c4c382]', bottom: 'bg-[#c4c382]' },
   secondary: { face: 'bg-white', pressed: 'bg-gray-900', top: 'bg-[#d2dcfe]', pressedTop: 'bg-[#c4c382]', bottom: 'bg-[#a1a1b1]' },
+  // 피그마 위험 버튼은 canary 띠가 남은 실수라 흰 50%·검정 25% 를 겹친다. 눌림은 위 띠만 어두워진다
+  danger: { face: 'bg-warning-red', pressed: 'bg-warning-red', top: 'bg-white-alpha-50', pressedTop: 'bg-black-alpha-25', bottom: 'bg-black-alpha-25' },
 };
 
 // floating 은 피그마에서 좌우 16·위아래 8 여백을 품지만, 여백은 놓는 화면이 준다
