@@ -45,6 +45,7 @@ function AuthStack() {
         <Stack.Screen name="settings" />
         <Stack.Screen name="terms" />
         <Stack.Screen name="merge" />
+        <Stack.Screen name="quiz-create" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signedOut'}>
         <Stack.Screen name="(auth)" />

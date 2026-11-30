@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { personaImageUrl } from '../src/home/pickHomePets';
 import { mergedLevel, type MergeSort, sortPersonas } from '../src/mypage/mergeLevel';
 import { AppBar } from '../src/ui/AppBar';
-import { BottomDim } from '../src/ui/BottomDim';
+import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
 import { Button } from '../src/ui/Button';
 import { PetCell } from '../src/ui/PetCell';
 import { PixelSprite } from '../src/ui/pixel';
@@ -104,7 +104,7 @@ export default function Merge() {
         keyExtractor={(p) => p.id}
         numColumns={4}
         columnWrapperStyle={{ gap: GAP }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 160, gap: GAP }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_BAR_HEIGHT, gap: GAP }}
         ListHeaderComponent={
           <View style={{ gap: 40, marginBottom: 16 - GAP }}>
             <Text style={[sans(15, 1.5), { color: colors['white-alpha']['50'] }]}>{t('mypage.mergeHint')}</Text>
@@ -136,15 +136,14 @@ export default function Merge() {
           />
         )}
       />
-      <BottomDim width={width} color={BG} />
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 8, paddingBottom: insets.bottom + 8 }}>
+      <BottomBar>
         <Button
           size="floating"
           label={t('mypage.mergeAction')}
           disabled={!target || !material || merge.isPending}
           onPress={() => material && merge.mutate(material)}
         />
-      </View>
+      </BottomBar>
     </View>
   );
 }

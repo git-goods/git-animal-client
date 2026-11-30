@@ -11,7 +11,7 @@ import { PetStage } from '../src/home/PetStage';
 import { HOME_PET_MAX, pickHomePets } from '../src/home/pickHomePets';
 import { toggleSelection } from '../src/home/toggleSelection';
 import { AppBar } from '../src/ui/AppBar';
-import { BottomDim } from '../src/ui/BottomDim';
+import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
 import { Button } from '../src/ui/Button';
 import { PetCell } from '../src/ui/PetCell';
 import { sans } from '../src/ui/sans';
@@ -68,7 +68,7 @@ export default function SelectPet() {
         keyExtractor={(p) => p.id}
         numColumns={4}
         columnWrapperStyle={{ gap: GAP }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 160, gap: GAP }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_BAR_HEIGHT, gap: GAP }}
         ListHeaderComponent={
           <View style={{ gap: 24, marginBottom: 12 - GAP }}>
             <View style={{ gap: 12 }}>
@@ -91,10 +91,9 @@ export default function SelectPet() {
           <PetCell persona={item} size={cell} selected={selected.has(item.id)} onToggle={toggle} />
         )}
       />
-      <BottomDim width={width} color={BG} />
-      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 8, paddingBottom: insets.bottom + 8 }}>
+      <BottomBar>
         <Button size="floating" label={t('selectPet.save')} disabled={!changed || saving} onPress={() => void save()} />
-      </View>
+      </BottomBar>
     </View>
   );
 }
