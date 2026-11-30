@@ -273,5 +273,10 @@
     "grade": "등급",
     "asc": "오름차순",
     "desc": "내림차순"
+  },
+  "game": {
+    "description": "게임에 참여하고 포인트를 모아보세요!",
+    "matching-card-title": "카드 짝맞추기",
+    "matching-card-description": "카드를 뒤집어 같은 동물을 찾고 포인트를 모아보세요!"
   }
 }

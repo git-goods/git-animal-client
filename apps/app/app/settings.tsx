@@ -45,7 +45,7 @@ export default function Settings() {
         visible={dialog === 'logout'}
         message={t('settings.logoutConfirmShort')}
         confirmLabel={t('settings.logout')}
-        tone="red"
+        variant="danger"
         onCancel={() => setDialog(null)}
         onConfirm={() => {
           setDialog(null);
@@ -56,7 +56,7 @@ export default function Settings() {
         visible={dialog === 'delete'}
         message={t('settings.deleteConfirm')}
         confirmLabel={t('settings.delete')}
-        tone="red"
+        variant="danger"
         onCancel={() => setDialog(null)}
         onConfirm={() => {
           setDialog(null);

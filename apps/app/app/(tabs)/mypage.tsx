@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { personaImageUrl } from '../../src/home/pickHomePets';
 import { cardTier, TIER_LABEL } from '../../src/shop/cardTier';
-import { CanaryButton } from '../../src/ui/CanaryButton';
+import { Button } from '../../src/ui/Button';
 import { ConfirmDialog } from '../../src/ui/ConfirmDialog';
 import { PixelSprite } from '../../src/ui/pixel';
 import { fitScale } from '../../src/ui/pixel/scale';
@@ -109,12 +109,12 @@ export default function MyPage() {
                   </View>
                 </View>
                 <View className="flex-row" style={{ gap: 8 }}>
-                  <CanaryButton tone="white" label={t('mypage.sell', { price: SELL_PRICE })} onPress={() => setSelling(true)} className="h-8 min-w-20 px-5" />
-                  <CanaryButton
-                    tone="white"
+                  <Button variant="secondary" size="small" label={t('mypage.sell', { price: SELL_PRICE })} onPress={() => setSelling(true)} />
+                  <Button
+                    variant="secondary"
+                    size="small"
                     label={t('mypage.merge')}
                     onPress={() => router.push({ pathname: '/merge', params: { id: current.id } })}
-                    className="h-8 min-w-20 px-5"
                   />
                 </View>
               </View>

@@ -11,7 +11,7 @@ import { personaImageUrl } from '../src/home/pickHomePets';
 import { mergedLevel, type MergeSort, sortPersonas } from '../src/mypage/mergeLevel';
 import { AppBar } from '../src/ui/AppBar';
 import { BottomDim } from '../src/ui/BottomDim';
-import { CanaryButton } from '../src/ui/CanaryButton';
+import { Button } from '../src/ui/Button';
 import { PetCell } from '../src/ui/PetCell';
 import { PixelSprite } from '../src/ui/pixel';
 import { fitScale } from '../src/ui/pixel/scale';
@@ -138,9 +138,9 @@ export default function Merge() {
       />
       <BottomDim width={width} color={BG} />
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 8, paddingBottom: insets.bottom + 8 }}>
-        <CanaryButton
+        <Button
+          size="floating"
           label={t('mypage.mergeAction')}
-          className="h-10 px-4"
           disabled={!target || !material || merge.isPending}
           onPress={() => material && merge.mutate(material)}
         />

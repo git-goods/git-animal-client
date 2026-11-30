@@ -12,7 +12,7 @@ import { HOME_PET_MAX, pickHomePets } from '../src/home/pickHomePets';
 import { toggleSelection } from '../src/home/toggleSelection';
 import { AppBar } from '../src/ui/AppBar';
 import { BottomDim } from '../src/ui/BottomDim';
-import { CanaryButton } from '../src/ui/CanaryButton';
+import { Button } from '../src/ui/Button';
 import { PetCell } from '../src/ui/PetCell';
 import { sans } from '../src/ui/sans';
 
@@ -93,7 +93,7 @@ export default function SelectPet() {
       />
       <BottomDim width={width} color={BG} />
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 8, paddingBottom: insets.bottom + 8 }}>
-        <CanaryButton label={t('selectPet.save')} className="h-10 px-4" disabled={!changed || saving} onPress={() => void save()} />
+        <Button size="floating" label={t('selectPet.save')} disabled={!changed || saving} onPress={() => void save()} />
       </View>
     </View>
   );
