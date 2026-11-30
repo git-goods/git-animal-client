@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { quizLocale } from '../src/game/quiz';
 import { AppBar } from '../src/ui/AppBar';
 import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
 import { Button } from '../src/ui/Button';
@@ -77,7 +78,7 @@ export default function QuizCreate() {
         category,
         problem: problem.trim(),
         expectedAnswer: answer,
-        locale: i18n.language === 'ko' ? 'ko_KR' : 'en_US',
+        locale: quizLocale(i18n.language),
       });
       if (res.result !== 'SUCCESS') {
         Alert.alert(res.message);

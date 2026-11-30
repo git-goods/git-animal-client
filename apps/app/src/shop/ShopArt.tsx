@@ -13,15 +13,19 @@ const CITY_HEIGHT = 190;
 const city = Skia.Path.MakeFromSVGString(CITY_PATH)!;
 
 // 하늘 그라데이션 + 화면 맨 아래 190px 도시. 탭 바가 위에 떠서 아래쪽을 덮는다
-export const ShopBackground = memo(function ShopBackground() {
+export const ShopBackground = memo(function ShopBackground({ skyline = true }: { skyline?: boolean }) {
   const { width: w, height: h } = useWindowDimensions();
   return (
     <Canvas style={StyleSheet.absoluteFill} pointerEvents="none">
       <Rect x={0} y={0} width={w} height={h}>
         <LinearGradient start={vec(0, 0)} end={vec(0, h)} colors={SKY.colors} positions={SKY.positions} />
       </Rect>
-      <Path path={city} color={CITY_COLOR} transform={[{ translateY: h - CITY_HEIGHT }]} />
-      <Rect x={0} y={h - 102} width={w} height={102} color={CITY_COLOR} />
+      {skyline ? (
+        <>
+          <Path path={city} color={CITY_COLOR} transform={[{ translateY: h - CITY_HEIGHT }]} />
+          <Rect x={0} y={h - 102} width={w} height={102} color={CITY_COLOR} />
+        </>
+      ) : null}
     </Canvas>
   );
 });
