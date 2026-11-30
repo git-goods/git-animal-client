@@ -1,9 +1,9 @@
-import { memo, useState } from 'react';
-import { Alert, FlatList, Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Image, Pressable, Text, View } from 'react-native';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { userQueries } from '@gitanimals/react-query';
-import { dropPet, type Persona } from '@gitanimals/api';
+import { dropPet } from '@gitanimals/api';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,45 +11,19 @@ import { personaImageUrl } from '../../src/home/pickHomePets';
 import { cardTier, TIER_LABEL } from '../../src/shop/cardTier';
 import { Button } from '../../src/ui/Button';
 import { ConfirmDialog } from '../../src/ui/ConfirmDialog';
+import { PetGrid } from '../../src/ui/PetGrid';
 import { PixelSprite } from '../../src/ui/pixel';
 import { fitScale } from '../../src/ui/pixel/scale';
 import { sans } from '../../src/ui/sans';
 import { TAB_BAR_HEIGHT } from '../../src/ui/TabBar';
 
 const SELL_PRICE = 100;
-const COLUMNS = 6;
-const GAP = 4;
-
-// 피그마 banner-pet-select: 고르면 밝은 면 + 테두리
-const PetCell = memo(function PetCell({ persona, selected, size, onPress }: { persona: Persona; selected: boolean; size: number; onPress: (id: string) => void }) {
-  return (
-    <Pressable
-      accessibilityRole="radio"
-      accessibilityState={{ selected }}
-      accessibilityLabel={persona.type}
-      onPress={() => onPress(persona.id)}
-      className="items-center justify-center overflow-hidden"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: 8,
-        backgroundColor: selected ? colors['white-alpha']['25'] : colors['white-alpha']['10'],
-        borderWidth: selected ? 1 : 0,
-        borderColor: colors['white-alpha']['50'],
-      }}
-    >
-      <PixelSprite source={personaImageUrl(persona.type)} maxWidth={size} maxHeight={size} scale={fitScale} />
-    </Pressable>
-  );
-});
 
 // 피그마 943:37912 My page
 export default function MyPage() {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
-  const cell = (width - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
   const queryClient = useQueryClient();
   const user = useQuery(userQueries.userOptions());
   const username = user.data?.username ?? '';
@@ -89,14 +63,16 @@ export default function MyPage() {
           <Image source={require('../../assets/ui/settings.png')} style={{ width: 24, height: 24 }} />
         </Pressable>
       </View>
-      <FlatList
-        data={list}
-        keyExtractor={(p) => p.id}
-        numColumns={COLUMNS}
-        columnWrapperStyle={{ gap: GAP }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: TAB_BAR_HEIGHT + insets.bottom + 16, gap: GAP }}
-        ListHeaderComponent={
-          <View style={{ gap: 28, marginBottom: 8 - GAP }}>
+      <PetGrid
+        personas={list}
+        columns={6}
+        isSelected={(id) => id === current?.id}
+        onPress={setSelectedId}
+        role="radio"
+        headerGap={8}
+        paddingBottom={TAB_BAR_HEIGHT + insets.bottom + 16}
+        header={
+          <View style={{ gap: 28 }}>
             {current && (
               <View className="items-center" style={{ gap: 16, paddingTop: 8, paddingBottom: 20, paddingHorizontal: 16, borderRadius: 10, backgroundColor: colors.gray['150'] }}>
                 <View className="items-center">
@@ -112,15 +88,18 @@ export default function MyPage() {
                 </View>
                 <View className="flex-row" style={{ gap: 8 }}>
                   <Button variant="secondary" size="small" label={t('mypage.sell', { price: SELL_PRICE })} onPress={() => setSelling(true)} />
-                  {/* ponytail: 레벨 합치기는 #446 에서 연결 */}
-                  <Button variant="secondary" size="small" label={t('mypage.merge')} onPress={() => {}} disabled />
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    label={t('mypage.merge')}
+                    onPress={() => router.push({ pathname: '/merge', params: { id: current.id } })}
+                  />
                 </View>
               </View>
             )}
             <Text style={[sans(15, 1.5, true), { color: colors.white }]}>{t('mypage.petsList')}</Text>
           </View>
         }
-        renderItem={({ item }) => <PetCell persona={item} selected={item.id === current?.id} size={cell} onPress={setSelectedId} />}
       />
       <ConfirmDialog
         visible={selling}

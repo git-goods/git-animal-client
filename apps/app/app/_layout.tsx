@@ -44,6 +44,7 @@ function AuthStack() {
         <Stack.Screen name="gotcha" options={{ animation: 'fade' }} />
         <Stack.Screen name="settings" />
         <Stack.Screen name="terms" />
+        <Stack.Screen name="merge" />
         <Stack.Screen name="quiz-create" />
         <Stack.Screen name="quiz-solve" />
       </Stack.Protected>
