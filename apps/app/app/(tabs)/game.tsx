@@ -1,9 +1,15 @@
+import { useCallback, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, View, type ImageSourcePropType } from 'react-native';
+import { quizQueries } from '@gitanimals/react-query';
 import { colors } from '@gitanimals/ui-tailwind/theme';
-import { useRouter } from 'expo-router';
+import { useQuery } from '@tanstack/react-query';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { fillPoint, solveCardState } from '../../src/game/quiz';
 import { ShopBackground } from '../../src/shop/ShopArt';
+import { Button } from '../../src/ui/Button';
+import { Dialog } from '../../src/ui/Dialog';
 import { sans } from '../../src/ui/sans';
 import { Snackbar } from '../../src/ui/Snackbar';
 import { TAB_BAR_HEIGHT } from '../../src/ui/TabBar';
@@ -11,14 +17,29 @@ import { TAB_BAR_HEIGHT } from '../../src/ui/TabBar';
 // 각 게임 카드의 보상 포인트. 설명 문구와 배지에 같이 쓴다
 const POINT = { createQuiz: 5000, solveQuiz: 32000, matchingCard: 1000 } as const;
 
-// 웹에서 가져온 문구는 i18next 보간 대신 [point] 자리표시를 쓴다
-const fillPoint = (text: string, point: number) => text.replace('[point]', String(point));
-
 // 피그마 943:29011 Game. 하늘·도시 배경은 상점과 같다
 export default function Game() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const [confirming, setConfirming] = useState(false);
+  const today = useQuery(quizQueries.getQuizTodayOptions());
+  const { refetch } = today;
+  // 퀴즈를 풀고 돌아왔거나 날이 바뀌었을 수 있다
+  useFocusEffect(useCallback(() => void refetch(), [refetch]));
+
+  const solve = solveCardState(today.data);
+  const solvePoint = solve === 'done' ? (today.data?.prize ?? 0) : POINT.solveQuiz;
+  const pressSolve = () => {
+    if (!today.data) void refetch();
+    else setConfirming(true);
+  };
+  const startSolve = () => {
+    setConfirming(false);
+    const { contextId, result, prize } = today.data ?? {};
+    // 정답을 맞힌 뒤 나간 판은 정답 화면부터 이어 간다
+    router.push({ pathname: '/quiz-solve', params: contextId ? { contextId, ...(result === 'SUCCESS' && { prize: String(prize) }) } : {} });
+  };
 
   return (
     <View className="flex-1">
@@ -38,7 +59,7 @@ export default function Game() {
           </Text>
         </View>
 
-        {/* ponytail: 퀴즈 풀기·짝맞추기는 아직 누를 곳이 없다. 화면이 붙을 때 onPress 를 단다 */}
+        {/* ponytail: 짝맞추기는 아직 누를 곳이 없다. 화면이 붙을 때 onPress 를 단다 */}
         <View style={{ gap: 8 }}>
           <GameMenuCard
             icon={require('../../assets/game/create-quiz.png')}
@@ -49,9 +70,11 @@ export default function Game() {
           />
           <GameMenuCard
             icon={require('../../assets/game/solve-quiz.png')}
-            title={t('quiz.solve-quiz-card-title.not-started')}
-            description={fillPoint(t('quiz.solve-quiz-card-description.not-started'), POINT.solveQuiz)}
-            badge={fillPoint(t('quiz.solve-quiz-card-point.not-started'), POINT.solveQuiz)}
+            title={t(`quiz.solve-quiz-card-title.${solve}`)}
+            description={fillPoint(t(`quiz.solve-quiz-card-description.${solve}`), solvePoint)}
+            badge={fillPoint(t(`quiz.solve-quiz-card-point.${solve}`), solvePoint)}
+            dimmed={solve !== 'not-started'}
+            onPress={solve === 'not-started' ? pressSolve : undefined}
           />
           <GameMenuCard
             icon={require('../../assets/game/matching-card.png')}
@@ -62,6 +85,14 @@ export default function Game() {
         </View>
       </ScrollView>
       <Snackbar bottom={TAB_BAR_HEIGHT + insets.bottom + 16} />
+      {/* 피그마 943:31661 */}
+      <Dialog visible={confirming} gap={20} onRequestClose={() => setConfirming(false)}>
+        <Text style={[sans(20, 1.2), { color: colors['white-alpha']['90'] }]}>{t('quiz.solve-todays-quiz')}</Text>
+        <View className="flex-row" style={{ gap: 8 }}>
+          <Button variant="secondary" size="small" fill label={t('quiz.cancel')} onPress={() => setConfirming(false)} />
+          <Button size="small" fill label={t('quiz.yes')} onPress={startSolve} />
+        </View>
+      </Dialog>
     </View>
   );
 }
@@ -71,12 +102,14 @@ function GameMenuCard({
   title,
   description,
   badge,
+  dimmed = false,
   onPress,
 }: {
   icon: ImageSourcePropType;
   title: string;
   description: string;
   badge: string;
+  dimmed?: boolean;
   onPress?: () => void;
 }) {
   return (
@@ -87,8 +120,8 @@ function GameMenuCard({
       className="flex-row items-center"
       style={{ gap: 12, paddingHorizontal: 24, paddingVertical: 20, borderRadius: 10, backgroundColor: colors['white-alpha']['25'] }}
     >
-      <Image source={icon} style={{ width: 80, height: 80 }} />
-      <View className="flex-1" style={{ gap: 4 }}>
+      <Image source={icon} style={{ width: 80, height: 80, opacity: dimmed ? 0.4 : 1 }} />
+      <View className="flex-1" style={{ gap: 4, opacity: dimmed ? 0.4 : 1 }}>
         <Text style={[sans(18, 1.2, true), { color: colors.white }]}>{title}</Text>
         <Text style={[sans(14, 1.5), { color: colors['white-alpha']['50'] }]}>{description}</Text>
       </View>

@@ -6,7 +6,7 @@ import { sans } from './sans';
 // 피그마 place-su Button(935:2739). 위·아래 3px 띠 색은 테마 토큰에 없어 여기에만 둔다
 const FACES = {
   primary: { face: 'bg-brand-canary', pressed: 'bg-[#eae78a]', top: 'bg-[#fdfed2]', pressedTop: 'bg-[#c4c382]', bottom: 'bg-[#c4c382]' },
-  secondary: { face: 'bg-white', pressed: 'bg-gray-900', top: 'bg-[#fdfed2]', pressedTop: 'bg-[#c4c382]', bottom: 'bg-[#a1a1b1]' },
+  secondary: { face: 'bg-white', pressed: 'bg-gray-900', top: 'bg-[#d2dcfe]', pressedTop: 'bg-[#c4c382]', bottom: 'bg-[#a1a1b1]' },
 };
 
 // floating 은 피그마에서 좌우 16·위아래 8 여백을 품지만, 여백은 놓는 화면이 준다
@@ -23,9 +23,11 @@ type Props = {
   variant?: keyof typeof FACES;
   size?: keyof typeof SIZES;
   disabled?: boolean;
+  /** 가로 줄에서 남은 폭을 나눠 갖는다 */
+  fill?: boolean;
 };
 
-export function Button({ label, onPress, variant = 'primary', size = 'medium', disabled = false }: Props) {
+export function Button({ label, onPress, variant = 'primary', size = 'medium', disabled = false, fill = false }: Props) {
   // NativeWind 가 감싼 Pressable 은 함수형 style 을 버려서 눌림 상태를 직접 든다
   const [pressed, setPressed] = useState(false);
   const face = FACES[variant];
@@ -41,7 +43,7 @@ export function Button({ label, onPress, variant = 'primary', size = 'medium', d
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
       // 피그마 disabled 의 회색 면 대신 흐리게 한다
-      className={`flex-row items-center justify-center gap-1 overflow-hidden rounded-[6px] border border-black ${box} ${pressed ? face.pressed : face.face} ${disabled ? 'opacity-50' : ''}`}
+      className={`flex-row items-center justify-center gap-1 overflow-hidden rounded-[6px] border border-black ${box} ${fill ? 'flex-1' : ''} ${pressed ? face.pressed : face.face} ${disabled ? 'opacity-50' : ''}`}
       style={{ boxShadow: `0px 4px 2px ${colors['black-alpha']['25']}` }}
     >
       <View className={`absolute inset-x-0 top-0 h-[3px] ${pressed ? face.pressedTop : face.top}`} />
