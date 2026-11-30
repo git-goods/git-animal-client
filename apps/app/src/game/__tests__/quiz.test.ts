@@ -5,6 +5,7 @@ const now = Date.UTC(2026, 10, 30, 12, 0, 0);
 test('남은 시간은 UTC timeoutAt 기준이고, 시계가 어긋나면 10초로 센다', () => {
   expect(quizTimer('2026-11-30 12:00:09', now).deadline - now).toBe(9000);
   expect(quizTimer('2026-11-30 11:59:00', now).deadline - now).toBe(10000);
+  expect(quizTimer('2026-11-30 12:00:15', now).deadline - now).toBe(10000);
   expect(quizTimer('2026-11-30 21:00:09', now).deadline - now).toBe(10000);
 });
 

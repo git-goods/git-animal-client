@@ -50,6 +50,7 @@ beforeEach(() => {
   api.create.mockResolvedValue({ contextId: '7' });
   api.quiz.mockImplementation(async () => quiz(1));
   api.answer.mockResolvedValue('');
+  api.result.mockResolvedValue({ result: 'NOT_STARTED', prize: 0 });
   api.stop.mockResolvedValue(undefined);
 });
 afterEach(() => jest.useRealTimers());
@@ -114,6 +115,24 @@ test('첫 문제를 못 열면 새 판을 또 만들지 않고 다시 연다', a
   await fireEvent.press(screen.getByText(T('quiz.start')));
   expect(api.create).toHaveBeenCalledTimes(1);
   expect(screen.getByText('Quiz 1/5')).toBeTruthy();
+});
+
+test('첫 문제가 서버에서는 열렸으면 나간다', async () => {
+  api.quiz.mockRejectedValueOnce(new Error('network'));
+  api.result.mockResolvedValue({ result: 'SOLVING', prize: 0 });
+  await begin();
+  expect(Alert.alert).toHaveBeenCalled();
+  expect(mockBack).toHaveBeenCalledTimes(1);
+});
+
+test('중단 요청이 성공하면 결과 조회가 실패해도 받았다고 알린다', async () => {
+  await begin();
+  api.result.mockResolvedValue({ result: 'SUCCESS', prize: 2000 });
+  await pressO();
+  api.result.mockRejectedValue(new Error('network'));
+  await fireEvent.press(screen.getByText(/2000P/));
+  expect(Alert.alert).not.toHaveBeenCalled();
+  expect(mockBack).toHaveBeenCalledTimes(1);
 });
 
 test('맞힌 뒤 나갔던 판은 정답 화면부터 이어 간다', async () => {

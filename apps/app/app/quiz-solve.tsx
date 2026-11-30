@@ -48,14 +48,15 @@ export default function QuizSolve() {
   const [busy, setBusy] = useState(false);
   const locked = useRef(false);
 
-  const started = quiz !== null || outcome !== null;
+  const started = quiz !== null || !!params.prize;
+  const blockBack = started || busy;
 
   // 문제를 연 뒤 나가면 그날 기회를 잃으므로 뒤로가기를 막는다
   useEffect(() => {
-    if (!started) return;
+    if (!blockBack) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => true);
     return () => sub.remove();
-  }, [started]);
+  }, [blockBack]);
 
   const run = async (fn: () => Promise<void>) => {
     if (locked.current) return;
@@ -92,6 +93,9 @@ export default function QuizSolve() {
         await openQuiz();
       } catch {
         alertFailed();
+        // 응답만 잃고 문제는 열렸으면 다시 열 수 없다
+        const last = contextId.current ? await getRoundResult(request()).catch(() => null) : null;
+        if (last && last.result !== 'NOT_STARTED') leave();
       }
     });
 
@@ -136,16 +140,19 @@ export default function QuizSolve() {
 
   const stop = (prize: number) =>
     run(async () => {
-      await stopQuizContext(request()).catch(() => {});
-      const last = await getRoundResult(request()).catch(() => null);
-      if (last?.result === 'DONE') return finish(prize);
+      const stopped = await stopQuizContext(request()).then(
+        () => true,
+        () => false,
+      );
+      const last = stopped ? null : await getRoundResult(request()).catch(() => null);
+      if (stopped || last?.result === 'DONE') return finish(prize);
       alertFailed();
       leave();
     });
 
   return (
     <View className="flex-1" style={{ backgroundColor: colors.gray['050'] }}>
-      <Stack.Screen options={{ gestureEnabled: !started }} />
+      <Stack.Screen options={{ gestureEnabled: !blockBack }} />
       {started ? <ShopBackground skyline={false} /> : null}
       {quiz ? (
         <Problem quiz={quiz.data}>

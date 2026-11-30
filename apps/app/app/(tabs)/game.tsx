@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { Image, Pressable, ScrollView, Text, View, type ImageSourcePropType } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { Alert, AppState, Image, Platform, Pressable, ScrollView, Text, View, type ImageSourcePropType } from 'react-native';
 import { quizQueries } from '@gitanimals/react-query';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 import { useQuery } from '@tanstack/react-query';
@@ -26,19 +26,38 @@ export default function Game() {
   const today = useQuery(quizQueries.getQuizTodayOptions());
   const { refetch } = today;
   // 퀴즈를 풀고 돌아왔거나 날이 바뀌었을 수 있다
-  useFocusEffect(useCallback(() => void refetch(), [refetch]));
+  useFocusEffect(
+    useCallback(() => {
+      void refetch();
+      const sub = AppState.addEventListener('change', (state) => {
+        if (state === 'active') void refetch();
+      });
+      return () => sub.remove();
+    }, [refetch]),
+  );
 
   const solve = solveCardState(today.data);
   const solvePoint = solve === 'done' ? (today.data?.prize ?? 0) : POINT.solveQuiz;
-  const pressSolve = () => {
-    if (!today.data) void refetch();
-    else setConfirming(true);
+  const pressSolve = async () => {
+    if (today.data) return setConfirming(true);
+    if (today.isFetching) return;
+    const { data } = await refetch();
+    if (!data) Alert.alert(t('common.load_failed'));
+    else if (solveCardState(data) === 'not-started') setConfirming(true);
   };
-  const startSolve = () => {
-    setConfirming(false);
+  const opening = useRef(false);
+  const openSolve = () => {
+    if (!opening.current) return;
+    opening.current = false;
     const { contextId, result, prize } = today.data ?? {};
     // 정답을 맞힌 뒤 나간 판은 정답 화면부터 이어 간다
     router.push({ pathname: '/quiz-solve', params: contextId ? { contextId, ...(result === 'SUCCESS' && { prize: String(prize) }) } : {} });
+  };
+  const startSolve = () => {
+    opening.current = true;
+    setConfirming(false);
+    // iOS 는 앞 Modal 이 닫히는 중에 다음 Modal 을 못 띄운다. onDismiss 는 iOS 에만 온다
+    if (Platform.OS !== 'ios') openSolve();
   };
 
   return (
@@ -74,7 +93,7 @@ export default function Game() {
             description={fillPoint(t(`quiz.solve-quiz-card-description.${solve}`), solvePoint)}
             badge={fillPoint(t(`quiz.solve-quiz-card-point.${solve}`), solvePoint)}
             dimmed={solve !== 'not-started'}
-            onPress={solve === 'not-started' ? pressSolve : undefined}
+            onPress={solve === 'not-started' ? () => void pressSolve() : undefined}
           />
           <GameMenuCard
             icon={require('../../assets/game/matching-card.png')}
@@ -86,7 +105,7 @@ export default function Game() {
       </ScrollView>
       <Snackbar bottom={TAB_BAR_HEIGHT + insets.bottom + 16} />
       {/* 피그마 943:31661 */}
-      <Dialog visible={confirming} gap={20} onRequestClose={() => setConfirming(false)}>
+      <Dialog visible={confirming} gap={20} onRequestClose={() => setConfirming(false)} onDismiss={openSolve}>
         <Text style={[sans(20, 1.2), { color: colors['white-alpha']['90'] }]}>{t('quiz.solve-todays-quiz')}</Text>
         <View className="flex-row" style={{ gap: 8 }}>
           <Button variant="secondary" size="small" fill label={t('quiz.cancel')} onPress={() => setConfirming(false)} />
