@@ -8,8 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fillPoint, solveCardState } from '../../src/game/quiz';
 import { ShopBackground } from '../../src/shop/ShopArt';
-import { Button } from '../../src/ui/Button';
-import { Dialog } from '../../src/ui/Dialog';
+import { ConfirmDialog } from '../../src/ui/ConfirmDialog';
 import { sans } from '../../src/ui/sans';
 import { Snackbar } from '../../src/ui/Snackbar';
 import { TAB_BAR_HEIGHT } from '../../src/ui/TabBar';
@@ -105,13 +104,14 @@ export default function Game() {
       </ScrollView>
       <Snackbar bottom={TAB_BAR_HEIGHT + insets.bottom + 16} />
       {/* 피그마 943:31661 */}
-      <Dialog visible={confirming} gap={20} onRequestClose={() => setConfirming(false)} onDismiss={openSolve}>
-        <Text style={[sans(20, 1.2), { color: colors['white-alpha']['90'] }]}>{t('quiz.solve-todays-quiz')}</Text>
-        <View className="flex-row" style={{ gap: 8 }}>
-          <Button variant="secondary" size="small" fill label={t('quiz.cancel')} onPress={() => setConfirming(false)} />
-          <Button size="small" fill label={t('quiz.yes')} onPress={startSolve} />
-        </View>
-      </Dialog>
+      <ConfirmDialog
+        visible={confirming}
+        message={t('quiz.solve-todays-quiz')}
+        confirmLabel={t('quiz.yes')}
+        onCancel={() => setConfirming(false)}
+        onConfirm={startSolve}
+        onDismiss={openSolve}
+      />
     </View>
   );
 }

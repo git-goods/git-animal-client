@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Modal, View } from 'react-native';
+import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 
 type Props = { visible: boolean; gap: number; onRequestClose?: () => void; onDismiss?: () => void; children: ReactNode };
@@ -13,6 +13,7 @@ export function Dialog({ visible, gap, onRequestClose, onDismiss, children }: Pr
   return (
     <Modal transparent animationType="fade" visible={visible} onRequestClose={onRequestClose} onDismiss={onDismiss}>
       <View pointerEvents={visible ? 'auto' : 'none'} className="flex-1 items-center justify-center" style={{ backgroundColor: colors['black-alpha']['75'] }}>
+        <Pressable testID="dialog-backdrop" accessible={false} style={StyleSheet.absoluteFill} onPress={onRequestClose} />
         <View accessibilityViewIsModal style={{ width: 300, gap, padding: 24, borderRadius: 16, backgroundColor: colors.gray['150'] }}>
           {visible ? children : shown}
         </View>
