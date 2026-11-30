@@ -7,10 +7,10 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppBar } from '../src/ui/AppBar';
 import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
-import { CanaryButton } from '../src/ui/CanaryButton';
+import { Button } from '../src/ui/Button';
 import { sans } from '../src/ui/sans';
-import { ScreenHeader } from '../src/ui/ScreenHeader';
 import { showSnackbar } from '../src/ui/Snackbar';
 
 const BG = colors.gray['050'];
@@ -95,7 +95,7 @@ export default function QuizCreate() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: BG, paddingTop: insets.top }}>
-      <ScreenHeader title={t('quiz.create-quiz-card-title')} />
+      <AppBar title={t('quiz.create-quiz-card-title')} />
 
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 24, paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_BAR_HEIGHT + insets.bottom }}>
         <Field title={t('quiz.difficulty-level')}>
@@ -151,9 +151,9 @@ export default function QuizCreate() {
       </ScrollView>
 
       <BottomBar>
-        <CanaryButton
+        <Button
           label={t('quiz.create-quiz-button')}
-          className="h-10 px-4"
+          size="floating"
           disabled={saving || problem.trim().length === 0}
           onPress={() => void submit()}
         />

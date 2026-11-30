@@ -12,10 +12,10 @@ import { PetStage } from '../src/home/PetStage';
 import { PET_SIZE } from '../src/home/WanderingPet';
 import { HOME_PET_MAX, personaImageUrl, pickHomePets } from '../src/home/pickHomePets';
 import { toggleSelection } from '../src/home/toggleSelection';
-import { PixelSprite } from '../src/ui/pixel';
+import { AppBar } from '../src/ui/AppBar';
 import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
-import { CanaryButton } from '../src/ui/CanaryButton';
-import { ScreenHeader } from '../src/ui/ScreenHeader';
+import { Button } from '../src/ui/Button';
+import { PixelSprite } from '../src/ui/pixel';
 import { sans } from '../src/ui/sans';
 
 const PREVIEW_HEIGHT = 220;
@@ -105,7 +105,7 @@ export default function SelectPet() {
 
   return (
     <View className="flex-1" style={{ backgroundColor: BG, paddingTop: insets.top }}>
-      <ScreenHeader title={t('selectPet.title')} />
+      <AppBar title={t('selectPet.title')} />
       <FlatList
         data={all}
         keyExtractor={(p) => p.id}
@@ -135,7 +135,7 @@ export default function SelectPet() {
         )}
       />
       <BottomBar>
-        <CanaryButton label={t('selectPet.save')} className="h-10 px-4" disabled={!changed || saving} onPress={() => void save()} />
+        <Button size="floating" label={t('selectPet.save')} disabled={!changed || saving} onPress={() => void save()} />
       </BottomBar>
     </View>
   );

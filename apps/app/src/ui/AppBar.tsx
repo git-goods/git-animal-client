@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { sans } from './sans';
 
 // 피그마 appbar-top: 44px, 왼쪽 뒤로 가기, 가운데 제목
-export function ScreenHeader({ title }: { title: string }) {
+export function AppBar({ title }: { title: string }) {
   const { t } = useTranslation();
   const router = useRouter();
   return (
