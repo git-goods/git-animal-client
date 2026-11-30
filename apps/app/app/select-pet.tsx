@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useWindowDimensions, FlatList, Image, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { userQueries } from '@gitanimals/react-query';
@@ -13,11 +13,10 @@ import { toggleSelection } from '../src/home/toggleSelection';
 import { AppBar } from '../src/ui/AppBar';
 import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
 import { Button } from '../src/ui/Button';
-import { PetCell } from '../src/ui/PetCell';
+import { PetGrid } from '../src/ui/PetGrid';
 import { sans } from '../src/ui/sans';
 
 const PREVIEW_HEIGHT = 220;
-const GAP = 4;
 const BG = colors.gray['050'];
 
 export default function SelectPet() {
@@ -57,20 +56,20 @@ export default function SelectPet() {
     }
   };
 
-  const { width } = useWindowDimensions();
-  const cell = (width - 32 - GAP * 3) / 4;
-
   return (
     <View className="flex-1" style={{ backgroundColor: BG, paddingTop: insets.top }}>
       <AppBar title={t('selectPet.title')} />
-      <FlatList
-        data={all}
-        keyExtractor={(p) => p.id}
-        numColumns={4}
-        columnWrapperStyle={{ gap: GAP }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_BAR_HEIGHT, gap: GAP }}
-        ListHeaderComponent={
-          <View style={{ gap: 24, marginBottom: 12 - GAP }}>
+      <PetGrid
+        personas={all}
+        columns={4}
+        isSelected={(id) => selected.has(id)}
+        onPress={toggle}
+        showLevel
+        headerGap={12}
+        paddingTop={16}
+        paddingBottom={BOTTOM_BAR_HEIGHT}
+        header={
+          <View style={{ gap: 24 }}>
             <View style={{ gap: 12 }}>
               <Text style={[sans(15, 1.5, true), { color: colors.white }]}>{t('selectPet.preview')}</Text>
               <View style={{ height: PREVIEW_HEIGHT, borderRadius: 8, overflow: 'hidden' }}>
@@ -87,9 +86,6 @@ export default function SelectPet() {
             </View>
           </View>
         }
-        renderItem={({ item }) => (
-          <PetCell persona={item} size={cell} selected={selected.has(item.id)} onToggle={toggle} />
-        )}
       />
       <BottomBar>
         <Button size="floating" label={t('selectPet.save')} disabled={!changed || saving} onPress={() => void save()} />

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Alert, FlatList, Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { Alert, Image, Pressable, Text, View } from 'react-native';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { userQueries } from '@gitanimals/react-query';
@@ -12,13 +12,12 @@ import { mergedLevel, type MergeSort, sortPersonas } from '../src/mypage/mergeLe
 import { AppBar } from '../src/ui/AppBar';
 import { BOTTOM_BAR_HEIGHT, BottomBar } from '../src/ui/BottomBar';
 import { Button } from '../src/ui/Button';
-import { PetCell } from '../src/ui/PetCell';
+import { PetGrid } from '../src/ui/PetGrid';
 import { PixelSprite } from '../src/ui/pixel';
 import { fitScale } from '../src/ui/pixel/scale';
 import { sans } from '../src/ui/sans';
 
 const BG = colors.gray['050'];
-const GAP = 4;
 const SLOT = 80;
 
 // 피그마 943:38178: 비면 어두운 칸에 물음표, 차면 밝은 칸에 펫
@@ -71,7 +70,6 @@ const Operator = ({ icon }: { icon: number }) => (
 export default function Merge() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
   const queryClient = useQueryClient();
   const { id } = useLocalSearchParams<{ id: string }>();
   const user = useQuery(userQueries.userOptions());
@@ -85,7 +83,7 @@ export default function Merge() {
   const target = all.find((p) => p.id === id);
   const material = all.find((p) => p.id === materialId);
   const list = useMemo(() => sortPersonas(all.filter((p) => p.id !== id), sort), [all, id, sort]);
-  const cell = (width - 32 - GAP * 3) / 4;
+  const toggleMaterial = useCallback((pid: string) => setMaterialId((cur) => (cur === pid ? null : pid)), []);
 
   const merge = useMutation({
     mutationFn: (m: Persona) => mergePersonaLevel({ increasePersonaId: id, deletePersonaId: m.id }),
@@ -99,14 +97,17 @@ export default function Merge() {
   return (
     <View className="flex-1" style={{ backgroundColor: BG, paddingTop: insets.top }}>
       <AppBar title={t('mypage.mergeTitle')} />
-      <FlatList
-        data={list}
-        keyExtractor={(p) => p.id}
-        numColumns={4}
-        columnWrapperStyle={{ gap: GAP }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: BOTTOM_BAR_HEIGHT, gap: GAP }}
-        ListHeaderComponent={
-          <View style={{ gap: 40, marginBottom: 16 - GAP }}>
+      <PetGrid
+        personas={list}
+        columns={4}
+        isSelected={(pid) => pid === materialId}
+        onPress={toggleMaterial}
+        showLevel
+        headerGap={16}
+        paddingTop={16}
+        paddingBottom={BOTTOM_BAR_HEIGHT}
+        header={
+          <View style={{ gap: 40 }}>
             <Text style={[sans(15, 1.5), { color: colors['white-alpha']['50'] }]}>{t('mypage.mergeHint')}</Text>
             <View className="flex-row justify-center" style={{ gap: 8 }}>
               <Slot type={target?.type} level={target?.level} />
@@ -127,14 +128,6 @@ export default function Merge() {
             </View>
           </View>
         }
-        renderItem={({ item }) => (
-          <PetCell
-            persona={item}
-            size={cell}
-            selected={item.id === materialId}
-            onToggle={(pid) => setMaterialId((cur) => (cur === pid ? null : pid))}
-          />
-        )}
       />
       <BottomBar>
         <Button
