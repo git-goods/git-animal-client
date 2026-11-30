@@ -74,6 +74,8 @@ export function PetGrid({ personas, columns, isSelected, onPress, role = 'checkb
       data={personas}
       keyExtractor={(p) => p.id}
       numColumns={columns}
+      // 칸마다 Skia Canvas 라 기본값(21)이면 수백 개가 떠서 화면 전환이 2초 넘게 걸린다
+      windowSize={3}
       columnWrapperStyle={{ gap: GAP }}
       contentContainerStyle={{ paddingHorizontal: PADDING, paddingTop, paddingBottom, gap: GAP }}
       ListHeaderComponent={header}
