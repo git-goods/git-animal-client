@@ -44,6 +44,7 @@ function AuthStack() {
         <Stack.Screen name="gotcha" options={{ animation: 'fade' }} />
         <Stack.Screen name="settings" />
         <Stack.Screen name="terms" />
+        <Stack.Screen name="merge" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signedOut'}>
         <Stack.Screen name="(auth)" />

@@ -110,8 +110,12 @@ export default function MyPage() {
                 </View>
                 <View className="flex-row" style={{ gap: 8 }}>
                   <CanaryButton tone="white" label={t('mypage.sell', { price: SELL_PRICE })} onPress={() => setSelling(true)} className="h-8 min-w-20 px-5" />
-                  {/* ponytail: 레벨 합치기는 #446 에서 연결 */}
-                  <CanaryButton tone="white" label={t('mypage.merge')} onPress={() => {}} disabled className="h-8 min-w-20 px-5" />
+                  <CanaryButton
+                    tone="white"
+                    label={t('mypage.merge')}
+                    onPress={() => router.push({ pathname: '/merge', params: { id: current.id } })}
+                    className="h-8 min-w-20 px-5"
+                  />
                 </View>
               </View>
             )}

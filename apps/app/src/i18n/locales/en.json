@@ -263,6 +263,14 @@
     "merge": "Merge Level",
     "sellConfirm": "Would you like to sell your pet for {{price}} points?",
     "sellAction": "Sell",
-    "sellFail": "Couldn't sell the pet"
+    "sellFail": "Couldn't sell the pet",
+    "mergeTitle": "Merge Persona Level",
+    "mergeHint": "Please choose a pet to use to merge the level.\nThe pet used disappears.",
+    "mergeAction": "Merge",
+    "mergeFail": "Couldn't merge the level",
+    "level": "Level",
+    "grade": "Grade",
+    "asc": "Ascending",
+    "desc": "Descending"
   }
 }

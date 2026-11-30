@@ -264,6 +264,14 @@
     "merge": "레벨 합치기",
     "sellConfirm": "펫을 {{price}}포인트에 팔까요?",
     "sellAction": "팔기",
-    "sellFail": "판매에 실패했어요"
+    "sellFail": "판매에 실패했어요",
+    "mergeTitle": "레벨 합치기",
+    "mergeHint": "레벨을 합칠 때 쓸 펫을 골라주세요.\n쓴 펫은 사라져요.",
+    "mergeAction": "합치기",
+    "mergeFail": "레벨 합치기에 실패했어요",
+    "level": "레벨",
+    "grade": "등급",
+    "asc": "오름차순",
+    "desc": "내림차순"
   }
 }
