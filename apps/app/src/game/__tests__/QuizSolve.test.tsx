@@ -8,8 +8,9 @@ import { Snackbar } from '../../ui/Snackbar';
 const mockBack = jest.fn();
 let mockParams: Record<string, string> = {};
 jest.mock('@gitanimals/api', () => ({ answerQuiz: jest.fn(), createQuizContext: jest.fn(), getQuiz: jest.fn(), getRoundResult: jest.fn(), stopQuizContext: jest.fn() }));
-jest.mock('@gitanimals/react-query', () => ({ userQueries: { userKey: () => ['user'] } }));
-jest.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({ invalidateQueries: jest.fn() }) }));
+jest.mock('@gitanimals/react-query', () => ({ userQueries: { userKey: () => ['user'] }, quizQueries: { getQuizToday: () => ['quiz', 'today'] } }));
+const mockReset = jest.fn();
+jest.mock('@tanstack/react-query', () => ({ useQueryClient: () => ({ invalidateQueries: jest.fn(), resetQueries: mockReset }) }));
 jest.mock('expo-router', () => ({ Stack: { Screen: () => null }, useRouter: () => ({ back: mockBack }), useLocalSearchParams: () => mockParams }));
 jest.mock('expo-blur', () => ({ BlurView: () => null }));
 jest.mock('@shopify/react-native-skia', () => ({ Canvas: () => null, LinearGradient: () => null, Path: () => null, Rect: () => null, vec: () => ({}) }));
@@ -105,6 +106,7 @@ test('시간이 끝나면 틀린 것으로 보고 답을 더 받지 않는다', 
   expect(screen.getByText(T('quiz.fail-dialog.title'))).toBeTruthy();
   expect(api.answer).not.toHaveBeenCalled();
   await fireEvent.press(screen.getByText(T('quiz.fail-dialog.close-button')));
+  expect(mockReset).toHaveBeenCalledWith({ queryKey: ['quiz', 'today'] });
   expect(mockBack).toHaveBeenCalledTimes(1);
 });
 
@@ -112,6 +114,11 @@ test('첫 문제를 못 열면 새 판을 또 만들지 않고 다시 연다', a
   api.quiz.mockRejectedValueOnce(new Error('network'));
   await begin();
   expect(Alert.alert).toHaveBeenCalled();
+  await fireEvent.press(screen.getByText('Frontend'));
+  expect(screen.getAllByRole('radio').map((r) => r.props.accessibilityState)).toEqual([
+    { selected: false, disabled: true },
+    { selected: true, disabled: true },
+  ]);
   await fireEvent.press(screen.getByText(T('quiz.start')));
   expect(api.create).toHaveBeenCalledTimes(1);
   expect(screen.getByText('Quiz 1/5')).toBeTruthy();

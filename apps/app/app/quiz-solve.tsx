@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert, BackHandler, Image, type ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { answerQuiz, createQuizContext, getQuiz, getRoundResult, stopQuizContext, type CreateQuizContextRequest, type GetQuizResponse } from '@gitanimals/api';
-import { userQueries } from '@gitanimals/react-query';
+import { quizQueries, userQueries } from '@gitanimals/react-query';
 import { colors } from '@gitanimals/ui-tailwind/theme';
 import { Canvas, LinearGradient, Path, Rect, vec } from '@shopify/react-native-skia';
 import { useQueryClient } from '@tanstack/react-query';
@@ -42,6 +42,7 @@ export default function QuizSolve() {
 
   const contextId = useRef(params.contextId ?? '');
   const [category, setCategory] = useState<Category>('FRONTEND');
+  const [fixed, setFixed] = useState(!!params.contextId);
   const [quiz, setQuiz] = useState<{ data: GetQuizResponse; deadline: number; startedAt: number } | null>(null);
   const [picked, setPicked] = useState<Answer | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(params.prize ? { result: 'SUCCESS', prize: Number(params.prize) } : null);
@@ -74,6 +75,8 @@ export default function QuizSolve() {
   const alertFailed = () => Alert.alert(t('common.load_failed'));
 
   const leave = () => {
+    // 예전 상태로 카드가 다시 눌리지 않게 버린다
+    void queryClient.resetQueries({ queryKey: quizQueries.getQuizToday() });
     setOutcome(null);
     router.back();
   };
@@ -89,7 +92,10 @@ export default function QuizSolve() {
   const start = () =>
     run(async () => {
       try {
-        if (!contextId.current) contextId.current = (await createQuizContext({ category, locale })).contextId;
+        if (!contextId.current) {
+          contextId.current = (await createQuizContext({ category, locale })).contextId;
+          setFixed(true);
+        }
         await openQuiz();
       } catch {
         alertFailed();
@@ -164,7 +170,8 @@ export default function QuizSolve() {
           </View>
         </Problem>
       ) : null}
-      {started ? null : <CategoryStep value={category} onChange={setCategory} busy={busy} onStart={() => void start()} />}
+      {/* 서버가 판을 만들 때 분야를 고정하고 알려 주지 않아, 이어 푸는 판은 분야를 모른다 */}
+      {started ? null : <CategoryStep value={params.contextId ? null : category} onChange={setCategory} locked={busy || fixed} busy={busy} onStart={() => void start()} />}
 
       <Dialog visible={outcome !== null} gap={16}>
         {outcome?.result === 'SUCCESS' ? (
@@ -198,7 +205,7 @@ export default function QuizSolve() {
   );
 }
 
-function CategoryStep({ value, onChange, busy, onStart }: { value: Category; onChange: (v: Category) => void; busy: boolean; onStart: () => void }) {
+function CategoryStep({ value, onChange, locked, busy, onStart }: { value: Category | null; onChange: (v: Category) => void; locked: boolean; busy: boolean; onStart: () => void }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   return (
@@ -215,7 +222,8 @@ function CategoryStep({ value, onChange, busy, onStart }: { value: Category; onC
               <Pressable
                 key={c.value}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: on }}
+                accessibilityState={{ selected: on, disabled: locked }}
+                disabled={locked}
                 onPress={() => onChange(c.value)}
                 className="flex-1 items-center justify-center"
                 style={{
@@ -314,8 +322,8 @@ function AnswerButton({ value, on, disabled, onPress }: { value: Answer; on: boo
       className="flex-1 overflow-hidden"
       style={{ height: 76, borderRadius: 10, backgroundColor: on ? undefined : colors['white-alpha']['25'] }}
     >
-      <Canvas pointerEvents="none" style={StyleSheet.absoluteFill}>
-        {on ? (
+      {on ? (
+        <Canvas pointerEvents="none" style={StyleSheet.absoluteFill}>
           <Rect x={0} y={0} width={width} height={76}>
             {/* 피그마 943:32764, 167.5×76 에서 153.67deg */}
             <LinearGradient
@@ -325,8 +333,11 @@ function AnswerButton({ value, on, disabled, onPress }: { value: Answer; on: boo
               positions={[0.02192, 0.49239, 0.98207]}
             />
           </Rect>
-        ) : null}
-        <Path path={MARK[value]} color={on ? colors.white : colors['white-alpha']['25']} transform={[{ translateX: width / 2 - 30 }, { translateY: 8 }]} />
+        </Canvas>
+      ) : null}
+      {/* 잰 폭으로 자리를 잡으면 첫 화면에서 글자가 왼쪽에 잘려 남을 때가 있다 */}
+      <Canvas pointerEvents="none" style={{ width: 60, height: 76, alignSelf: 'center' }}>
+        <Path path={MARK[value]} color={on ? colors.white : colors['white-alpha']['25']} transform={[{ translateY: 8 }]} />
       </Canvas>
       {on ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: 10, borderWidth: 3, borderColor: colors['white-alpha']['75'] }]} /> : null}
     </Pressable>
