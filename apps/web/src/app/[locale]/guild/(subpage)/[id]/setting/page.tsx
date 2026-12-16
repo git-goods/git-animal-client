@@ -1,4 +1,4 @@
-import { checkIsLeader, getGuildBackgrounds, getGuildById, getGuildIcons } from '@gitanimals/api';
+import { checkIsLeader, getGuildBackgrounds, getGuildById, getGuildIcons, getUser } from '@gitanimals/api';
 
 import { PageModalTitle } from '@/components/PageModal';
 import { redirect } from '@/i18n/routing';
@@ -6,13 +6,14 @@ import { redirect } from '@/i18n/routing';
 import { GuildSetting } from './GuildSetting';
 
 export default async function GuildSettingPage({ params }: { params: { id: string } }) {
-  const isLeader = await checkIsLeader(params.id);
+  const [data, user, icons, backgrounds] = await Promise.all([
+    getGuildById({ guildId: params.id }),
+    getUser(),
+    getGuildIcons(),
+    getGuildBackgrounds(),
+  ]);
 
-  const icons = await getGuildIcons();
-  const backgrounds = await getGuildBackgrounds();
-  const data = await getGuildById({ guildId: params.id });
-
-  if (!isLeader) {
+  if (!checkIsLeader(data, user.id)) {
     redirect(`/guild/${params.id}`);
   }
 

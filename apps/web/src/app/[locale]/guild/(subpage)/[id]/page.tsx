@@ -44,7 +44,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
           </div>
           <GuildPeopleList members={data.members} leader={data.leader} />
 
-          <div className="aspect-[1/0.5] w-full rounded-[8px] overflow-hidden [&_img]:w-full [&_img]:h-full">
+          <div className="relative aspect-[1/0.5] w-full rounded-[8px] overflow-hidden before:absolute before:inset-0 before:animate-pulse before:bg-white-alpha-10 [&_img]:relative [&_img]:w-full [&_img]:h-full">
             <GitanimalsGuild guildId={data.id} />
           </div>
           <CopyGuildImgButton guildId={data.id} />

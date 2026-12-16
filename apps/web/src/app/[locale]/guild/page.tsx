@@ -62,9 +62,7 @@ async function GuildInner({ searchParams }: GuildPageProps) {
   try {
     const isSearchMode = Boolean(searchParams.search);
 
-    await getUser(); // 토큰 유효성 검사
-
-    const allJoinGuilds = await getAllJoinGuilds();
+    const [, allJoinGuilds] = await Promise.all([getUser(), getAllJoinGuilds()]); // getUser: 토큰 유효성 검사
 
     if (isSearchMode) {
       return <GuildMain searchParams={searchParams} isSearchMode />;
