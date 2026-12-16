@@ -14,14 +14,15 @@ const STEPS: Record<TourType, string[]> = {
   line: ['preview', 'pet', 'publish'],
 };
 
+// driver.css 와 특이도가 같아 CSS 로드 순서로 승패가 갈린다(개발 서버에서 순서가 뒤집힘). ! 로 순서와 무관하게 이긴다
 const POPOVER_STYLE =
-  'mypage-tour bg-gray-150 text-white rounded-2xl border border-solid border-white-alpha-10 p-5 min-w-[280px] max-w-[320px] shadow-lg';
+  'mypage-tour !bg-gray-150 !text-white !rounded-2xl !border !border-solid !border-white-alpha-10 !p-5 !min-w-[280px] !max-w-[320px] !shadow-lg';
 
 const PART_STYLE = {
-  title: 'glyph16-bold text-white',
-  description: 'glyph14-regular text-white-alpha-75',
-  progress: 'glyph12-regular text-white-alpha-50',
-  closeButton: 'text-white-alpha-50 hover:text-white focus-visible:text-white',
+  title: '!glyph16-bold !text-white',
+  description: '!glyph14-regular !text-white-alpha-75',
+  progress: '!glyph12-regular !text-white-alpha-50',
+  closeButton: '!text-white-alpha-50 hover:!text-white focus-visible:!text-white',
 } as const;
 
 // driver.css 기본 스타일을 서비스 Dialog(sm)·Button 과 같은 모양으로 덮는다
