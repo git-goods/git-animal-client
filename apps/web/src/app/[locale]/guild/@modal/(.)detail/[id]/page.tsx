@@ -1,4 +1,4 @@
-import { checkIsMyGuild, getGuildById } from '@gitanimals/api';
+import { checkIsMyGuild, getGuildById, getUser } from '@gitanimals/api';
 import { Button } from '@gitanimals/ui-tailwind';
 
 import RouteModal from '@/components/RouteModal';
@@ -7,8 +7,8 @@ import { Link } from '@/i18n/routing';
 import { GuildDetail } from '../../../(subpage)/detail/GuildDetail';
 
 export default async function GuildDetailModal({ params }: { params: { id: string } }) {
-  const details = await getGuildById({ guildId: params.id });
-  const isMyGuild = await checkIsMyGuild(params.id);
+  const [details, user] = await Promise.all([getGuildById({ guildId: params.id }), getUser()]);
+  const isMyGuild = checkIsMyGuild(details, user.id);
 
   return (
     <RouteModal>

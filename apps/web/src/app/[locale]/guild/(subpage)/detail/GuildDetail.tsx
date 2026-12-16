@@ -18,7 +18,7 @@ export const GuildDetail = ({ details }: { guildId: string; details: Guild }) =>
         <div className="glyph16-regular text-white-alpha-75 mt-3">{details.body}</div>
       </div>
       <GuildPeopleList members={details.members} leader={details.leader} />
-      <div className="aspect-[1/0.5] w-full rounded-[8px] overflow-hidden [&_img]:w-full [&_img]:h-full">
+      <div className="relative aspect-[1/0.5] w-full rounded-[8px] overflow-hidden before:absolute before:inset-0 before:animate-pulse before:bg-white-alpha-10 [&_img]:relative [&_img]:w-full [&_img]:h-full">
         <GitanimalsGuild guildId={details.id} />
       </div>
     </>
