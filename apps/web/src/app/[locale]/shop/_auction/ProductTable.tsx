@@ -19,6 +19,8 @@ import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from '../_common/ShopTable';
 import { useSearchOptions } from '../useSearchOptions';
 
+import { useInvalidateAuction } from './useInvalidateAuction';
+
 function ProductTable() {
   const { id: myId } = useClientUser();
   const [currentPage, setCurrentPage] = useState(0);
@@ -49,7 +51,9 @@ function ProductTable() {
           {data?.products.map((product) => <ProductTableRow product={product} key={product.id} />)}
         </div>
       </div>
-      {data && <Pagination {...data.pagination} currentPage={currentPage} onSetPage={setCurrentPage} />}
+      {data && data.pagination.totalPages > 1 && (
+        <Pagination {...data.pagination} currentPage={currentPage} onSetPage={setCurrentPage} />
+      )}
     </>
   );
 }
@@ -58,18 +62,17 @@ export default ProductTable;
 
 function ProductTableRow({ product }: { product: Product }) {
   const queryClient = useQueryClient();
+  const invalidateAuction = useInvalidateAuction();
   const { id: myId } = useClientUser();
   const { setLoading } = useLoading();
   const t = useTranslations('Shop');
 
-  const productStatus = product.sellerId === myId ? 'MY_SELLING' : product.paymentState;
+  const isMine = product.sellerId === myId;
   const petTier = useGetPersonaTier(product.persona.personaType);
 
   const { mutate: buyProduct, isPending: isBuying } = useBuyProduct({
     onSuccess: () => {
-      toast.success(t('buy-product-success'), {
-        duration: 1000,
-      });
+      toast.success(t('buy-product-success'), { duration: 1000 });
 
       trackEvent('click_auction_buy', {
         pet_name: product.persona.personaType,
@@ -79,46 +82,43 @@ function ProductTableRow({ product }: { product: Product }) {
         seller_id: product.sellerId,
       });
 
-      queryClient.invalidateQueries({ queryKey: auctionQueries.productsKey() });
+      invalidateAuction();
       // 유저 쿼리 invalidate → useSyncAnalyticsUser가 갱신된 포인트를 사용자 속성으로 재동기화
       queryClient.invalidateQueries({ queryKey: userQueries.allKey() });
     },
-    onSettled: () => {
-      setLoading(false);
+    onError: () => {
+      toast.error(t('buy-product-fail'), { duration: 1000 });
     },
+    onSettled: () => setLoading(false),
   });
 
-  const { mutate: deleteProduct } = useDeleteProduct({
+  const { mutate: deleteProduct, isPending: isDeleting } = useDeleteProduct({
     onSuccess: () => {
-      toast.success(t('delete-product-success'), {
-        duration: 1000,
-      });
-
-      queryClient.invalidateQueries({ queryKey: auctionQueries.productsKey() });
-    },
-    onSettled: () => {
-      setLoading(false);
+      toast.success(t('delete-product-success'), { duration: 1000 });
+      invalidateAuction();
     },
     onError: () => {
-      toast.error(t('delete-product-fail'), {
-        duration: 1000,
-      });
+      toast.error(t('delete-product-fail'), { duration: 1000 });
     },
+    onSettled: () => setLoading(false),
   });
 
-  const onAction = (id: Product['id']) => {
-    if (isBuying) return;
-    setLoading(true);
+  const onAction = () => {
+    if (isBuying || isDeleting) return;
 
-    if (productStatus === 'MY_SELLING') {
-      deleteProduct(id);
+    if (isMine) {
+      setLoading(true);
+      deleteProduct(product.id);
       return;
     }
 
     if (product.paymentState === 'ON_SALE') {
-      buyProduct({ productId: id });
+      setLoading(true);
+      buyProduct({ productId: product.id });
     }
   };
+
+  const label = t(isMine ? 'cancel' : 'buy');
 
   return (
     <ShopTableRow
@@ -126,13 +126,13 @@ function ProductTableRow({ product }: { product: Product }) {
       personaLevel={product.persona.personaLevel}
       price={product.price}
       rightElement={
-        <Button variant="secondary" onClick={() => onAction(product.id)}>
-          {t(productStatus === 'MY_SELLING' ? 'cancel' : 'buy')}
+        <Button variant="secondary" onClick={onAction}>
+          {label}
         </Button>
       }
       mobileRightElement={
-        <Button variant="secondary" size="s" onClick={() => onAction(product.id)}>
-          {t(productStatus === 'MY_SELLING' ? 'cancel' : isBuying ? 'buying' : 'buy')}
+        <Button variant="secondary" size="s" onClick={onAction}>
+          {label}
         </Button>
       }
     />

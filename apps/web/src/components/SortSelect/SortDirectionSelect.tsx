@@ -8,9 +8,19 @@ const options = [
   { label: 'Ascending', value: 'ASC' },
 ];
 
-export function SortDirectionSelect({ onSelect }: { onSelect: (sortDirection: SortDirectionOptionType) => void }) {
+export function SortDirectionSelect({
+  value,
+  onSelect,
+}: {
+  value?: SortDirectionOptionType;
+  onSelect: (sortDirection: SortDirectionOptionType) => void;
+}) {
   return (
-    <Select defaultValue={options[0].value} onValueChange={(value) => onSelect(value as SortDirectionOptionType)}>
+    <Select
+      defaultValue={options[0].value}
+      value={value}
+      onValueChange={(value) => onSelect(value as SortDirectionOptionType)}
+    >
       <Select.Trigger>
         <Select.Value />
       </Select.Trigger>

@@ -1,13 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
-import type { ChangeEventHandler } from 'react';
 import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Persona } from '@gitanimals/api';
 import { useIsMobile } from '@gitanimals/react';
-import { auctionQueries, useRegisterProduct, userQueries } from '@gitanimals/react-query';
+import { useRegisterProduct } from '@gitanimals/react-query';
 import { Button, cn, Dialog } from '@gitanimals/ui-tailwind';
 import { snakeToTitleCase } from '@gitanimals/util-common';
-import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { useClientUser } from '@/hooks/clientAuth';
@@ -17,8 +15,9 @@ import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 import { getPersonaImage } from '@/utils/image';
 
 import { rowStyle, ShopTableHeader, ShopTableMobileRow, tableCss } from '../../_common/ShopTable';
+import { useInvalidateAuction } from '../useInvalidateAuction';
 
-const MAX_PRICE = 100_000_000;
+import { clampPrice, priceInputStyle } from './price';
 
 interface Props {
   item: Persona;
@@ -28,18 +27,17 @@ interface Props {
 function SellInputRow({ item, initPersona }: Props) {
   const t = useTranslations('Shop');
   const isMobile = useIsMobile();
-  const { price, resetPrice, onChangePriceInput } = usePrice();
+  const [price, setPrice] = useState<number>();
   const [isSellPriceModalOpen, setIsSellPriceModalOpen] = useState(false);
 
-  const queryClient = useQueryClient();
+  const invalidateAuction = useInvalidateAuction();
   const { id: myId } = useClientUser();
 
   const personaTier = useGetPersonaTier(item.type);
 
-  const { mutate } = useRegisterProduct({
+  const { mutate, isPending } = useRegisterProduct({
     onSuccess: (_data, variables) => {
-      queryClient.invalidateQueries({ queryKey: userQueries.allPersonasKey() });
-      queryClient.invalidateQueries({ queryKey: auctionQueries.myProductsKey() });
+      invalidateAuction();
 
       trackEvent('click_pet_sell', {
         pet_name: item.type,
@@ -52,35 +50,26 @@ function SellInputRow({ item, initPersona }: Props) {
       });
 
       initPersona();
-      resetPrice();
+      setPrice(undefined);
 
-      toast.success('판매 등록이 완료되었습니다.');
+      toast.success(t('register-product-success'));
     },
+    onError: () => toast.error(t('sell-product-fail')),
   });
 
-  const onSellClick = async () => {
-    try {
-      if (!item) throw new Error('Item is not found');
-      if (!price) throw new Error('가격을 입력해주세요. ');
-
-      mutate({ personaId: item.id, price });
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        toast.error(error.message);
-      }
+  const sell = (sellPrice?: number) => {
+    if (isPending) return;
+    if (!sellPrice) {
+      toast.error(t('enter-price'));
+      return;
     }
+    mutate({ personaId: item.id, price: sellPrice });
   };
 
   if (isMobile) {
     return (
       <>
-        <SellPriceModal
-          isOpen={isSellPriceModalOpen}
-          onClose={() => setIsSellPriceModalOpen(false)}
-          onAction={(price) => {
-            mutate({ personaId: item.id, price });
-          }}
-        />
+        <SellPriceModal isOpen={isSellPriceModalOpen} onClose={() => setIsSellPriceModalOpen(false)} onAction={sell} />
         <ShopTableMobileRow
           personaType={item.type}
           personaLevel={Number(item.level)}
@@ -99,7 +88,7 @@ function SellInputRow({ item, initPersona }: Props) {
       <ShopTableHeader />
 
       <div className={cn(rowStyle, 'row')}>
-        {item && personaTier && (
+        {personaTier && (
           <>
             <div>
               <img src={getPersonaImage(item.type)} alt={item.type} width={60} height={67} />
@@ -112,11 +101,14 @@ function SellInputRow({ item, initPersona }: Props) {
                 className={inputStyle}
                 inputMode="numeric"
                 placeholder={t('price-you-want')}
-                value={price}
-                onChange={onChangePriceInput}
+                value={price ?? ''}
+                onChange={(e) => {
+                  const value = Number(e.target.value);
+                  if (!Number.isNaN(value)) setPrice(clampPrice(value));
+                }}
               />
             </div>
-            <Button variant="secondary" onClick={onSellClick}>
+            <Button variant="secondary" onClick={() => sell(price)} disabled={isPending}>
               {t('sell')}
             </Button>
           </>
@@ -137,7 +129,7 @@ function SellPriceModal({
   onClose: () => void;
   onAction: (price: number) => void;
 }) {
-  const [sellPrice, setSellPrice] = useState<number | undefined>();
+  const [sellPrice, setSellPrice] = useState<number>();
   const t = useTranslations('Shop');
 
   return (
@@ -145,18 +137,18 @@ function SellPriceModal({
       <Dialog.Content>
         <Dialog.Title>{t('sell-price-modal-title')}</Dialog.Title>
         <input
-          className={mobilePriceinputStyle}
-          placeholder="Type price..."
+          className={priceInputStyle}
+          placeholder={t('type-price')}
           type="number"
-          value={Boolean(sellPrice) ? sellPrice : ''}
-          onChange={(e) => setSellPrice(Number(e.target.value))}
+          value={sellPrice || ''}
+          onChange={(e) => setSellPrice(clampPrice(Number(e.target.value)))}
         />
-        <div className={buttonWrapperStyle}>
+        <div className="flex justify-end gap-[8px] w-full">
           <Button onClick={onClose} variant="secondary" size="m">
-            Cancle
+            {t('cancel')}
           </Button>
           <Button onClick={() => sellPrice && onAction(sellPrice)} variant="primary" size="m" disabled={!sellPrice}>
-            Sell
+            {t('sell')}
           </Button>
         </div>
       </Dialog.Content>
@@ -164,34 +156,5 @@ function SellPriceModal({
   );
 }
 
-const mobilePriceinputStyle =
-  'flex h-[55px] pt-[14px] pr-[14px] pb-[13px] pl-[20px] items-start gap-[8px] w-full outline-none rounded-[8px] border border-white-alpha-25 glyph16-regular text-white placeholder:glyph16-regular placeholder:text-white-alpha-75 [&::-webkit-outer-spin-button]:[-webkit-appearance:none] [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:[-webkit-appearance:none] [&::-webkit-inner-spin-button]:m-0';
-
-const buttonWrapperStyle = 'flex justify-end gap-[8px] w-full';
-
 const inputStyle =
   'glyph20-regular w-full h-full min-h-[64px] text-[20px] font-bold border-none outline-none placeholder:glyph20-regular placeholder:text-white-alpha-25 [&::-webkit-outer-spin-button]:[-webkit-appearance:none] [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:[-webkit-appearance:none] [&::-webkit-inner-spin-button]:m-0';
-
-function usePrice() {
-  const [price, setPrice] = useState<number | undefined>();
-
-  const resetPrice = () => setPrice(undefined);
-
-  const onChangePriceInput: ChangeEventHandler<HTMLInputElement> = (e) => {
-    const { value } = e.target;
-    const parsedValue = Number(value);
-
-    if (Number.isNaN(parsedValue)) {
-      return;
-    }
-
-    if (MAX_PRICE < parsedValue) {
-      setPrice(MAX_PRICE);
-      return;
-    }
-
-    setPrice(parsedValue);
-  };
-
-  return { price, onChangePriceInput, resetPrice };
-}

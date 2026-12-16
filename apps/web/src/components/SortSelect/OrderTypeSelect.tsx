@@ -9,9 +9,15 @@ const options = [
   { label: 'Level', value: 'LEVEL' },
 ];
 
-export function OrderTypeSelect({ onSelect }: { onSelect: (orderType: OrderOptionType) => void }) {
+export function OrderTypeSelect({
+  value,
+  onSelect,
+}: {
+  value?: OrderOptionType;
+  onSelect: (orderType: OrderOptionType) => void;
+}) {
   return (
-    <Select defaultValue={options[0].value} onValueChange={(value) => onSelect(value as OrderOptionType)}>
+    <Select defaultValue={options[0].value} value={value} onValueChange={(value) => onSelect(value as OrderOptionType)}>
       <Select.Trigger>
         <Select.Value />
       </Select.Trigger>
