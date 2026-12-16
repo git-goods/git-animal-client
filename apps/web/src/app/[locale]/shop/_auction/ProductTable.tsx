@@ -13,7 +13,6 @@ import Pagination from '@/components/Pagination/Pagination';
 import { useClientUser } from '@/hooks/clientAuth';
 import { useGetPersonaTier } from '@/hooks/persona/useGetPersonaDropRate';
 import { trackEvent } from '@/lib/analytics';
-import { useLoading } from '@/store/loading';
 import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 
 import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from '../_common/ShopTable';
@@ -64,7 +63,6 @@ function ProductTableRow({ product }: { product: Product }) {
   const queryClient = useQueryClient();
   const invalidateAuction = useInvalidateAuction();
   const { id: myId } = useClientUser();
-  const { setLoading } = useLoading();
   const t = useTranslations('Shop');
 
   const isMine = product.sellerId === myId;
@@ -89,7 +87,6 @@ function ProductTableRow({ product }: { product: Product }) {
     onError: () => {
       toast.error(t('buy-product-fail'), { duration: 1000 });
     },
-    onSettled: () => setLoading(false),
   });
 
   const { mutate: deleteProduct, isPending: isDeleting } = useDeleteProduct({
@@ -100,20 +97,17 @@ function ProductTableRow({ product }: { product: Product }) {
     onError: () => {
       toast.error(t('delete-product-fail'), { duration: 1000 });
     },
-    onSettled: () => setLoading(false),
   });
 
   const onAction = () => {
     if (isBuying || isDeleting) return;
 
     if (isMine) {
-      setLoading(true);
       deleteProduct(product.id);
       return;
     }
 
     if (product.paymentState === 'ON_SALE') {
-      setLoading(true);
       buyProduct({ productId: product.id });
     }
   };
