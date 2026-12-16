@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import { type Guild, updateGuild } from '@gitanimals/api';
+import { guildQueries } from '@gitanimals/react-query';
 import { Button } from '@gitanimals/ui-tailwind';
+import { useQueryClient } from '@tanstack/react-query';
 
 import { useRouter } from '@/i18n/routing';
 
@@ -20,6 +22,7 @@ export function GuildSetting({
   initialData?: Guild;
 }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [state, setState] = useState<{
     title: string;
     body: string;
@@ -43,6 +46,8 @@ export function GuildSetting({
   const onSubmit = async () => {
     try {
       await updateGuild(guildId, state);
+      // 다시 열 때 옛 캐시로 폼이 채워지지 않게
+      await queryClient.invalidateQueries({ queryKey: guildQueries.getGuildById(guildId) });
 
       router.push(`/guild/${guildId}`);
     } catch (error) {

@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import { type Guild } from '@gitanimals/api';
+import { guildQueries } from '@gitanimals/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { UsersRoundIcon } from 'lucide-react';
 
 import { ROUTE } from '@/constants/route';
@@ -12,9 +14,16 @@ interface GuildCardProps {
 }
 
 export function GuildCard({ guild }: GuildCardProps) {
+  const queryClient = useQueryClient();
+
   return (
     <>
-      <Link href={ROUTE.GUILD.DETAIL(guild.id)} className={cardStyle}>
+      <Link
+        href={ROUTE.GUILD.DETAIL(guild.id)}
+        className={cardStyle}
+        // 검색 응답이 상세와 같은 모양이라 캐시에 넣어 두면 상세 모달이 바로 뜬다
+        onClick={() => queryClient.setQueryData<Guild>(guildQueries.getGuildById(guild.id), guild)}
+      >
         <div className="card-top">
           <Image src={guild.guildIcon} alt={guild.title} width={40} height={40} className="card-guild-icon" />
           <div className="flex gap-[6px] items-center">
