@@ -1,17 +1,16 @@
 'use client';
 
-import { useParams } from 'next/navigation';
 import { changeMainPet } from '@gitanimals/api';
 
 import { GuildModalPageTitle } from '@/app/[locale]/guild/_components/GuildModalPageLayout';
 import { GuildJoinPetSelectDialog } from '@/app/[locale]/guild/_components/GuildPetSelectDialog';
+import { useInvalidateGuild } from '@/app/[locale]/guild/_components/useInvalidateGuild';
 import { useRouter } from '@/i18n/routing';
 
-export default function GuildSettingPetPage() {
+export default function GuildSettingPetPage({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const { id } = useParams();
-
-  const guildId = id as string;
+  const guildId = params.id;
+  const invalidateGuild = useInvalidateGuild(guildId);
 
   const onSubmit = async (selectPersona: string) => {
     await changeMainPet({
@@ -19,6 +18,7 @@ export default function GuildSettingPetPage() {
       personaId: selectPersona,
     });
 
+    await invalidateGuild();
     router.push(`/guild/${guildId}`);
   };
 
