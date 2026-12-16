@@ -123,8 +123,7 @@ export const PersonaSearch = wrap
 
 const containerStyle = 'flex flex-col items-center justify-center';
 
-const selectedPersonaWrapperStyle =
-  'flex justify-start w-full mb-[16px] mobile:mb-0 mobile:mx-0 mobile:my-[24px]';
+const selectedPersonaWrapperStyle = 'flex justify-start w-full mb-[16px] mobile:mb-0 mobile:mx-0 mobile:my-[24px]';
 
 const selectedPersonaTagStyle =
   'glyph16-bold text-white-alpha-90 rounded-[8px] bg-white-alpha-25 h-[36px] flex gap-[2px] items-center px-[8px] mobile:glyph12-regular mobile:text-white-alpha-50 mobile:h-[30px] mobile:px-[12px]';

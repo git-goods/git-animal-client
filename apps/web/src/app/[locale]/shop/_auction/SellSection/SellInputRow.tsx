@@ -4,26 +4,21 @@ import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Persona } from '@gitanimals/api';
 import { useIsMobile } from '@gitanimals/react';
-import { auctionQueries, userQueries } from '@gitanimals/react-query';
+import { auctionQueries, useRegisterProduct, userQueries } from '@gitanimals/react-query';
 import { Button, cn, Dialog } from '@gitanimals/ui-tailwind';
 import { snakeToTitleCase } from '@gitanimals/util-common';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import { useRegisterProduct } from '@/apis/auctions/useRegisterProduct';
+import { useClientUser } from '@/hooks/clientAuth';
 import { useGetPersonaTier } from '@/hooks/persona/useGetPersonaDropRate';
 import { trackEvent } from '@/lib/analytics';
 import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
-import { useClientUser } from '@/hooks/clientAuth';
 import { getPersonaImage } from '@/utils/image';
 
-import { rowStyle, ShopTableMobileRow } from '../../_common/ShopTableMobileRow';
+import { rowStyle, ShopTableHeader, ShopTableMobileRow, tableCss } from '../../_common/ShopTable';
 
 const MAX_PRICE = 100_000_000;
-
-const tableCss = 'w-full mb-[32px] mobile:mb-[12px]';
-const theadCss =
-  'grid grid-cols-[1fr_2.5fr_1fr_1fr_4.2fr_1.5fr] gap-[16px] px-[32px] py-[4px] rounded-[12px] bg-white-alpha-50 items-center h-[46px] glyph18-bold text-white mb-[4px] [&>span:nth-child(1)]:text-center mobile:hidden';
 
 interface Props {
   item: Persona;
@@ -90,14 +85,7 @@ function SellInputRow({ item, initPersona }: Props) {
           personaType={item.type}
           personaLevel={Number(item.level)}
           rightElement={
-            <Button
-              variant="secondary"
-              size="s"
-              onClick={() => {
-                console.log('onClick: ');
-                setIsSellPriceModalOpen(true);
-              }}
-            >
+            <Button variant="secondary" size="s" onClick={() => setIsSellPriceModalOpen(true)}>
               {t('sell')}
             </Button>
           }
@@ -108,14 +96,7 @@ function SellInputRow({ item, initPersona }: Props) {
 
   return (
     <div className={tableCss}>
-      <div className={theadCss}>
-        <span>{t('pet')}</span>
-        <span>{t('name')}</span>
-        <span>{t('grade')}</span>
-        <span>{t('level')}</span>
-        <span>{t('price')}</span>
-        <span></span>
-      </div>
+      <ShopTableHeader />
 
       <div className={cn(rowStyle, 'row')}>
         {item && personaTier && (

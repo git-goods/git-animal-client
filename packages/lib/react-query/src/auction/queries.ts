@@ -8,7 +8,7 @@ import {
   getProductsTypes,
   getTotalProductCount,
   GetTotalProductCountResponse,
-} from '@gitanimals/api/src/auction';
+} from '@gitanimals/api';
 import { queryOptions } from '@tanstack/react-query';
 
 export const auctionQueries = {
