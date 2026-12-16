@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "gitanimals": {
+      "source": {
+        "source": "github",
+        "repo": "git-goods/gitanimals-docs"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "gitanimals@gitanimals": true
+  }
+}
