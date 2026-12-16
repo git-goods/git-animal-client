@@ -1,28 +1,27 @@
 'use client';
 
 import { acceptJoinGuild, denyJoinGuild, type GuildMember } from '@gitanimals/api';
-import { guildQueries } from '@gitanimals/react-query';
 import { Button } from '@gitanimals/ui-tailwind';
-import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { useInvalidateGuild } from '@/app/[locale]/guild/_components/useInvalidateGuild';
 import { getPersonaImage } from '@/utils/image';
 
 import { BannerGuildMember } from './BannerGuildMember';
 
 export function WaitMemberCard({ member, guildId }: { member: GuildMember; guildId: string }) {
-  const queryClient = useQueryClient();
+  const invalidateGuild = useInvalidateGuild(guildId);
 
   const acceptMember = async () => {
     await acceptJoinGuild({ guildId: guildId, userId: member.userId });
     toast.success('Accepted member');
-    await queryClient.invalidateQueries({ queryKey: guildQueries.getGuildById(guildId) });
+    await invalidateGuild();
   };
 
   const denyMember = async () => {
     await denyJoinGuild({ guildId: guildId, userId: member.userId });
     toast.success('Denied member');
-    await queryClient.invalidateQueries({ queryKey: guildQueries.getGuildById(guildId) });
+    await invalidateGuild();
   };
 
   return (
