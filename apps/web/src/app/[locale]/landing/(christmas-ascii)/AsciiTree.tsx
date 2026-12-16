@@ -7,6 +7,8 @@ import { createTreeEngine } from './tree-engine';
 
 const TREE_KEY = 'classic';
 const TILT_SECONDS = 0.6;
+// QR 이 지금 보고 있는 사이트를 가리켜서 전환을 막아 둠. 의미 있는 링크가 생기면 true
+const QR_TOGGLE_ENABLED = false;
 
 interface AsciiTreeProps {
   link: string;
@@ -89,6 +91,9 @@ export function AsciiTree({ link, hintToQr, hintToTree, className }: AsciiTreePr
   };
 
   const hint = view === 'qr' ? hintToTree : hintToQr;
+  const canvas = <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block h-full w-full" />;
+
+  if (!QR_TOGGLE_ENABLED) return <div className={`absolute inset-0 ${className ?? ''}`}>{canvas}</div>;
 
   return (
     <button
@@ -97,7 +102,7 @@ export function AsciiTree({ link, hintToQr, hintToTree, className }: AsciiTreePr
       aria-label={hint}
       className={`absolute inset-0 cursor-pointer ${className ?? ''}`}
     >
-      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 block h-full w-full" />
+      {canvas}
       <p
         ref={hintRef}
         aria-live="polite"
