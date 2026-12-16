@@ -34,39 +34,20 @@ jobs:
     sync-upstream:
         if: vars.IS_FORK_REPO != ''
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false # main 과 dev 는 서로 독립적으로 동기화
+            matrix:
+                branch: [main, dev]
         steps:
             - name: Checkout
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   fetch-depth: 0
                   token: ${{ secrets.SYNC_TOKEN }} # ← GITHUB_TOKEN 대신 SYNC_TOKEN
 
-            - name: Setup Git
+            # 포크는 배포용 사본이라 merge 하지 않고 원본을 그대로 따라간다
+            - name: Sync ${{ matrix.branch }} with upstream
               run: |
-                  git config user.name "github-actions[bot]"
-                  git config user.email "github-actions[bot]@users.noreply.github.com"
-
-            - name: Sync with upstream
-              run: |
-                  echo "🔄 Syncing from upstream: ${{ env.UPSTREAM_REPO }}"
-                  git remote add upstream https://github.com/${{ env.UPSTREAM_REPO }}.git
-                  git fetch upstream
-
-                  # main 브랜치 동기화
-                  echo "📦 Syncing main branch..."
-                  git checkout -B main origin/main
-                  git merge upstream/main --no-edit
-                  git push origin main
-                  echo "✅ main branch synced"
-
-                  # dev 브랜치 동기화
-                  echo "📦 Syncing dev branch..."
-                  git checkout -B dev origin/dev 2>/dev/null || git checkout -b dev upstream/dev
-                  git merge upstream/dev --no-edit
-                  git push origin dev
-                  echo "✅ dev branch synced"
-
-            - name: Summary
-              run: |
-                  echo "✨ Sync completed successfully!"
-                  echo "Upstream: ${{ env.UPSTREAM_REPO }}"
+                  git fetch https://github.com/${{ env.UPSTREAM_REPO }}.git ${{ matrix.branch }}
+                  git push origin FETCH_HEAD:refs/heads/${{ matrix.branch }} --force
+                  echo "✅ ${{ matrix.branch }} synced to $(git rev-parse --short FETCH_HEAD)"
