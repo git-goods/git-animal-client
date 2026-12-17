@@ -8,14 +8,14 @@ import { toast } from 'sonner';
 
 import type { QuizStatus } from '@/app/[locale]/game/quiz/solve/_constants/solveQuiz.constants';
 import { QUIZ_STATUS } from '@/app/[locale]/game/quiz/solve/_constants/solveQuiz.constants';
+import Tabs from '@/components/Tabs/Tabs';
+import TabsList from '@/components/Tabs/TabsList';
+import TabsTrigger from '@/components/Tabs/TabsTrigger';
+import useTabs from '@/components/Tabs/useTabs';
 import { ROUTE } from '@/constants/route';
 import { useRouter } from '@/i18n/routing';
 import { useSegmentLocale } from '@/i18n/useSegmentLocale';
 
-import Tabs from '../../../_components/Tabs/Tabs';
-import TabsList from '../../../_components/Tabs/TabsList';
-import TabsTrigger from '../../../_components/Tabs/TabsTrigger';
-import useTabs from '../../../_components/Tabs/useTabs';
 import type { QuizCategory } from '../../../_constants/quiz.constants';
 import { QUIZ_CATEGORY } from '../../../_constants/quiz.constants';
 import useTodayQuizData from '../../../_hooks/useTodayQuizData';
@@ -73,9 +73,7 @@ const SelectCategorySection = wrap
       <div className="flex h-full w-full flex-1 flex-col items-center justify-center bg-gray-050 px-[16px]">
         <div className="flex w-full flex-col items-center justify-center">
           <h1 className="glyph40-bold [font-family:'Product_Sans'] font-bold text-white">{t('category')}</h1>
-          <h2 className="glyph18-regular mb-[60px] text-white-alpha-90">
-            {t('category-description')}
-          </h2>
+          <h2 className="glyph18-regular mb-[60px] text-white-alpha-90">{t('category-description')}</h2>
           <Tabs value={category} onValueChange={(value) => handleChangeCategory(value as QuizCategory)}>
             <TabsList>
               {categoryRadioProps.map((tabsTriggerItem) => {

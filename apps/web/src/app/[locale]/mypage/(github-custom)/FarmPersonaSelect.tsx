@@ -2,14 +2,18 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { Persona } from '@gitanimals/api';
 import { userQueries } from '@gitanimals/react-query';
-import { Dialog } from '@gitanimals/ui-tailwind';
 import { useQueryClient } from '@tanstack/react-query';
-import { ExpandIcon } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { useChangePersonaVisible } from '@/apis/persona/useChangePersonaVisible';
+import { trackEvent } from '@/lib/analytics';
 
 import { SelectPersonaList } from '../PersonaList';
+
+import { PetPanelHeader } from './PetPanelHeader';
+
+/** 서버가 넘으면 400 을 주는 농장 펫 수. `maximum-pet-count-error` 문구와 같은 값 */
+const FARM_PET_LIMIT = 30;
 
 export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => void }) {
   const queryClient = useQueryClient();
@@ -17,7 +21,6 @@ export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => vo
   const tError = useTranslations('Error');
 
   const [loadingPersona, setLoadingPersona] = useState<string[]>([]);
-  const [isOpen, setIsOpen] = useState(false);
 
   const { mutate } = useChangePersonaVisible({
     throwOnError: false,
@@ -28,6 +31,7 @@ export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => vo
         toast.error(tError('global-error-message'));
       }
     },
+    onSuccess: (_, { visible }) => trackEvent('mypage_change_pet', { type: 'farm', visible }),
     onSettled: async (_, __, variables) => {
       await queryClient.invalidateQueries({ queryKey: userQueries.allPersonasKey() });
       setLoadingPersona((prev) => prev.filter((id) => id !== variables.personaId));
@@ -40,37 +44,13 @@ export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => vo
     mutate({ personaId: persona.id, visible: !persona.visible });
   };
 
-  const personaListProps = {
-    loadingPersona,
-    onSelectPersona,
-  };
-
   return (
-    <div>
-      <section className={selectPetContainerStyle}>
-        <h2 className="glyph18-bold text-white">{t('change-pet')}</h2>
-        <button onClick={() => setIsOpen(true)}>
-          <ExpandIcon color="white" size={20} />
-        </button>
-      </section>
-      <SelectPersonaList {...personaListProps}>
-        <SelectPersonaList.InventoryGrid rows={2} />
-      </SelectPersonaList>
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <Dialog.Content size="lg" scrollable>
-          <Dialog.Title>{t('farm-type-select-pet')}</Dialog.Title>
-          <SelectPersonaList {...personaListProps}>
-            <Dialog.TopSlot>
-              <SelectPersonaList.Toolbar showSearch showVisibilityFilter />
-            </Dialog.TopSlot>
-            <Dialog.Body>
-              <SelectPersonaList.InventoryGrid rows="auto" minRows={2} />
-            </Dialog.Body>
-          </SelectPersonaList>
-        </Dialog.Content>
-      </Dialog>
-    </div>
+    <SelectPersonaList loadingPersona={loadingPersona} onSelectPersona={onSelectPersona}>
+      <SelectPersonaList.Count>
+        {({ selected }) => <PetPanelHeader count={t('farm-pet-count', { count: selected, max: FARM_PET_LIMIT })} />}
+      </SelectPersonaList.Count>
+      <SelectPersonaList.Toolbar showSearch showVisibilityFilter />
+      <SelectPersonaList.CardGrid />
+    </SelectPersonaList>
   );
 }
-
-const selectPetContainerStyle = 'relative flex items-center justify-between mb-[16px]';

@@ -144,16 +144,10 @@
     "copy-link-title": "이미지 복사",
     "copy-link-success": "복사 성공!",
     "line-set-error": "1000 이상은 설정할 수 없습니다.",
-    "apply-button": "적용하기",
-    "customize-size": "Customize Size",
-    "extend-button": "확장",
-    "shrink-button": "축소",
-    "change-pet": "펫 변경",
     "no-mobile-support": "현재 모바일은 지원하지 않습니다.\n데스크탑으로 접속해주세요.",
     "pet-list": "펫 목록",
     "sell-to-other": "Tip. 다른 사용자에게 펫을 팔고싶다면, 경매장을 이용해주세요.",
     "my-pet": "내 펫",
-    "github-custom": "Github Custom",
     "GithubGuide": {
       "upload-button": "내 GitHub에 올리기",
       "modal-title": "복사 완료! 이제 프로필에 붙여넣어요",
@@ -167,9 +161,6 @@
       "create-repo-button": "GitHub에서 저장소 만들기",
       "later-button": "다음에"
     },
-    "invalid-size-error": "유효하지 않은 사이즈",
-    "farm-type-select-pet": "Farm Type에 사용할 펫을 선택해주세요.",
-    "line-type-select-pet": "Line Type에 사용할 펫을 선택해주세요.",
     "evolution": "진화",
     "evolution-result": "진화 성공!",
     "Merge": {
@@ -209,7 +200,7 @@
       "farm-preview-title": "Farm 미리보기",
       "farm-preview-desc": "고른 펫들이 내 농장을 돌아다니는 모습이에요.",
       "farm-pet-title": "펫 고르기",
-      "farm-pet-desc": "농장에 풀어 둘 펫을 눌러서 넣고 빼요. 오른쪽 버튼으로 목록을 크게 볼 수 있어요.",
+      "farm-pet-desc": "농장에 풀어 둘 펫을 눌러서 넣고 빼요. 위 검색창으로 펫을 찾을 수 있어요.",
       "farm-background-title": "배경 고르기",
       "farm-background-desc": "농장 배경을 바꿀 수 있어요.",
       "farm-publish-title": "GitHub에 올리기",
@@ -220,7 +211,18 @@
       "line-pet-desc": "걸어 다닐 펫 한 마리를 골라요.",
       "line-publish-title": "GitHub에 올리기",
       "line-publish-desc": "눌러서 내 GitHub 프로필에 붙여요."
-    }
+    },
+    "customize": "꾸미기",
+    "my-pets": "내 펫",
+    "farm-pet-count": "농장에 보일 펫 {count} / {max}",
+    "farm-background": "농장 배경",
+    "farm-background-count": "상점에서 산 배경 {count}개",
+    "line-pet-count": "고를 펫 1마리",
+    "image-size": "이미지 크기",
+    "width": "가로",
+    "height": "세로",
+    "reset-size": "기본값",
+    "size-hint": "README 에서 이 크기로 보여요"
   },
   "Event": {
     "event-end": "이벤트가 종료되었습니다.",

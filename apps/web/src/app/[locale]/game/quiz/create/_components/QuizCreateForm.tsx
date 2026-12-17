@@ -9,6 +9,10 @@ import { toast } from 'sonner';
 
 import QuizField from '@/app/[locale]/game/quiz/create/_components/QuizField';
 import QuizTextArea from '@/app/[locale]/game/quiz/create/_components/QuizTextArea';
+import Tabs from '@/components/Tabs/Tabs';
+import TabsList from '@/components/Tabs/TabsList';
+import TabsTrigger from '@/components/Tabs/TabsTrigger';
+import useTabs from '@/components/Tabs/useTabs';
 import { ROUTE } from '@/constants/route';
 import type { Locale } from '@/i18n/routing';
 import { LOCALE, useRouter } from '@/i18n/routing';
@@ -16,10 +20,6 @@ import { useSegmentLocale } from '@/i18n/useSegmentLocale';
 import useToggleLocale from '@/i18n/useToggleLocale';
 import { useTypedLocale } from '@/i18n/useTypedLocale';
 
-import Tabs from '../../_components/Tabs/Tabs';
-import TabsList from '../../_components/Tabs/TabsList';
-import TabsTrigger from '../../_components/Tabs/TabsTrigger';
-import useTabs from '../../_components/Tabs/useTabs';
 import type { QuizCategory, QuizLevel } from '../../_constants/quiz.constants';
 import { QUIZ_ANSWER, QUIZ_CATEGORY, QUIZ_LEVEL, QUIZ_RESULT } from '../../_constants/quiz.constants';
 import type { QuizAnswer } from '../../solve/_constants/solveQuiz.constants';
@@ -195,7 +195,11 @@ const QuizCreateForm = () => {
           </Tabs>
         }
       />
-      <Button className="w-full h-[40px] mt-[70px]" disabled={!enabledToCreate || isCreating} onClick={handleCreateQuiz}>
+      <Button
+        className="w-full h-[40px] mt-[70px]"
+        disabled={!enabledToCreate || isCreating}
+        onClick={handleCreateQuiz}
+      >
         {isCreating ? t('creating-quiz-button') : t('create-quiz-button')}
       </Button>
     </form>

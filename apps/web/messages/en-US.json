@@ -143,16 +143,10 @@
     "copy-link-title": "Copy Link",
     "copy-link-success": "Copy success!",
     "line-set-error": "Cannot set more than 1000.",
-    "apply-button": "Apply",
-    "customize-size": "Customize Size",
-    "extend-button": "Extend",
-    "shrink-button": "Shrink",
-    "change-pet": "Change pet",
     "no-mobile-support": "Currently, mobile is not supported.\nPlease connect to the desktop.",
     "pet-list": "Pet list",
     "sell-to-other": "Tip. If you want to sell your pet to other users, please use the auction.",
     "my-pet": "My pet",
-    "github-custom": "Github Custom",
     "GithubGuide": {
       "upload-button": "Add to my GitHub",
       "modal-title": "Copied! Now paste it on your profile",
@@ -166,9 +160,6 @@
       "create-repo-button": "Create a repo on GitHub",
       "later-button": "Later"
     },
-    "invalid-size-error": "Invalid size",
-    "farm-type-select-pet": "Select a pet for Farm Type",
-    "line-type-select-pet": "Select a pet for Line Type",
     "evolution": "Evolution",
     "evolution-result": "Evolution Success!",
     "Merge": {
@@ -208,7 +199,7 @@
       "farm-preview-title": "Farm preview",
       "farm-preview-desc": "This is how your chosen pets roam around your farm.",
       "farm-pet-title": "Choose pets",
-      "farm-pet-desc": "Tap a pet to add it to or remove it from the farm. Use the button on the right to see the full list.",
+      "farm-pet-desc": "Tap a pet to add it to or remove it from the farm. Use the search box above to find a pet.",
       "farm-background-title": "Choose a background",
       "farm-background-desc": "Change your farm background.",
       "farm-publish-title": "Add to GitHub",
@@ -219,7 +210,18 @@
       "line-pet-desc": "Pick the pet that walks on the line.",
       "line-publish-title": "Add to GitHub",
       "line-publish-desc": "Add it to your GitHub profile."
-    }
+    },
+    "customize": "Customize",
+    "my-pets": "My pets",
+    "farm-pet-count": "On farm {count} / {max}",
+    "farm-background": "Farm background",
+    "farm-background-count": "{count, plural, one {# background} other {# backgrounds}}",
+    "line-pet-count": "Pick 1 pet",
+    "image-size": "Image size",
+    "width": "Width",
+    "height": "Height",
+    "reset-size": "Reset",
+    "size-hint": "Shown at this size in your README"
   },
   "Event": {
     "event-end": "Event has ended.",

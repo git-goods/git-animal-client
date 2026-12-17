@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { type Persona } from '@gitanimals/api';
+import { cn } from '@gitanimals/ui-tailwind';
 
 import { SelectPersonaList } from '../PersonaList';
 
@@ -17,7 +18,7 @@ function MypageMyPets() {
   }, []);
 
   return (
-    <div className="flex flex-col">
+    <div className={panelStyle}>
       <SelectedPetTable currentPersona={selectPersona} reset={() => setSelectPersona(null)} />
       <section className={selectPetContainerStyle}>
         <h2 className="heading">{t('pet-list')}</h2>
@@ -41,6 +42,9 @@ function MypageMyPets() {
 }
 
 export default MypageMyPets;
+
+// 사이드바가 있던 때의 오른쪽 판 모양을 그대로 둔다. 본문은 성장 기능이 들어올 때 다시 설계한다
+const panelStyle = cn('flex flex-col p-[24px]', 'mobile:mx-[16px] mobile:p-0');
 
 const captionMessageStyle =
   'glyph18-regular text-white-alpha-75 mt-[16px] opacity-0 animate-[fadeIn_0.5s_ease-in-out_5s_forwards]';
