@@ -86,7 +86,10 @@ const Item = React.forwardRef<
 ));
 Item.displayName = SelectPrimitive.Item.displayName;
 
-export const Select = Object.assign(SelectPrimitive.Root, {
+// radix Root 를 그대로 쓰면 CombineChip·Select 가 같은 객체에 Trigger 등을 덮어써 서로의 스타일이 섞인다
+const Root = (props: React.ComponentProps<typeof SelectPrimitive.Root>) => <SelectPrimitive.Root {...props} />;
+
+export const Select = Object.assign(Root, {
   Group: SelectPrimitive.Group,
   Value: SelectPrimitive.Value,
   Trigger,

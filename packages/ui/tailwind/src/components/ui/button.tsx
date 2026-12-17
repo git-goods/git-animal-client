@@ -24,6 +24,12 @@ const buttonVariants = cva(
           'bg-brand-canary shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#c4c382_inset,0px_3px_0px_0px_#fdfed2_inset] hover:bg-[#EAE78A] hover:shadow-[0px_4px_16px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#C4C382_inset,0px_3px_0px_0px_#fdfed2_inset] active:shadow-[0px_4px_16px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#C4C382_inset,0px_3px_0px_0px_#fdfed2_inset] disabled:bg-gray-800 disabled:shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#a3a3a3_inset,0px_3px_0px_0px_#dbdbdb_inset] disabled:hover:bg-gray-800 disabled:hover:shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#a3a3a3_inset,0px_3px_0px_0px_#dbdbdb_inset]',
         secondary:
           'bg-white shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#A1A1B1_inset,0px_3px_0px_0px_#D2DCFE_inset] hover:bg-gray-900 hover:shadow-[0px_4px_16px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#A1A1B1_inset,0px_3px_0px_0px_#D2DCFE_inset] disabled:bg-gray-800 disabled:shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#A3A3A3_inset,0px_3px_0px_0px_#DBDBDB_inset] disabled:hover:bg-gray-800 disabled:hover:shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25),0px_-3px_0px_0px_#A3A3A3_inset,0px_3px_0px_0px_#DBDBDB_inset]',
+        // 초록 바탕 위 보조 동작용. 테두리만 두어 secondary 보다 낮고, 채워진 필터 칩과도 구분된다
+        outline:
+          'border-white-alpha-50 bg-transparent text-white hover:bg-white-alpha-10 disabled:border-white-alpha-10 disabled:text-white-alpha-25 disabled:hover:bg-transparent',
+        // 가장 낮은 위계. 바탕·테두리 없이 글자만 두는 링크 같은 동작용
+        ghost:
+          'border-transparent bg-transparent text-white-alpha-75 hover:bg-white-alpha-10 hover:text-white disabled:text-white-alpha-25 disabled:hover:bg-transparent',
       },
       size: {
         s: 'glyph14-regular min-h-[32px] px-[24px] py-0',

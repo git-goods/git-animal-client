@@ -19,7 +19,7 @@ const chipTriggerStyle = cva(
     variants: {
       size: {
         small:
-          'h-[30px] gap-[1px] rounded-[6px] border-white-alpha-5 bg-white-alpha-5 glyph12-regular text-white-alpha-50',
+          'h-[30px] gap-[1px] rounded-[6px] border-white-alpha-5 bg-white-alpha-10 glyph12-regular text-white-alpha-75',
         medium:
           'h-[36px] gap-[2px] rounded-[8px] border-white-alpha-25 bg-white-alpha-25 glyph16-regular text-white-alpha-90',
       },
@@ -90,7 +90,10 @@ const Item = React.forwardRef<
 ));
 Item.displayName = ChipPrimitive.Item.displayName;
 
-export const CombineChip = Object.assign(ChipPrimitive.Root, {
+// radix Root 를 그대로 쓰면 CombineChip·Select 가 같은 객체에 Trigger 등을 덮어써 서로의 스타일이 섞인다
+const Root = (props: React.ComponentProps<typeof ChipPrimitive.Root>) => <ChipPrimitive.Root {...props} />;
+
+export const CombineChip = Object.assign(Root, {
   Group: ChipPrimitive.Group,
   Value: ChipPrimitive.Value,
   Trigger,
