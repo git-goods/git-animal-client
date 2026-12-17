@@ -100,7 +100,7 @@ function Overview() {
       <b className="glyph18-bold">{t('total', { count: data.personas.length })}</b>
       <span className="glyph14-regular text-white-alpha-75">{t('how-to')}</span>
       {evolvable > 0 && (
-        <Button variant="secondary" size="s" onClick={() => updateFilter({ evolvableOnly: true })}>
+        <Button variant="outline" size="s" onClick={() => updateFilter({ evolvableOnly: true })}>
           {t('show-evolvable', { count: evolvable })}
         </Button>
       )}
