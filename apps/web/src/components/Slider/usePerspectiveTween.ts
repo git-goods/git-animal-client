@@ -23,8 +23,11 @@ export function usePerspectiveTween(
       const scrollProgress = api.scrollProgress();
       const snapList = api.scrollSnapList();
 
+      // scrollProgress 는 전체 트랙 기준(0~1)이라 슬라이드 한 칸 거리로 바꿔야 flicking 처럼 효과가 보인다
+      const slideUnit = Math.max(1, snapList.length - 1);
+
       snapList.forEach((snap, index) => {
-        const diff = snap - scrollProgress;
+        const diff = (snap - scrollProgress) * slideUnit;
         const abs = Math.abs(diff);
         const rotateY = -diff * 90 * rotate;
         const slideScale = Math.max(0, 1 - abs * scale);
