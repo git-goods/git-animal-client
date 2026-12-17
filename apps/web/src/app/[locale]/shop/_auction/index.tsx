@@ -33,7 +33,7 @@ const TAB_RIGHT_ELEMENT: Record<TabType, ReactNode> = {
 
 export function AuctionSection({ selectedTab }: Props) {
   return (
-    <section className="relative flex flex-col items-center pt-[120px] pl-[256px] pr-[20px] pb-[354px] w-full bg-[linear-gradient(180deg,#000_0%,#004875_38.51%,#005B93_52.46%,#006FB3_73.8%,#0187DB_100%)] mobile:pt-[40px] mobile:pl-[16px] mobile:pr-[16px] mobile:pb-[80px]">
+    <section className="relative flex flex-col items-center pt-[120px] pl-[var(--shop-aside)] pr-[20px] pb-[354px] w-full bg-[linear-gradient(180deg,#000_0%,#004875_38.51%,#005B93_52.46%,#006FB3_73.8%,#0187DB_100%)] mobile:pt-[40px] mobile:pr-[16px] mobile:pb-[80px]">
       <h2 className="glyph82-bold text-white mb-[80px] mobile:glyph48-bold mobile:mb-[40px]">Auction</h2>
 
       <div id="auction" className={panelStyle}>

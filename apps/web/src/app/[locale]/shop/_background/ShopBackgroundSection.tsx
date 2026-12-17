@@ -67,11 +67,10 @@ export const ShopBackgroundSection = wrap
     return (
       <div
         id="background"
+        ref={backgroundRef}
         className="relative flex flex-col items-center p-[120px_20px] w-full scroll-mt-[var(--header-height)] bg-[#6DE575] before:content-[''] before:absolute before:top-[-2px] before:left-0 before:right-0 before:h-[2px] before:bg-[#6DE575] mobile:p-[40px_16px]"
       >
-        <h2 ref={backgroundRef} className="glyph82-bold text-black mb-[80px] mobile:mb-[40px] mobile:glyph40-bold">
-          Background
-        </h2>
+        <h2 className="glyph82-bold text-black mb-[80px] mobile:mb-[40px] mobile:glyph40-bold">Background</h2>
         <EmblaCarousel>
           {backgroundList?.map((item) => (
             <BackgroundItem

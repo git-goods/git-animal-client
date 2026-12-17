@@ -23,17 +23,17 @@ const SECTIONS = [
  * 모바일은 화면을 가리지 않게 접힌 채로 시작한다
  */
 export function ShopNav() {
-  const active = useActiveSection();
   const isMobile = useIsMobile();
-  const [toggled, setOpen] = useState<boolean | null>(null);
+  const [toggled, setToggled] = useState<boolean | null>(null);
   const open = toggled ?? !isMobile;
+  const active = useActiveSection(open);
 
   return (
     <nav className={navStyle}>
       <Points />
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => setToggled(!open)}
         aria-expanded={open}
         aria-label={open ? 'Hide sections' : 'Show sections'}
         className="absolute top-[10px] right-[10px] grid place-items-center w-[24px] h-[24px] rounded-full text-white-alpha-50 hover:text-white hover:bg-white-alpha-10 mobile:top-[6px] mobile:right-[6px]"
@@ -69,22 +69,31 @@ export function ShopNav() {
 
 // 화면 가운데 줄을 넘어간 마지막 구역을 지금 보는 구역으로 친다.
 // 배경 구역은 데이터를 받은 뒤에 그려지므로 그때그때 찾는다
-function useActiveSection() {
+function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string>(SECTIONS[0].id);
 
   useEffect(() => {
+    if (!enabled) return;
+    let frame = 0;
     const update = () => {
+      frame = 0;
       const middle = window.innerHeight / 2;
-      const current = SECTIONS.filter(({ id }) => {
+      const current = SECTIONS.findLast(({ id }) => {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
         return top !== undefined && top <= middle;
-      }).pop();
+      });
       setActive(current?.id ?? SECTIONS[0].id);
     };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [enabled]);
 
   return active;
 }
@@ -107,7 +116,7 @@ const Points = wrap
   });
 
 const navStyle = cn(
-  'fixed top-[calc(var(--header-height)+8px)] left-[20px] z-sticky flex flex-col w-[216px] p-[12px_16px] rounded-[12px]',
+  'fixed top-[calc(var(--header-height)+8px)] left-[20px] z-sticky flex flex-col w-[calc(var(--shop-aside)-40px)] p-[12px_16px] rounded-[12px]',
   'bg-black-alpha-25 backdrop-blur-[7px]',
   'mobile:left-[12px] mobile:w-auto mobile:p-[6px_36px_6px_8px]',
 );
