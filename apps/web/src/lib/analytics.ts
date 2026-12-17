@@ -13,7 +13,35 @@ export const initAnalytics = () => {
   });
 
   // GA는 별도의 초기화가 필요 없음 (Google Analytics 컴포넌트에서 이미 처리됨)
+  labelBotTraffic();
 };
+
+// ponytail: 2026-12 GA4 에서 참여율 1% 미만이던 봇 해상도. 봇이 바뀌면 이 목록만 고친다
+const BOT_SCREENS = ['1280x1200', '800x600'];
+
+const getBotReason = () => {
+  if (navigator.webdriver) return 'webdriver';
+  if (/HeadlessChrome/.test(navigator.userAgent)) return 'headless_ua';
+  if (BOT_SCREENS.includes(`${screen.width}x${screen.height}`)) return 'screen';
+  return null;
+};
+
+const labelBotTraffic = () => {
+  const botReason = getBotReason();
+  if (!botReason) return;
+
+  mixpanel.register({ is_bot: true, bot_reason: botReason });
+  // GA 초기화 스크립트보다 먼저 돌 수 있어 window.gtag 대신 dataLayer 에 직접 넣는다
+  pushGtag('set', 'user_properties', { is_bot: '1', bot_reason: botReason });
+};
+
+function pushGtag(..._args: unknown[]) {
+  const w = window as unknown as { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  // gtag.js 는 배열이 아닌 arguments 객체만 명령으로 읽는다
+  // eslint-disable-next-line prefer-rest-params
+  w.dataLayer.push(arguments);
+}
 
 export const trackEvent = (eventName: string, properties?: Record<string, any>) => {
   if (!isProd) return;
