@@ -81,7 +81,7 @@ const stickyStyle = cn(
   'mobile:sticky mobile:top-[60px] mobile:z-floating mobile:bg-green-500 mobile:px-[16px] mobile:py-[12px] mobile:gap-[10px]',
 );
 
-const optionsStyle = 'flex-1 min-h-0 flex flex-col justify-end mobile:px-[16px] mobile:pt-[4px]';
+const optionsStyle = 'flex-1 min-h-0 flex flex-col mobile:px-[16px] mobile:pt-[4px]';
 
 const petsStyle = cn(
   'flex flex-col min-h-0 rounded-[16px] bg-white-alpha-10 p-[16px]',

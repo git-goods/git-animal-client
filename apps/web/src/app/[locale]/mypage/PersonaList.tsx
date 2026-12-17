@@ -16,6 +16,7 @@ import { PersonaListToolbar } from '@/components/PersonaListToolbar';
 import { useClientUser } from '@/hooks/clientAuth';
 import type { PersonaFilterState } from '@/hooks/persona/usePersonaListFilter';
 import { usePersonaListFilter } from '@/hooks/persona/usePersonaListFilter';
+import { customScrollStyle } from '@/styles/scrollStyle';
 
 import { MemoizedPersonaCard } from './PersonaCard';
 
@@ -95,9 +96,28 @@ function Grid() {
 }
 
 // 꾸미기용: 이름·레벨이 보이는 카드를 세로로 스크롤한다. 아래 끝은 흐려서 뒤에 더 있음을 알린다
+const CARD_PAGE = 60;
+
 function CardGrid() {
   const t = useTranslations('Mypage.Filter');
   const { filteredList, selectedIds, onSelectPersona, loadingPersona } = useSelectPersonaListContext();
+
+  // 펫이 천 마리를 넘는 사람도 있어, 끝에 닿을 때마다 조금씩 더 그린다
+  const [limit, setLimit] = useState(CARD_PAGE);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => setLimit(CARD_PAGE), [filteredList]);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setLimit((prev) => prev + CARD_PAGE),
+      { rootMargin: '200px' },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [limit, filteredList]);
 
   if (filteredList.length === 0) {
     return <p className={emptyStyle}>{t('no-results')}</p>;
@@ -105,7 +125,7 @@ function CardGrid() {
 
   return (
     <div className={cardGridStyle}>
-      {filteredList.map((persona) => (
+      {filteredList.slice(0, limit).map((persona) => (
         <MemoizedPersonaCard
           key={persona.id}
           persona={persona}
@@ -114,11 +134,13 @@ function CardGrid() {
           loading={loadingPersona?.includes(persona.id) ?? false}
         />
       ))}
+      {limit < filteredList.length && <div ref={sentinelRef} className="col-span-full h-[1px]" />}
     </div>
   );
 }
 
 const cardGridStyle = cn(
+  customScrollStyle,
   'grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-[10px] content-start min-h-0 flex-1 overflow-y-auto',
   'pr-[4px] pb-[40px] [mask-image:linear-gradient(#000_90%,transparent)]',
   'mobile:grid-cols-4 mobile:gap-[8px] mobile:overflow-visible mobile:pb-0 mobile:[mask-image:none]',
