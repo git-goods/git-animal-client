@@ -50,6 +50,8 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
     setDraft({ width: String(width), height: String(height) });
   }, [width, height]);
 
+  const pendingRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
     const w = Number(draft.width);
     const h = Number(draft.height);
@@ -58,17 +60,32 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
       toast.error(t('line-set-error'));
       return;
     }
-    if (!(w >= LINE_SIZE.min && h >= LINE_SIZE.min)) return;
-    const timer = setTimeout(() => {
+    if (!isValidSize(w) || !isValidSize(h)) return;
+    const apply = () => {
+      pendingRef.current = null;
       sentRef.current = { width: w, height: h };
       onChange(w, h);
-    }, APPLY_DELAY_MS);
-    return () => clearTimeout(timer);
+    };
+    pendingRef.current = apply;
+    const timer = setTimeout(apply, APPLY_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+      pendingRef.current = null;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draft]);
 
+  // 칸을 떠날 때: 기다리던 값은 바로 반영하고(탭을 바로 누르면 늦게 반영돼 이동과 겹친다),
+  // 받아들일 수 없는 값(빈칸·0·1000 초과·소수)은 실제로 쓰이는 크기로 되돌린다
+  const onBlur = () => {
+    if (pendingRef.current) return pendingRef.current();
+    if (!isValidSize(Number(draft.width)) || !isValidSize(Number(draft.height))) {
+      setDraft({ width: String(width), height: String(height) });
+    }
+  };
+
   return (
-    <section>
+    <section onBlur={onBlur}>
       <h2 className="glyph15-bold text-white mb-[10px]">{t('image-size')}</h2>
       <div className="flex items-end gap-[10px]">
         <SizeField label={t('width')} value={draft.width} onChange={(v) => setDraft((d) => ({ ...d, width: v }))} />
@@ -93,6 +110,10 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
   );
 }
 
+function isValidSize(value: number) {
+  return Number.isInteger(value) && value >= LINE_SIZE.min && value <= LINE_SIZE.max;
+}
+
 function SizeField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
     <label className="flex flex-col gap-[4px] glyph12-regular text-white-alpha-75">
@@ -102,6 +123,7 @@ function SizeField({ label, value, onChange }: { label: string; value: string; o
         inputMode="numeric"
         min={LINE_SIZE.min}
         max={LINE_SIZE.max}
+        step={1}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-[110px] mobile:w-[96px]"

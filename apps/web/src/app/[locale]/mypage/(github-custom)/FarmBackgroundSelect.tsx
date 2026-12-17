@@ -9,6 +9,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { useClientSession, useClientUser } from '@/hooks/clientAuth';
 import { trackEvent } from '@/lib/analytics';
+import { customScrollStyle } from '@/styles/scrollStyle';
 import { getBackgroundImage } from '@/utils/image';
 import { formatTypeName } from '@/utils/typeName';
 
@@ -83,8 +84,9 @@ function BackgroundItem({ type, isSelected, onClick }: { type: string; isSelecte
 }
 
 const listStyle = cn(
-  'grid grid-flow-col auto-cols-[138px] gap-[10px] overflow-x-auto pb-[4px]',
-  '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(90deg,#000_88%,transparent)]',
+  // 마우스 휠로는 가로로 못 넘기므로 얇은 스크롤바를 보여 준다
+  customScrollStyle,
+  'grid grid-flow-col auto-cols-[138px] gap-[10px] overflow-x-auto pb-[8px]',
   'mobile:auto-cols-[116px] mobile:-mr-[16px]',
 );
 
