@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useReducer } from 'react';
-import { useTranslations } from 'next-intl';
 
 import { getGitanimalsFarmString, GitanimalsFarm } from '@/components/Gitanimals';
 import { useClientUser } from '@/hooks/clientAuth';
@@ -13,8 +12,6 @@ import { useGithubPublish } from './useGithubPublish';
 import { useMypageTour } from './useMypageTour';
 
 export function FarmType() {
-  const t = useTranslations('Mypage');
-
   const { name } = useClientUser();
   const publish = useGithubPublish();
   useMypageTour('farm');
