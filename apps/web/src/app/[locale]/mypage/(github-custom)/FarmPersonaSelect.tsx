@@ -31,6 +31,7 @@ export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => vo
         toast.error(tError('global-error-message'));
       }
     },
+    onSuccess: (_, { visible }) => trackEvent('mypage_change_pet', { type: 'farm', visible }),
     onSettled: async (_, __, variables) => {
       await queryClient.invalidateQueries({ queryKey: userQueries.allPersonasKey() });
       setLoadingPersona((prev) => prev.filter((id) => id !== variables.personaId));
@@ -40,7 +41,6 @@ export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => vo
 
   const onSelectPersona = (persona: Persona) => {
     setLoadingPersona((prev) => [...prev, persona.id]);
-    trackEvent('mypage_change_pet', { type: 'farm', visible: !persona.visible });
     mutate({ personaId: persona.id, visible: !persona.visible });
   };
 

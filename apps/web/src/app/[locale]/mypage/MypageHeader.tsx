@@ -16,54 +16,56 @@ const headerStyle = cn(
   'mobile:flex-col mobile:items-stretch mobile:h-auto mobile:gap-[6px] mobile:px-[16px] mobile:pt-[14px]',
 );
 
-export const MypageHeader = wrap
-  .ErrorBoundary({ fallback: <header className={headerStyle} /> })
-  .Suspense({
-    fallback: (
-      <header className={headerStyle}>
-        <Skeleton className="h-[34px] w-[34px] rounded-full" />
-      </header>
-    ),
-  })
-  .on(function MypageHeader() {
+export function MypageHeader() {
+  const t = useTranslations('Mypage');
+  const pathname = usePathname();
+
+  const tabs = [
+    { href: '/mypage', label: t('customize') },
+    { href: '/mypage/my-pet', label: t('my-pet') },
+  ] as const;
+
+  return (
+    <header className={headerStyle}>
+      <Profile />
+      <nav className={tabListStyle}>
+        {tabs.map((tab) => (
+          <Link
+            key={tab.href}
+            href={tab.href}
+            className={cn(tabStyle, pathname === tab.href && tabSelectedStyle)}
+            aria-current={pathname === tab.href ? 'page' : undefined}
+          >
+            {tab.label}
+          </Link>
+        ))}
+      </nav>
+      <Link href="/laboratory" className={cn(labStyle, 'ml-auto mobile:hidden')}>
+        {t('laboratory')} →
+      </Link>
+    </header>
+  );
+}
+
+const Profile = wrap
+  .ErrorBoundary({ fallback: null })
+  .Suspense({ fallback: <Skeleton className="h-[34px] w-[34px] rounded-full self-center" /> })
+  .on(function Profile() {
     const t = useTranslations('Mypage');
-    const pathname = usePathname();
     const { data } = useSuspenseQuery(userQueries.userOptions());
 
-    const tabs = [
-      { href: '/mypage', label: t('customize') },
-      { href: '/mypage/my-pet', label: t('my-pet') },
-    ] as const;
-
     return (
-      <header className={headerStyle}>
-        <div className={profileStyle}>
-          <img src={data.profileImage ?? ''} alt="" width={34} height={34} className={avatarStyle} />
-          <p className="glyph18-bold text-white">{data.username}</p>
-          <span className={pointStyle}>
-            <Image src="/mypage/coin.svg" alt="coin" width={16} height={16} />
-            {addNumberComma(data.points ?? 0)}
-          </span>
-          <Link href="/laboratory" className={cn(labStyle, 'hidden mobile:block')}>
-            {t('laboratory')} →
-          </Link>
-        </div>
-        <nav className={tabListStyle}>
-          {tabs.map((tab) => (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className={cn(tabStyle, pathname === tab.href && tabSelectedStyle)}
-              aria-current={pathname === tab.href ? 'page' : undefined}
-            >
-              {tab.label}
-            </Link>
-          ))}
-        </nav>
-        <Link href="/laboratory" className={cn(labStyle, 'ml-auto mobile:hidden')}>
+      <div className={profileStyle}>
+        <img src={data.profileImage ?? ''} alt="" width={34} height={34} className={avatarStyle} />
+        <p className="glyph18-bold text-white">{data.username}</p>
+        <span className={pointStyle}>
+          <Image src="/mypage/coin.svg" alt="coin" width={16} height={16} />
+          {addNumberComma(data.points ?? 0)}
+        </span>
+        <Link href="/laboratory" className={cn(labStyle, 'hidden mobile:block')}>
           {t('laboratory')} →
         </Link>
-      </header>
+      </div>
     );
   });
 

@@ -57,7 +57,7 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
     const h = Number(draft.height);
     if (w === width && h === height) return;
     if (w > LINE_SIZE.max || h > LINE_SIZE.max) {
-      toast.error(t('line-set-error'));
+      toast.error(t('line-set-error'), { id: 'line-size-max' });
       return;
     }
     if (!isValidSize(w) || !isValidSize(h)) return;
