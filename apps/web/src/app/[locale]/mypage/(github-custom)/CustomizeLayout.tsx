@@ -84,8 +84,9 @@ const stickyStyle = cn(
 const optionsStyle = 'flex-1 min-h-0 flex flex-col mobile:px-[16px] mobile:pt-[4px]';
 
 const petsStyle = cn(
-  'flex flex-col min-h-0 rounded-[16px] bg-white-alpha-10 p-[16px]',
-  'mobile:bg-transparent mobile:rounded-none mobile:pt-[18px]',
+  // 폴더 판 안에서 상자를 또 겹치지 않도록 배경 없이 세로선으로만 나눈다
+  'flex flex-col min-h-0 pl-[24px] border-l border-solid border-white-alpha-10',
+  'mobile:px-[16px] mobile:border-l-0 mobile:pt-[18px]',
 );
 
 const publishStyle = cn(

@@ -12,7 +12,7 @@ import { Link, usePathname } from '@/i18n/routing';
 import { addNumberComma } from '@/utils/number';
 
 const headerStyle = cn(
-  'flex items-end gap-[24px] h-[64px] px-[16px] shrink-0',
+  'flex items-end gap-[24px] h-[64px] pl-[32px] pr-[32px] shrink-0',
   'mobile:flex-col mobile:items-stretch mobile:h-auto mobile:gap-[6px] mobile:px-[16px] mobile:pt-[14px]',
 );
 
@@ -37,6 +37,17 @@ export const MypageHeader = wrap
 
     return (
       <header className={headerStyle}>
+        <div className={profileStyle}>
+          <img src={data.profileImage ?? ''} alt="" width={34} height={34} className={avatarStyle} />
+          <p className="glyph18-bold text-white">{data.username}</p>
+          <span className={pointStyle}>
+            <Image src="/mypage/coin.svg" alt="coin" width={16} height={16} />
+            {addNumberComma(data.points ?? 0)}
+          </span>
+          <Link href="/laboratory" className={cn(labStyle, 'hidden mobile:block')}>
+            {t('laboratory')} →
+          </Link>
+        </div>
         <nav className={tabListStyle}>
           {tabs.map((tab) => (
             <Link
@@ -49,25 +60,14 @@ export const MypageHeader = wrap
             </Link>
           ))}
         </nav>
-        <div className={profileStyle}>
-          <img src={data.profileImage ?? ''} alt="" width={34} height={34} className={avatarStyle} />
-          <p className="glyph18-bold text-white">{data.username}</p>
-          <span className={pointStyle}>
-            <Image src="/mypage/coin.svg" alt="coin" width={16} height={16} />
-            {addNumberComma(data.points ?? 0)}
-          </span>
-          <Link href="/laboratory" className={cn(labStyle, 'hidden mobile:block')}>
-            {t('laboratory')} →
-          </Link>
-        </div>
-        <Link href="/laboratory" className={cn(labStyle, 'mobile:hidden')}>
+        <Link href="/laboratory" className={cn(labStyle, 'ml-auto mobile:hidden')}>
           {t('laboratory')} →
         </Link>
       </header>
     );
   });
 
-const profileStyle = 'flex items-center gap-[10px] ml-auto self-center mobile:ml-0 mobile:self-stretch mobile:order-first';
+const profileStyle = 'flex items-center gap-[10px] self-center mobile:self-stretch';
 
 const avatarStyle = 'w-[34px] h-[34px] rounded-full bg-white object-cover';
 
@@ -90,6 +90,5 @@ const tabSelectedStyle = cn(
   'text-white hover:text-white bg-black-alpha-10',
   "before:content-[''] before:absolute before:bottom-0 before:-left-[16px] before:w-[16px] before:h-[16px] before:bg-[radial-gradient(circle_at_0_0,transparent_16px,rgba(0,0,0,0.1)_16.5px)]",
   "after:content-[''] after:absolute after:bottom-0 after:-right-[16px] after:w-[16px] after:h-[16px] after:bg-[radial-gradient(circle_at_100%_0,transparent_16px,rgba(0,0,0,0.1)_16.5px)]",
-  'first:before:hidden',
   'mobile:bg-transparent mobile:border-white mobile:before:hidden mobile:after:hidden',
 );
