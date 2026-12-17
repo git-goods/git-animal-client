@@ -76,12 +76,14 @@ export function SinglePetPanel({ currentPersona, reset }: SinglePetPanelProps) {
   };
 
   const onMergeClick = () => {
+    trackEvent('click_pet_merge', { pet_name: currentPersona.type, page_name: 'mypage', location: 'my_pet' });
     overlay.open(({ isOpen, close }) => (
       <MergePersona key={currentPersona.id} isOpen={isOpen} onClose={() => close()} targetPersona={currentPersona} />
     ));
   };
 
   const onEvolutionClick = () => {
+    trackEvent('click_pet_evolution', { pet_name: currentPersona.type, page_name: 'mypage', location: 'my_pet' });
     overlay.open(({ isOpen, close }) => (
       <EvolutionPersona
         key={currentPersona.id}

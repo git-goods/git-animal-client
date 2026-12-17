@@ -2,6 +2,7 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import type { Persona } from '@gitanimals/api';
 
 import type { AnimalTierType } from '@/constants/animalTier';
+import { trackEvent } from '@/lib/analytics';
 import { getAnimalTierInfo, getPersonaGradePriority } from '@/utils/animals';
 
 export type SortBy = 'grade' | 'level-desc' | 'level-asc' | 'tier' | 'name';
@@ -103,6 +104,9 @@ export function usePersonaListFilter(personas: Persona[], initialState?: Partial
   );
 
   const updateFilter = (partial: Partial<PersonaFilterState>) => {
+    // 검색어·최대 레벨은 글자마다 바뀌어 뺀다
+    const { searchQuery: _q, maxLevel: _m, ...changed } = partial;
+    if (Object.keys(changed).length) trackEvent('filter_persona_list', changed);
     setFilterState((prev) => ({ ...prev, ...partial }));
   };
 

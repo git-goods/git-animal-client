@@ -36,7 +36,8 @@ export const ShopBackgroundSection = wrap
 
     const queryClient = getQueryClient();
     const { mutate: buyBackground } = useBuyBackground({
-      onSuccess: () => {
+      onSuccess: (_, { type }) => {
+        trackEvent('complete_buy_background', { background: type });
         queryClient.invalidateQueries({ queryKey: renderUserQueries.getMyBackground(name).queryKey });
 
         toast.success(t('buy-success'));
