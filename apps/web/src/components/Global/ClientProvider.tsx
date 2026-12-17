@@ -6,9 +6,9 @@ import { domMax, LazyMotion } from 'framer-motion';
 import { OverlayProvider } from 'overlay-kit';
 
 import { registerInterceptors } from '@/apis/interceptor';
-import QueryClientProvider from '@/apis/QueryClientProvider';
 import Monitoring from '@/components/Global/Monitoring';
 
+import QueryClientProvider from './QueryClientProvider';
 import SessionLoader from './SessionLoader';
 
 // server root layout 모듈은 브라우저에서 돌지 않아 클라이언트 인터셉터는 여기서 등록한다.

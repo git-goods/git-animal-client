@@ -4,10 +4,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Heart } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { createOrUpdateUpvote } from '@/apis/laboratory/feedback';
-import { LABORATORY_FEEDBACK_QUERY_KEYS, upvoteQueryOptions } from '@/apis/laboratory/useLaboratoryFeedback';
-import { Link } from '@/i18n/routing';
 import { useClientUser } from '@/hooks/clientAuth';
+import { Link } from '@/i18n/routing';
+
+import { createOrUpdateUpvote } from './_apis/feedback';
+import { LABORATORY_FEEDBACK_QUERY_KEYS, upvoteQueryOptions } from './_apis/useLaboratoryFeedback';
 
 interface LaboratoryItem {
   id: string;

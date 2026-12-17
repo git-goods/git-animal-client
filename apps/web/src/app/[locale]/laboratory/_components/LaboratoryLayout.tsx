@@ -6,9 +6,10 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, Heart } from 'lucide-react';
 import { toast } from 'sonner';
 
-import { createOrUpdateUpvote } from '@/apis/laboratory/feedback';
-import { LABORATORY_FEEDBACK_QUERY_KEYS, upvoteQueryOptions } from '@/apis/laboratory/useLaboratoryFeedback';
 import { useClientUser } from '@/hooks/clientAuth';
+
+import { createOrUpdateUpvote } from '../_apis/feedback';
+import { LABORATORY_FEEDBACK_QUERY_KEYS, upvoteQueryOptions } from '../_apis/useLaboratoryFeedback';
 
 interface LaboratoryLayoutProps {
   children: ReactNode;
