@@ -35,7 +35,7 @@ interface SelectPersonaListContextValue {
 
 const SelectPersonaListContext = createContext<SelectPersonaListContextValue | null>(null);
 
-function useSelectPersonaListContext() {
+export function useSelectPersonaListContext() {
   const ctx = useContext(SelectPersonaListContext);
   if (!ctx) throw new Error('SelectPersonaList compound components must be used within <SelectPersonaList>');
   return ctx;
@@ -52,9 +52,10 @@ interface ToolbarProps {
   showSearch?: boolean;
   showVisibilityFilter?: boolean;
   showEvolvableFilter?: boolean;
+  showLevelFilters?: boolean;
 }
 
-function Toolbar({ showSearch, showVisibilityFilter, showEvolvableFilter }: ToolbarProps) {
+function Toolbar({ showSearch, showVisibilityFilter, showEvolvableFilter, showLevelFilters }: ToolbarProps) {
   const { filterState, updateFilter, resetFilter, counts, isFiltering } = useSelectPersonaListContext();
 
   return (
@@ -67,6 +68,7 @@ function Toolbar({ showSearch, showVisibilityFilter, showEvolvableFilter }: Tool
       showSearch={showSearch}
       showVisibilityFilter={showVisibilityFilter}
       showEvolvableFilter={showEvolvableFilter}
+      showLevelFilters={showLevelFilters}
     />
   );
 }
@@ -100,7 +102,8 @@ const CARD_PAGE = 60;
 
 function CardGrid() {
   const t = useTranslations('Mypage.Filter');
-  const { filteredList, filterState, selectedIds, onSelectPersona, loadingPersona } = useSelectPersonaListContext();
+  const { filteredList, filterState, selectedIds, onSelectPersona, loadingPersona, isSpecialEffect } =
+    useSelectPersonaListContext();
 
   // 펫이 천 마리를 넘는 사람도 있어, 끝에 닿을 때마다 조금씩 더 그린다
   const [limit, setLimit] = useState(CARD_PAGE);
@@ -133,6 +136,7 @@ function CardGrid() {
           isSelected={selectedIds.has(persona.id)}
           onSelect={onSelectPersona}
           loading={loadingPersona?.includes(persona.id) ?? false}
+          showEvolvable={isSpecialEffect}
         />
       ))}
       {limit < filteredList.length && <div ref={sentinelRef} className="col-span-full h-[1px]" />}

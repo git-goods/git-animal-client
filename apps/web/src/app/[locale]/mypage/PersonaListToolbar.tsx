@@ -26,6 +26,8 @@ export interface PersonaListToolbarProps {
   showVisibilityFilter?: boolean;
   /** 진화 가능 필터 표시 여부 */
   showEvolvableFilter?: boolean;
+  /** 레벨 상한, 중복만 필터 표시 여부 */
+  showLevelFilters?: boolean;
 }
 
 const GRADE_OPTIONS: { value: GradeFilter; labelKey: string }[] = [
@@ -49,6 +51,9 @@ const VISIBILITY_OPTIONS: { value: VisibilityFilter; labelKey: string }[] = [
   { value: 'HIDDEN', labelKey: 'filter-hidden' },
 ];
 
+const toggleChipStyle =
+  'glyph12-regular h-[30px] cursor-pointer rounded-[6px] border border-solid border-transparent bg-white-alpha-5 px-[12px] py-[6px] text-white-alpha-50 transition-all duration-150 [transition-timing-function:ease] hover:bg-white-alpha-10 data-[active]:border-brand-sky data-[active]:bg-brand-sky_25 data-[active]:text-white-alpha-90';
+
 const SORT_OPTIONS: { value: SortBy; labelKey: string }[] = [
   { value: 'grade', labelKey: 'sort-grade' },
   { value: 'level-desc', labelKey: 'sort-level-desc' },
@@ -66,6 +71,7 @@ export function PersonaListToolbar({
   showSearch = false,
   showVisibilityFilter = false,
   showEvolvableFilter = false,
+  showLevelFilters = false,
 }: PersonaListToolbarProps) {
   const t = useTranslations('Mypage.Filter');
 
@@ -133,12 +139,36 @@ export function PersonaListToolbar({
         {/* 진화 가능 필터 */}
         {showEvolvableFilter && (
           <button
-            className="glyph12-regular h-[30px] cursor-pointer rounded-[6px] border border-solid border-transparent bg-white-alpha-5 px-[12px] py-[6px] text-white-alpha-50 transition-all duration-150 [transition-timing-function:ease] hover:bg-white-alpha-10 data-[active]:border-brand-sky data-[active]:bg-brand-sky_25 data-[active]:text-white-alpha-90"
+            className={toggleChipStyle}
             data-active={filterState.evolvableOnly || undefined}
             onClick={() => onFilterChange({ evolvableOnly: !filterState.evolvableOnly })}
           >
             {t('evolvable-only')}
           </button>
+        )}
+
+        {showLevelFilters && (
+          <>
+            <label className={toggleChipStyle} data-active={filterState.maxLevel !== null || undefined}>
+              Lv ≤
+              <input
+                type="number"
+                min={0}
+                inputMode="numeric"
+                value={filterState.maxLevel ?? ''}
+                onChange={(e) => onFilterChange({ maxLevel: e.target.value === '' ? null : Number(e.target.value) })}
+                aria-label={t('max-level')}
+                className="ml-[4px] w-[44px] bg-transparent text-white outline-none"
+              />
+            </label>
+            <button
+              className={toggleChipStyle}
+              data-active={filterState.duplicateOnly || undefined}
+              onClick={() => onFilterChange({ duplicateOnly: !filterState.duplicateOnly })}
+            >
+              {t('duplicate-only')}
+            </button>
+          </>
         )}
 
         {/* 정렬 */}

@@ -2,7 +2,7 @@
 import { memo } from 'react';
 import type { Persona } from '@gitanimals/api';
 import { cn } from '@gitanimals/ui-tailwind';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Sparkles } from 'lucide-react';
 
 import { getPersonaImage } from '@/utils/image';
 import { formatTypeName } from '@/utils/typeName';
@@ -14,9 +14,11 @@ interface Props {
   isSelected: boolean;
   loading: boolean;
   onSelect: (persona: Persona) => void;
+  /** 진화할 수 있으면 왼쪽 위에 표시 (내 펫) */
+  showEvolvable?: boolean;
 }
 
-function PersonaCard({ persona, isSelected, loading, onSelect }: Props) {
+function PersonaCard({ persona, isSelected, loading, onSelect, showEvolvable }: Props) {
   const name = formatTypeName(persona.type);
 
   return (
@@ -40,6 +42,9 @@ function PersonaCard({ persona, isSelected, loading, onSelect }: Props) {
       />
       <b className={cn(nameStyle, isSelected && 'font-bold')}>{name}</b>
       <span className="glyph12-regular text-white-alpha-75">Lv.{persona.level}</span>
+      {showEvolvable && persona.isEvolutionable && (
+        <Sparkles className="absolute top-[6px] left-[6px] text-brand-sky" size={16} aria-label="evolvable" />
+      )}
       {isSelected && <SelectedBadge />}
       {loading && <Loader2 className="absolute inset-0 m-auto animate-spin text-white" size={24} />}
     </button>

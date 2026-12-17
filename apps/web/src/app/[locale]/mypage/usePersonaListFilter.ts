@@ -14,6 +14,10 @@ export interface PersonaFilterState {
   tier: TierFilter;
   visibility: VisibilityFilter;
   evolvableOnly: boolean;
+  /** 이 레벨 이하만. null 이면 제한 없음 */
+  maxLevel: number | null;
+  /** 같은 종류가 2마리 이상인 펫만 */
+  duplicateOnly: boolean;
   sortBy: SortBy;
   searchQuery: string;
 }
@@ -23,6 +27,8 @@ const DEFAULT_FILTER_STATE: PersonaFilterState = {
   tier: 'ALL',
   visibility: 'ALL',
   evolvableOnly: false,
+  maxLevel: null,
+  duplicateOnly: false,
   sortBy: 'grade',
   searchQuery: '',
 };
@@ -35,16 +41,21 @@ const TIER_PRIORITY: Record<string, number> = {
 };
 
 function getPersonaTier(persona: Persona): AnimalTierType {
-  return getAnimalTierInfo(Number(persona.dropRate));
+  return getAnimalTierInfo(Number(persona.dropRate.replace('%', '')));
 }
 
 function filterPersonas(personas: Persona[], state: PersonaFilterState, deferredSearch: string): Persona[] {
+  const typeCounts = new Map<string, number>();
+  if (state.duplicateOnly) personas.forEach((p) => typeCounts.set(p.type, (typeCounts.get(p.type) ?? 0) + 1));
+
   return personas.filter((p) => {
     if (state.grade !== 'ALL' && p.grade !== state.grade) return false;
     if (state.tier !== 'ALL' && getPersonaTier(p) !== state.tier) return false;
     if (state.visibility === 'VISIBLE' && !p.visible) return false;
     if (state.visibility === 'HIDDEN' && p.visible) return false;
     if (state.evolvableOnly && !p.isEvolutionable) return false;
+    if (state.maxLevel !== null && Number(p.level) > state.maxLevel) return false;
+    if (state.duplicateOnly && (typeCounts.get(p.type) ?? 0) < 2) return false;
     if (deferredSearch && !p.type.toLowerCase().includes(deferredSearch.toLowerCase())) return false;
     return true;
   });
@@ -104,6 +115,8 @@ export function usePersonaListFilter(personas: Persona[], initialState?: Partial
     filterState.tier !== 'ALL' ||
     filterState.visibility !== 'ALL' ||
     filterState.evolvableOnly ||
+    filterState.maxLevel !== null ||
+    filterState.duplicateOnly ||
     filterState.searchQuery !== '';
 
   return {

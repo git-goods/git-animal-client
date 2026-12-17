@@ -18,12 +18,6 @@ interface LaboratoryItem {
 
 const list: LaboratoryItem[] = [
   {
-    id: 'property-pet-sell',
-    title: '레벨, 타입 같은 펫 한번에 팔기',
-    description: '펫 레벨, 타입 등 펫 속성을 선택하여 한번에 팔 수 있어요.',
-    href: '/laboratory/property-pet-sell',
-  },
-  {
     id: 'multi-merge',
     title: '펫 합치기',
     description: '펫을 선택하여 한번에 합칠 수 있어요.',
