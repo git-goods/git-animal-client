@@ -195,7 +195,11 @@ const QuizCreateForm = () => {
           </Tabs>
         }
       />
-      <Button className="w-full h-[40px] mt-[70px]" disabled={!enabledToCreate || isCreating} onClick={handleCreateQuiz}>
+      <Button
+        className="w-full h-[40px] mt-[70px]"
+        disabled={!enabledToCreate || isCreating}
+        onClick={handleCreateQuiz}
+      >
         {isCreating ? t('creating-quiz-button') : t('create-quiz-button')}
       </Button>
     </form>

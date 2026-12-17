@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { Link } from '@/i18n/routing';
-import type { PaginationSchema } from '@/schema/pagination';
+
+import type { PaginationSchema } from './types';
 
 export function PaginationServer(props: { generateMoveLink: (props: { page: number }) => string } & PaginationSchema) {
   const getPaginationGroup = () => {

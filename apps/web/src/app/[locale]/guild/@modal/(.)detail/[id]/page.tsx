@@ -6,7 +6,7 @@ import { guildQueries } from '@gitanimals/react-query';
 import { Button, Skeleton } from '@gitanimals/ui-tailwind';
 import { useQuery } from '@tanstack/react-query';
 
-import RouteModal from '@/components/RouteModal';
+import RouteModal from '@/app/[locale]/guild/_components/RouteModal';
 import { Link } from '@/i18n/routing';
 
 import { GuildDetail } from '../../../(subpage)/detail/GuildDetail';

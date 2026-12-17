@@ -3,7 +3,7 @@
 import { createPortal } from 'react-dom';
 import { Toaster } from 'sonner';
 
-import FeedBack from './FeedbackForm';
+import FeedBack from './FeedbackForm/FeedbackForm';
 import { LoginCallbackWatcher } from './LoginCallbackWatcher';
 import { SessionExpiredDialog } from './SessionExpiredDialog';
 import { DialogComponent } from './useDialog';

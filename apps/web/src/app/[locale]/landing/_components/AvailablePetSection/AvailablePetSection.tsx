@@ -6,7 +6,7 @@ import { auctionQueries, identityQueries, renderStatsQueries } from '@gitanimals
 import { AnchorButton } from '@gitanimals/ui-tailwind';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
-import { Responsive } from '@/components/Responsive';
+import { Responsive } from '../Responsive';
 
 import AnimalSlider from './AnimalSlider';
 

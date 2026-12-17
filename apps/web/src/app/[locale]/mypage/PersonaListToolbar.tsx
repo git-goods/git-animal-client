@@ -5,13 +5,14 @@ import { CombineChip, SearchBar } from '@gitanimals/ui-tailwind';
 import { RotateCcwIcon } from 'lucide-react';
 
 import { ANIMAL_TIER_INFO } from '@/constants/animalTier';
+
 import type {
   GradeFilter,
   PersonaFilterState,
   SortBy,
   TierFilter,
   VisibilityFilter,
-} from '@/hooks/persona/usePersonaListFilter';
+} from './usePersonaListFilter';
 
 export interface PersonaListToolbarProps {
   filterState: PersonaFilterState;

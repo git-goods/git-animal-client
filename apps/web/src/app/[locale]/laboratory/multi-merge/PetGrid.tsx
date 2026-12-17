@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 
-import { DragSelectContainer } from '../../../../components/DragSelect';
-
+import { DragSelectContainer } from './DragSelect';
 import { MemoizedPersonaItem } from './MergePersonaItem';
 
 type Persona = {
