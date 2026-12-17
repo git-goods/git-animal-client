@@ -76,11 +76,12 @@ const pointStyle = 'flex items-center gap-[4px] glyph14-regular text-white-alpha
 const labStyle = 'glyph14-regular text-white-alpha-75 hover:text-white mobile:ml-auto';
 
 const tabListStyle =
-  'flex gap-[20px] self-stretch mobile:h-[44px] mobile:border-b mobile:border-solid mobile:border-white-alpha-10';
+  'flex items-center ml-[16px] mobile:ml-0 mobile:self-center mobile:bg-black-alpha-25 mobile:p-[4px] mobile:rounded-[16px]';
 
+// 상점 탭(shop/_auction/Tab.tsx)과 같은 모양
 const tabStyle = cn(
-  'h-full flex items-center px-[2px] glyph18-regular text-white-alpha-50 border-b-[3px] border-solid border-transparent',
-  'hover:text-white-alpha-75 mobile:flex-1 mobile:justify-center mobile:glyph16-regular',
+  'py-[4px] px-[10px] glyph24-bold text-white-alpha-25 transition-colors duration-300 hover:text-white-alpha-50',
+  'mobile:h-[32px] mobile:px-[16px] mobile:py-0 mobile:inline-flex mobile:items-center mobile:rounded-[32px] mobile:glyph16-bold',
 );
 
-const tabSelectedStyle = 'text-white glyph18-bold border-brand-canary hover:text-white mobile:glyph16-bold';
+const tabSelectedStyle = 'text-white hover:text-white mobile:bg-white-alpha-10';
