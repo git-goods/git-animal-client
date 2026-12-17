@@ -9,12 +9,12 @@ import { snakeToTitleCase } from '@gitanimals/util-common';
 import { toast } from 'sonner';
 
 import { useClientUser } from '@/hooks/clientAuth';
-import { useGetPersonaTier } from '@/hooks/persona/useGetPersonaDropRate';
 import { trackEvent } from '@/lib/analytics';
 import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 import { getPersonaImage } from '@/utils/image';
 
 import { rowStyle, ShopTableHeader, ShopTableMobileRow, tableCss } from '../ShopTable';
+import { useGetPersonaTier } from '../useGetPersonaTier';
 import { useInvalidateAuction } from '../useInvalidateAuction';
 
 import { clampPrice, priceInputStyle } from './price';

@@ -6,10 +6,11 @@ import { cn } from '@gitanimals/ui-tailwind';
 import { snakeToTitleCase } from '@gitanimals/util-common';
 
 import { MediaQuery } from '@/components/MediaQuery';
-import { useGetPersonaTier } from '@/hooks/persona/useGetPersonaDropRate';
 import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 import { getPersonaImage } from '@/utils/image';
 import { addNumberComma } from '@/utils/number';
+
+import { useGetPersonaTier } from './useGetPersonaTier';
 
 export const tableCss = 'w-full mb-[32px] mobile:mb-[12px]';
 

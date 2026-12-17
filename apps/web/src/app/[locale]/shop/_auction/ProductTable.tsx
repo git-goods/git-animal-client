@@ -11,11 +11,11 @@ import { toast } from 'sonner';
 
 import Pagination from '@/components/Pagination/Pagination';
 import { useClientUser } from '@/hooks/clientAuth';
-import { useGetPersonaTier } from '@/hooks/persona/useGetPersonaDropRate';
 import { trackEvent } from '@/lib/analytics';
 import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 
 import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from './ShopTable';
+import { useGetPersonaTier } from './useGetPersonaTier';
 import { useInvalidateAuction } from './useInvalidateAuction';
 import { useSearchOptions } from './useSearchOptions';
 
