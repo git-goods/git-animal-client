@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { dropPet, type Persona } from '@gitanimals/api';
 import { userQueries } from '@gitanimals/react-query';
-import { Button, Checkbox, cn, Dialog, Label } from '@gitanimals/ui-tailwind';
+import { Button, Checkbox, Dialog, Label } from '@gitanimals/ui-tailwind';
 import { snakeToTitleCase } from '@gitanimals/util-common';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { overlay } from 'overlay-kit';
@@ -20,12 +20,12 @@ import { getPersonaImage } from '@/utils/image';
 import { EvolutionPersona } from './(evolution)';
 import { MergePersona } from './(merge)';
 
-interface SelectedPetTableProps {
-  currentPersona: Persona | null;
+interface SinglePetPanelProps {
+  currentPersona: Persona;
   reset: () => void;
 }
 
-export function SelectedPetTable({ currentPersona, reset }: SelectedPetTableProps) {
+export function SinglePetPanel({ currentPersona, reset }: SinglePetPanelProps) {
   const queryClient = useQueryClient();
 
   const t = useTranslations('Shop');
@@ -39,17 +39,15 @@ export function SelectedPetTable({ currentPersona, reset }: SelectedPetTableProp
       toast.success((t('pet-sold') as string).replace('[money]', data.givenPoint.toString()));
       queryClient.invalidateQueries({ queryKey: userQueries.allKey() });
 
-      if (currentPersona) {
-        trackEvent('click_pet_sell', {
-          pet_name: currentPersona.type,
-          pet_price: 100,
-          pet_grade: ANIMAL_TIER_TEXT_MAP[getAnimalTierInfo(Number(currentPersona.dropRate.replace('%', '')))],
-          pet_level: Number(currentPersona.level),
-          page_name: 'mypage',
-          location: 'my_pet',
-          seller_id: String(myId),
-        });
-      }
+      trackEvent('click_pet_sell', {
+        pet_name: currentPersona.type,
+        pet_price: 100,
+        pet_grade: ANIMAL_TIER_TEXT_MAP[getAnimalTierInfo(Number(currentPersona.dropRate.replace('%', '')))],
+        pet_level: Number(currentPersona.level),
+        page_name: 'mypage',
+        location: 'my_pet',
+        seller_id: String(myId),
+      });
 
       setSellPersonaId(null);
       reset();
@@ -59,10 +57,9 @@ export function SelectedPetTable({ currentPersona, reset }: SelectedPetTableProp
     },
   });
 
-  const isEvolutionAble = currentPersona?.isEvolutionable;
+  const isEvolutionAble = currentPersona.isEvolutionable;
 
   const onSellClick = async () => {
-    if (!currentPersona) return;
     if (isDoNotShowAgain) {
       dropPetMutation(currentPersona.id);
     } else {
@@ -79,16 +76,12 @@ export function SelectedPetTable({ currentPersona, reset }: SelectedPetTableProp
   };
 
   const onMergeClick = () => {
-    if (!currentPersona) return;
-    // setIsMergeOpen(true);
     overlay.open(({ isOpen, close }) => (
       <MergePersona key={currentPersona.id} isOpen={isOpen} onClose={() => close()} targetPersona={currentPersona} />
     ));
   };
 
   const onEvolutionClick = () => {
-    if (!currentPersona) return;
-    // setIsEvolutionOpen(true);
     overlay.open(({ isOpen, close }) => (
       <EvolutionPersona
         key={currentPersona.id}
@@ -99,40 +92,33 @@ export function SelectedPetTable({ currentPersona, reset }: SelectedPetTableProp
     ));
   };
 
-  return (
-    <div className={tableCss}>
-      <div className={theadCss}>
-        <span>{t('pet')}</span>
-        <span>{t('name')}</span>
-        <span>{t('grade')}</span>
-        <span>{t('level')}</span>
-        <span></span>
-      </div>
+  const tier = ANIMAL_TIER_TEXT_MAP[getAnimalTierInfo(Number(currentPersona.dropRate.replace('%', '')))];
 
-      <div className={cn(rowStyle, 'row')}>
-        {currentPersona && (
-          <>
-            <div>
-              <Image src={getPersonaImage(currentPersona.type)} alt={currentPersona.type} width={60} height={67} />
-            </div>
-            <div>{snakeToTitleCase(currentPersona.type)}</div>
-            <div>{ANIMAL_TIER_TEXT_MAP[getAnimalTierInfo(Number(currentPersona.dropRate.replace('%', '')))]}</div>
-            <div>{currentPersona.level}</div>
-            <div className="flex gap-[8px]">
-              <Button variant="secondary" onClick={onSellClick}>
-                {t('sell')} (100P)
-              </Button>
-              <Button variant="secondary" onClick={onMergeClick}>
-                {t('merge')}
-              </Button>
-              {isEvolutionAble && (
-                <Button variant="secondary" onClick={onEvolutionClick}>
-                  {t('evolution')}
-                </Button>
-              )}
-            </div>
-          </>
-        )}
+  return (
+    <div className={panelStyle}>
+      <Image
+        src={getPersonaImage(currentPersona.type)}
+        alt={currentPersona.type}
+        width={96}
+        height={96}
+        className="[image-rendering:pixelated] mobile:w-[48px] mobile:h-[48px]"
+      />
+      <div className="flex flex-col items-center mobile:items-start">
+        <b className="glyph18-bold">{snakeToTitleCase(currentPersona.type)}</b>
+        <span className="glyph14-regular text-white-alpha-75">
+          {t('grade')} {tier} · Lv.{currentPersona.level}
+        </span>
+      </div>
+      <div className="flex flex-col gap-[8px] self-stretch mobile:w-full mobile:flex-row mobile:[&>button]:flex-1 mobile:[&>button]:whitespace-nowrap mobile:[&>button]:px-[8px]">
+        <Button variant="secondary" size="s" onClick={onSellClick}>
+          {t('sell')} (100P)
+        </Button>
+        <Button variant="secondary" size="s" onClick={onMergeClick}>
+          {t('merge')}
+        </Button>
+        <Button variant="secondary" size="s" onClick={onEvolutionClick} disabled={!isEvolutionAble}>
+          {t('evolution')}
+        </Button>
       </div>
 
       <SellConfirmDialog
@@ -144,20 +130,7 @@ export function SelectedPetTable({ currentPersona, reset }: SelectedPetTableProp
   );
 }
 
-const tableCss = 'w-full mb-[32px]';
-
-const theadCss = cn(
-  'grid grid-cols-[1fr_2.5fr_1fr_1fr_5.7fr] items-center gap-[16px] px-[32px] py-[4px]',
-  'h-[46px] rounded-[12px] bg-white-alpha-50 glyph18-bold text-white',
-  '[&>span:nth-child(1)]:text-center mb-[4px] mobile:text-[16px]',
-);
-
-const rowStyle = cn(
-  'grid grid-cols-[1fr_2.5fr_1fr_1fr_5.7fr] items-center gap-[16px] px-[32px] py-0',
-  'h-[80px] w-full rounded-[12px] bg-white-alpha-10 glyph20-regular text-white',
-  '[&_button]:w-full [&_button]:px-[6px] [&_button]:text-black',
-  '[&_*]:overflow-hidden [&_*]:text-ellipsis mobile:text-[16px]',
-);
+const panelStyle = 'flex flex-col items-center gap-[12px] text-white mobile:flex-row mobile:flex-wrap';
 
 const DO_NOT_SHOW_AGAIN_KEY = LOCAL_STORAGE_KEY.isDoNotShowAgain;
 

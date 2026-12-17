@@ -145,8 +145,6 @@
     "copy-link-success": "복사 성공!",
     "line-set-error": "1000 이상은 설정할 수 없습니다.",
     "no-mobile-support": "현재 모바일은 지원하지 않습니다.\n데스크탑으로 접속해주세요.",
-    "pet-list": "펫 목록",
-    "sell-to-other": "Tip. 다른 사용자에게 펫을 팔고싶다면, 경매장을 이용해주세요.",
     "my-pet": "내 펫",
     "GithubGuide": {
       "upload-button": "내 GitHub에 올리기",
@@ -190,7 +188,9 @@
       "sort-tier": "희귀도순",
       "sort-name": "이름순",
       "reset": "필터 초기화",
-      "no-results": "조건에 맞는 펫이 없습니다."
+      "no-results": "조건에 맞는 펫이 없습니다.",
+      "max-level": "최대 레벨",
+      "duplicate-only": "중복만"
     },
     "Tour": {
       "close": "닫기",
@@ -222,7 +222,23 @@
     "width": "가로",
     "height": "세로",
     "reset-size": "기본값",
-    "size-hint": "README 에서 이 크기로 보여요"
+    "size-hint": "README 에서 이 크기로 보여요",
+    "Cleanup": {
+      "selected": "{count} / {max}마리 선택",
+      "max": "한 번에 {max}마리까지 팔 수 있어요.",
+      "select-all": "필터 결과 전체 선택",
+      "clear": "선택 비우기",
+      "sell": "판매 (+{point}P)",
+      "confirm-title": "{count}마리를 팔까요?",
+      "confirm-desc": "{point}P를 받아요. 판 펫은 되돌릴 수 없어요.",
+      "rare-warning": "희귀 펫(EX·S+) {count}마리가 들어 있어요.",
+      "result": "{count}마리를 팔고 {point}P를 받았어요.",
+      "result-fail": "{count}마리는 팔지 못했어요. 다시 시도해 주세요.",
+      "total": "펫 {count}마리",
+      "how-to": "펫을 누르면 골라져요. 한 마리면 팔기·합치기·진화, 여러 마리면 한 번에 팔 수 있어요.",
+      "show-evolvable": "진화할 수 있는 펫 {count}마리 보기",
+      "excluded": "{count}마리는 팔 수 없어 빠져요 (보이는 펫·콜라보·진화 가능)"
+    }
   },
   "Event": {
     "event-end": "이벤트가 종료되었습니다.",
@@ -241,16 +257,6 @@
       "result-halloween-star-bonus-coupon-already-star": "🎃 Halloween이 찾아왔어요! 🎃\n Github Star를 누른 유저를 위한 할로윈 보너스를 사용해보세요!",
       "not-login-toast": "🎃 Halloween이 찾아왔어요! 🎃\n로그인 후 할로윈 펫을 뽑아보세요!",
       "go": "GO!"
-    }
-  },
-  "Laboratory": {
-    "property-pet-sell": {
-      "title": "펫 판매",
-      "description": "보유한 펫을 판매해보세요!",
-      "count": "개",
-      "saleSuccess": "판매 완료",
-      "saleFail": "판매 실패",
-      "totalAmount": "총 판매 금액"
     }
   },
   "Inbox": {

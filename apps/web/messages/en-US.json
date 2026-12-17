@@ -144,8 +144,6 @@
     "copy-link-success": "Copy success!",
     "line-set-error": "Cannot set more than 1000.",
     "no-mobile-support": "Currently, mobile is not supported.\nPlease connect to the desktop.",
-    "pet-list": "Pet list",
-    "sell-to-other": "Tip. If you want to sell your pet to other users, please use the auction.",
     "my-pet": "My pet",
     "GithubGuide": {
       "upload-button": "Add to my GitHub",
@@ -189,7 +187,9 @@
       "sort-tier": "By Rarity",
       "sort-name": "By Name",
       "reset": "Reset filters",
-      "no-results": "No pets match the criteria."
+      "no-results": "No pets match the criteria.",
+      "max-level": "Max level",
+      "duplicate-only": "Duplicates only"
     },
     "Tour": {
       "close": "Close",
@@ -221,7 +221,23 @@
     "width": "Width",
     "height": "Height",
     "reset-size": "Reset",
-    "size-hint": "Shown at this size in your README"
+    "size-hint": "Shown at this size in your README",
+    "Cleanup": {
+      "selected": "{count} / {max} selected",
+      "max": "You can sell up to {max} pets at once.",
+      "select-all": "Select all results",
+      "clear": "Clear",
+      "sell": "Sell (+{point}P)",
+      "confirm-title": "Sell {count} pets?",
+      "confirm-desc": "You'll get {point}P. Sold pets can't be restored.",
+      "rare-warning": "Includes {count} rare pets (EX·S+).",
+      "result": "Sold {count} pets for {point}P.",
+      "result-fail": "Couldn't sell {count} pets. Please try again.",
+      "total": "{count} pets",
+      "how-to": "Tap pets to select. One pet: sell, merge, or evolve. Several: sell them at once.",
+      "show-evolvable": "Show {count} evolvable pets",
+      "excluded": "{count} can't be sold and are left out (visible, collaborator, evolvable)"
+    }
   },
   "Event": {
     "event-end": "Event has ended.",
@@ -240,16 +256,6 @@
       "result-halloween-star-bonus-coupon-already-star": "🎃 It's Halloween! 🎃\nFor users who have given us a Github Star, use your Halloween bonus!",
       "not-login-toast": "🎃 It's Halloween! 🎃\nLogin and draw your Halloween pet!",
       "go": "GO!"
-    }
-  },
-  "Laboratory": {
-    "property-pet-sell": {
-      "title": "Property Pet Sell",
-      "description": "Sell your pet to other users!",
-      "count": "ea",
-      "saleSuccess": "sale success",
-      "saleFail": "sale fail",
-      "totalAmount": "Total Amount"
     }
   },
   "Inbox": {
