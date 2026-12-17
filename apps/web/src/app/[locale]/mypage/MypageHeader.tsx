@@ -13,7 +13,7 @@ import { addNumberComma } from '@/utils/number';
 
 const headerStyle = cn(
   'flex items-center gap-[24px] h-[64px] px-[32px] shrink-0',
-  'mobile:flex-col mobile:items-stretch mobile:h-auto mobile:gap-[10px] mobile:px-[16px] mobile:pt-[14px] mobile:pb-[4px]',
+  'mobile:flex-col mobile:items-stretch mobile:h-auto mobile:gap-[6px] mobile:px-[16px] mobile:pt-[14px]',
 );
 
 export const MypageHeader = wrap
@@ -75,11 +75,12 @@ const pointStyle = 'flex items-center gap-[4px] glyph14-regular text-white-alpha
 
 const labStyle = 'glyph14-regular text-white-alpha-75 hover:text-white mobile:ml-auto';
 
-const tabListStyle = 'flex gap-[4px] mobile:p-[3px] mobile:rounded-full mobile:bg-white-alpha-10';
+const tabListStyle =
+  'flex gap-[20px] self-stretch mobile:h-[44px] mobile:border-b mobile:border-solid mobile:border-white-alpha-10';
 
 const tabStyle = cn(
-  'h-[38px] px-[18px] rounded-full flex items-center justify-center glyph15-regular text-white-alpha-75',
-  'hover:text-white mobile:flex-1 mobile:h-[34px]',
+  'h-full flex items-center px-[2px] glyph18-regular text-white-alpha-50 border-b-[3px] border-solid border-transparent',
+  'hover:text-white-alpha-75 mobile:flex-1 mobile:justify-center mobile:glyph16-regular',
 );
 
-const tabSelectedStyle = 'bg-white text-green-500 glyph15-bold hover:text-green-500';
+const tabSelectedStyle = 'text-white glyph18-bold border-brand-canary hover:text-white mobile:glyph16-bold';

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { TextField } from '@gitanimals/ui-tailwind';
+import { Button, TextField } from '@gitanimals/ui-tailwind';
 import { toast } from 'sonner';
 
 import { GitanimalsLine } from '@/components/Gitanimals';
@@ -74,9 +74,10 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
         <SizeField label={t('width')} value={draft.width} onChange={(v) => setDraft((d) => ({ ...d, width: v }))} />
         <span className="pb-[10px] text-white-alpha-75">×</span>
         <SizeField label={t('height')} value={draft.height} onChange={(v) => setDraft((d) => ({ ...d, height: v }))} />
-        <button
-          type="button"
-          className="h-[40px] px-[14px] rounded-[10px] bg-white-alpha-25 glyph14-regular text-white hover:bg-white-alpha-50"
+        <Button
+          variant="secondary"
+          size="m"
+          className="px-[16px]"
           onClick={() => {
             const { width: w, height: h } = LINE_SIZE.default;
             sentRef.current = { width: w, height: h };
@@ -85,7 +86,7 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
           }}
         >
           {t('reset-size')}
-        </button>
+        </Button>
       </div>
       <p className="mt-[8px] glyph12-regular text-white-alpha-50">{t('size-hint')}</p>
     </section>

@@ -3,10 +3,13 @@
 import type { ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { cn } from '@gitanimals/ui-tailwind';
-import { Copy } from 'lucide-react';
+import { Button, cn } from '@gitanimals/ui-tailwind';
+import { Github } from 'lucide-react';
 
-import { Link } from '@/i18n/routing';
+import Tabs from '@/components/Tabs/Tabs';
+import TabsList from '@/components/Tabs/TabsList';
+import TabsTrigger from '@/components/Tabs/TabsTrigger';
+import { useRouter } from '@/i18n/routing';
 
 type Mode = 'farm' | 'line';
 
@@ -23,6 +26,7 @@ const MODE_QUERY: Record<Mode, string> = { farm: 'farm-type', line: 'line-type' 
 export function CustomizeLayout({ mode, preview, onPublish, options, pets }: Props) {
   const t = useTranslations('Mypage');
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   // 1 Type 의 펫·크기 쿼리를 Farm 에 다녀와도 잃지 않게 그대로 들고 다닌다
   const hrefOf = (target: Mode) => {
@@ -36,24 +40,20 @@ export function CustomizeLayout({ mode, preview, onPublish, options, pets }: Pro
       <section className={leftStyle}>
         <div className={stickyStyle}>
           <div className="flex items-center gap-[10px]">
-            <nav className={modeListStyle}>
-              {(['farm', 'line'] as const).map((target) => (
-                <Link
-                  key={target}
-                  href={hrefOf(target)}
-                  replace
-                  scroll={false}
-                  className={cn(modeStyle, mode === target && modeSelectedStyle)}
-                  aria-current={mode === target ? 'page' : undefined}
-                >
-                  {target === 'farm' ? 'Farm' : '1 Type'}
-                </Link>
-              ))}
-            </nav>
-            <button type="button" className={publishStyle} onClick={onPublish} data-tour="publish">
-              <Copy size={16} />
+            <Tabs value={mode} onValueChange={(target) => router.replace(hrefOf(target as Mode), { scroll: false })}>
+              <TabsList className="w-auto">
+                <TabsTrigger value="farm" className="w-[96px]">
+                  Farm
+                </TabsTrigger>
+                <TabsTrigger value="line" className="w-[96px]">
+                  1 Type
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+            <Button size="m" className={publishStyle} onClick={onPublish} data-tour="publish">
+              <Github size={16} />
               {t('GithubGuide.upload-button')}
-            </button>
+            </Button>
           </div>
           <div data-tour="preview">{preview}</div>
         </div>
@@ -88,17 +88,9 @@ const petsStyle = cn(
   'mobile:bg-transparent mobile:rounded-none mobile:pt-[18px]',
 );
 
-const modeListStyle = 'flex p-[3px] rounded-full bg-white-alpha-10';
-
-const modeStyle =
-  'h-[34px] px-[18px] rounded-full flex items-center glyph14-regular text-white-alpha-75 hover:text-white';
-
-const modeSelectedStyle = 'bg-white text-green-500 glyph14-bold hover:text-green-500';
-
 const publishStyle = cn(
-  'ml-auto h-[40px] px-[20px] rounded-full flex items-center justify-center gap-[6px]',
-  'bg-brand-canary text-black glyph15-bold shadow-[0_2px_0_rgba(0,0,0,0.18)] hover:brightness-95',
-  'mobile:fixed mobile:z-floating mobile:left-[16px] mobile:right-[16px] mobile:bottom-[28px] mobile:h-[50px] mobile:glyph16-bold',
+  'ml-auto inline-flex items-center gap-[6px] whitespace-nowrap px-[20px]',
+  'mobile:fixed mobile:z-floating mobile:left-[16px] mobile:right-[16px] mobile:bottom-[28px] mobile:justify-center',
 );
 
 // 모바일에서 떠 있는 붙이기 버튼 뒤로 목록이 비치지 않게 깐다
