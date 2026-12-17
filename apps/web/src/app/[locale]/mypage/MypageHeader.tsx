@@ -12,8 +12,9 @@ import { Link, usePathname } from '@/i18n/routing';
 import { addNumberComma } from '@/utils/number';
 
 const headerStyle = cn(
-  'flex items-center gap-[24px] h-[64px] px-[32px] shrink-0',
-  'mobile:flex-col mobile:items-stretch mobile:h-auto mobile:gap-[6px] mobile:px-[16px] mobile:pt-[14px]',
+  // 아래 내용과 나뉘도록 헤더 전체에 선을 긋고, 고른 탭 밑줄이 그 선 위에 얹힌다
+  'flex items-center gap-[24px] h-[64px] mx-[32px] mb-[16px] shrink-0 border-b border-solid border-white-alpha-25',
+  'mobile:flex-col mobile:items-stretch mobile:h-auto mobile:gap-[6px] mobile:mx-0 mobile:mb-0 mobile:px-[16px] mobile:pt-[14px] mobile:border-b-0',
 );
 
 export const MypageHeader = wrap
@@ -75,13 +76,15 @@ const pointStyle = 'flex items-center gap-[4px] glyph14-regular text-white-alpha
 
 const labStyle = 'glyph14-regular text-white-alpha-75 hover:text-white mobile:ml-auto';
 
-const tabListStyle =
-  'flex items-center ml-[16px] mobile:ml-0 mobile:self-center mobile:bg-black-alpha-25 mobile:p-[4px] mobile:rounded-[16px]';
-
-// 상점 탭(shop/_auction/Tab.tsx)과 같은 모양
-const tabStyle = cn(
-  'py-[4px] px-[10px] glyph24-bold text-white-alpha-25 transition-colors duration-300 hover:text-white-alpha-50',
-  'mobile:h-[32px] mobile:px-[16px] mobile:py-0 mobile:inline-flex mobile:items-center mobile:rounded-[32px] mobile:glyph16-bold',
+const tabListStyle = cn(
+  'flex self-stretch gap-[4px] pl-[24px] border-l border-solid border-white-alpha-25 my-[16px] -mb-px',
+  'mobile:my-0 mobile:mb-0 mobile:pl-0 mobile:border-l-0 mobile:h-[44px] mobile:border-b mobile:border-white-alpha-25',
 );
 
-const tabSelectedStyle = 'text-white hover:text-white mobile:bg-white-alpha-10';
+const tabStyle = cn(
+  'flex items-center gap-[6px] px-[16px] -mt-[16px] glyph18-bold text-white-alpha-50 border-b-[3px] border-solid border-transparent',
+  'hover:text-white-alpha-75 hover:bg-white-alpha-5 rounded-t-[8px]',
+  'mobile:flex-1 mobile:justify-center mobile:mt-0 mobile:glyph16-bold',
+);
+
+const tabSelectedStyle = 'text-white bg-white-alpha-10 border-white hover:text-white hover:bg-white-alpha-10';
