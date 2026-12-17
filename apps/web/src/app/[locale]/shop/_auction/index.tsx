@@ -38,7 +38,9 @@ export function AuctionSection({ selectedTab }: Props) {
 
       <div id="auction" className={panelStyle}>
         <Tab selectedTab={selectedTab} rightElement={TAB_RIGHT_ELEMENT[selectedTab]} />
-        <div className={cn(contentStyle, customScrollStyle)}>{TAB_CONTENT[selectedTab]}</div>
+        <div key={selectedTab} className={cn(contentStyle, customScrollStyle)}>
+          {TAB_CONTENT[selectedTab]}
+        </div>
       </div>
 
       <Background />
@@ -49,7 +51,7 @@ export function AuctionSection({ selectedTab }: Props) {
 // 목차로 오면 GNB 아래에 판이 한 화면으로 들어온다(모바일은 목차 알약 아래). 표는 판 안에서 스크롤
 const panelStyle = cn(
   'flex flex-col w-full max-w-[1120px] z-floating rounded-[16px] bg-white-alpha-10 backdrop-blur-[7px] p-[32px]',
-  'h-[calc(100dvh-var(--header-height)-32px)] min-h-[480px] scroll-mt-[calc(var(--header-height)+16px)] mobile:scroll-mt-[calc(var(--header-height)+56px)]',
+  'h-[calc(100dvh-var(--header-height)-32px)] min-h-[480px] scroll-mt-[calc(var(--header-height)+16px)] tablet:scroll-mt-[calc(var(--header-height)+56px)]',
   'mobile:h-auto mobile:min-h-0 mobile:bg-none mobile:backdrop-blur-none mobile:p-0 mobile:pb-[12px]',
 );
 
