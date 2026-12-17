@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { TextField } from '@gitanimals/ui-tailwind';
 import { toast } from 'sonner';
@@ -15,10 +15,10 @@ interface PreviewProps {
   height: number;
 }
 
-// 렌더 서버의 1 Type 이미지는 줄이면 잘리므로 늘 실제 크기로 그리고, 좁으면 가로로 민다
+// 렌더 서버의 1 Type 이미지는 줄이면 잘리므로 늘 실제 크기로 그리고, 칸보다 크면 칸 안에서 민다
 export function LinePreview({ petId, width, height }: PreviewProps) {
   return (
-    <div className="overflow-x-auto rounded-[16px] bg-white mobile:rounded-[12px]">
+    <div className="overflow-auto max-h-[316px] rounded-[16px] bg-white mobile:max-h-[180px] mobile:rounded-[12px]">
       <div className="grid place-items-center min-w-fit p-[24px] mobile:p-[12px]" style={{ height: height + 48 }}>
         <div className="outline-dashed outline-2 outline-offset-4 outline-black-alpha-25 rounded-[4px]">
           <GitanimalsLine petId={petId} sizes={[width, height]} />
@@ -40,6 +40,16 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
   const t = useTranslations('Mypage');
   const [draft, setDraft] = useState({ width: String(width), height: String(height) });
 
+  const sentRef = useRef({ width, height });
+
+  // 기본값 버튼이나 뒤로 가기로 바깥 값이 바뀌면 입력칸도 따라간다.
+  // 내가 보낸 값이 늦게 돌아온 것이면 그사이 친 글자를 덮지 않는다
+  useEffect(() => {
+    if (width === sentRef.current.width && height === sentRef.current.height) return;
+    sentRef.current = { width, height };
+    setDraft({ width: String(width), height: String(height) });
+  }, [width, height]);
+
   useEffect(() => {
     const w = Number(draft.width);
     const h = Number(draft.height);
@@ -49,7 +59,10 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
       return;
     }
     if (!(w >= LINE_SIZE.min && h >= LINE_SIZE.min)) return;
-    const timer = setTimeout(() => onChange(w, h), APPLY_DELAY_MS);
+    const timer = setTimeout(() => {
+      sentRef.current = { width: w, height: h };
+      onChange(w, h);
+    }, APPLY_DELAY_MS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draft]);
@@ -64,7 +77,12 @@ export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
         <button
           type="button"
           className="h-[40px] px-[14px] rounded-[10px] bg-white-alpha-25 glyph14-regular text-white hover:bg-white-alpha-50"
-          onClick={() => onChange(LINE_SIZE.default.width, LINE_SIZE.default.height)}
+          onClick={() => {
+            const { width: w, height: h } = LINE_SIZE.default;
+            sentRef.current = { width: w, height: h };
+            setDraft({ width: String(w), height: String(h) });
+            onChange(w, h);
+          }}
         >
           {t('reset-size')}
         </button>

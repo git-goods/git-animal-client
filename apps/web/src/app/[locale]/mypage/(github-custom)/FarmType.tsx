@@ -36,4 +36,4 @@ export function FarmType() {
 }
 
 const farmStyle =
-  'block w-full h-[316px] object-cover rounded-[16px] mobile:h-auto mobile:aspect-[2/1] mobile:rounded-[12px]';
+  'block w-full aspect-[2/1] max-h-[316px] object-contain bg-transparent rounded-[16px] mobile:rounded-[12px]';

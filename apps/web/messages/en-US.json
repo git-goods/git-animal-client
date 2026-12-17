@@ -160,7 +160,6 @@
       "create-repo-button": "Create a repo on GitHub",
       "later-button": "Later"
     },
-    "invalid-size-error": "Invalid size",
     "evolution": "Evolution",
     "evolution-result": "Evolution Success!",
     "Merge": {
@@ -216,7 +215,7 @@
     "my-pets": "My pets",
     "farm-pet-count": "On farm {count} / {max}",
     "farm-background": "Farm background",
-    "farm-background-count": "{count} backgrounds",
+    "farm-background-count": "{count, plural, one {# background} other {# backgrounds}}",
     "line-pet-count": "Pick 1 pet",
     "image-size": "Image size",
     "width": "Width",

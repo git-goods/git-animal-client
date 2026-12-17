@@ -37,7 +37,8 @@ export const FarmBackgroundSelect = wrap
       setSelectedType(type);
     };
 
-    if (backgrounds.length === 0) return null;
+    // 고를 게 없으면(0~1개) 칸을 두지 않는다
+    if (backgrounds.length <= 1) return null;
 
     return (
       <section>

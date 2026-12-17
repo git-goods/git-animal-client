@@ -8,7 +8,7 @@ import { useRouter } from '@/i18n/routing';
 
 import { CustomizeLayout } from './CustomizeLayout';
 import type { LineParams } from './lineParams';
-import { parseLineParams, toLineQuery } from './lineParams';
+import { nextLineQuery, parseLineParams } from './lineParams';
 import { LinePersonaSelect } from './LinePersonaSelect';
 import { LinePreview, LineSizeInput } from './LinePreview';
 import { useGithubPublish } from './useGithubPublish';
@@ -29,7 +29,7 @@ export function LineType() {
   });
 
   const update = (partial: Partial<LineParams>) =>
-    router.replace(`/mypage?${toLineQuery({ ...params, ...partial })}`, { scroll: false });
+    router.replace(`/mypage?${nextLineQuery(window.location.search, partial)}`, { scroll: false });
 
   const onPublish = () =>
     publish({
@@ -49,7 +49,6 @@ export function LineType() {
       preview={<LinePreview petId={params.petId} width={params.width} height={params.height} />}
       options={
         <LineSizeInput
-          key={`${params.width}x${params.height}`}
           width={params.width}
           height={params.height}
           onChange={(width, height) => update({ width, height })}

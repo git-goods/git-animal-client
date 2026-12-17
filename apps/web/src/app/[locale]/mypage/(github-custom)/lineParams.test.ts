@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseLineParams, toLineQuery } from './lineParams';
+import { nextLineQuery, parseLineParams, toLineQuery } from './lineParams';
 
 describe('parseLineParams', () => {
   it('쿼리가 없으면 기본 크기와 기본 펫', () => {
@@ -27,5 +27,17 @@ describe('toLineQuery', () => {
 
   it('바뀐 값만 붙인다', () => {
     expect(toLineQuery({ petId: '743', width: 400, height: 120 })).toBe('type=line-type&pet=743&w=400');
+  });
+});
+
+describe('pet 값 검사', () => {
+  it('숫자 id 가 아니면 버린다', () => {
+    expect(parseLineParams({ pet: 'abc"><img' }).petId).toBeNull();
+  });
+});
+
+describe('nextLineQuery', () => {
+  it('바꾸는 순간의 URL 을 읽어 다른 값을 지킨다', () => {
+    expect(nextLineQuery('?type=line-type&w=400&h=80', { petId: '743' })).toBe('type=line-type&pet=743&w=400&h=80');
   });
 });
