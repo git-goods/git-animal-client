@@ -44,10 +44,7 @@ function MypageMyPets() {
 export default MypageMyPets;
 
 // 사이드바가 있던 때의 오른쪽 판 모양을 그대로 둔다. 본문은 성장 기능이 들어올 때 다시 설계한다
-const panelStyle = cn(
-  'flex flex-col mx-[32px] mb-[32px] rounded-[16px] bg-white-alpha-10 [backdrop-filter:blur(7px)] p-[24px]',
-  'mobile:mx-[16px] mobile:mb-0 mobile:p-0 mobile:bg-transparent mobile:rounded-none',
-);
+const panelStyle = cn('flex flex-col p-[24px]', 'mobile:mx-[16px] mobile:p-0');
 
 const captionMessageStyle =
   'glyph18-regular text-white-alpha-75 mt-[16px] opacity-0 animate-[fadeIn_0.5s_ease-in-out_5s_forwards]';

@@ -68,10 +68,10 @@ export function CustomizeLayout({ mode, preview, onPublish, options, pets }: Pro
 }
 
 const containerStyle = cn(
-  'grid grid-cols-[640px_minmax(0,1fr)] gap-[24px] px-[32px] pb-[20px]',
+  'grid grid-cols-[640px_minmax(0,1fr)] gap-[24px] p-[20px]',
   'h-[calc(100vh-var(--header-height)-80px)] min-h-[480px]',
   'tablet:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]',
-  'mobile:flex mobile:flex-col mobile:h-auto mobile:min-h-0 mobile:px-0 mobile:pb-[100px] mobile:gap-0',
+  'mobile:flex mobile:flex-col mobile:h-auto mobile:min-h-0 mobile:p-0 mobile:pb-[100px] mobile:gap-0',
 );
 
 const leftStyle = 'flex flex-col gap-[16px] min-h-0 mobile:contents';
