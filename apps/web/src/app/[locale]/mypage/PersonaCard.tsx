@@ -63,7 +63,8 @@ const cardStyle = cn(
 
 const cardSelectedStyle = 'bg-white-alpha-25';
 
-const imageStyle = 'w-[64px] h-[64px] object-contain [image-rendering:pixelated] opacity-75 mobile:w-[48px] mobile:h-[48px]';
+const imageStyle =
+  'w-[64px] h-[64px] object-contain [image-rendering:pixelated] opacity-75 mobile:w-[48px] mobile:h-[48px]';
 
 const nameStyle = 'glyph12-regular font-medium max-w-full truncate';
 

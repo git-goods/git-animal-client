@@ -47,9 +47,7 @@ export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => vo
   return (
     <SelectPersonaList loadingPersona={loadingPersona} onSelectPersona={onSelectPersona}>
       <SelectPersonaList.Count>
-        {({ selected }) => (
-          <PetPanelHeader count={t('farm-pet-count', { count: selected, max: FARM_PET_LIMIT })} />
-        )}
+        {({ selected }) => <PetPanelHeader count={t('farm-pet-count', { count: selected, max: FARM_PET_LIMIT })} />}
       </SelectPersonaList.Count>
       <SelectPersonaList.Toolbar showSearch showVisibilityFilter />
       <SelectPersonaList.CardGrid />

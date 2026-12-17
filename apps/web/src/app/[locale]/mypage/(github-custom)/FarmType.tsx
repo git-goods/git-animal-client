@@ -38,4 +38,5 @@ export function FarmType() {
   );
 }
 
-const farmStyle = 'block w-full h-[316px] object-cover rounded-[16px] mobile:h-auto mobile:aspect-[2/1] mobile:rounded-[12px]';
+const farmStyle =
+  'block w-full h-[316px] object-cover rounded-[16px] mobile:h-auto mobile:aspect-[2/1] mobile:rounded-[12px]';

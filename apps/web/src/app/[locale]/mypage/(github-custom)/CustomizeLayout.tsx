@@ -90,7 +90,8 @@ const petsStyle = cn(
 
 const modeListStyle = 'flex p-[3px] rounded-full bg-white-alpha-10';
 
-const modeStyle = 'h-[34px] px-[18px] rounded-full flex items-center glyph14-regular text-white-alpha-75 hover:text-white';
+const modeStyle =
+  'h-[34px] px-[18px] rounded-full flex items-center glyph14-regular text-white-alpha-75 hover:text-white';
 
 const modeSelectedStyle = 'bg-white text-green-500 glyph14-bold hover:text-green-500';
 
