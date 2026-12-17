@@ -101,7 +101,3 @@ export const MemoizedBannerPersonaItem = memo(BannerPersonaItem, (prev, next) =>
     prev.isSpecialEffect === next.isSpecialEffect
   );
 });
-
-// multi-merge 호환 alias
-export { MemoizedLevelPersonaItem as MemoizedPersonaItem };
-export { MemoizedBannerPersonaItem as MemoizedPersonaBannerItem };

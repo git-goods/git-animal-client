@@ -8,10 +8,12 @@ export function PersonaBanner({
   level,
   personaType,
   size = 'default',
+  label,
 }: {
   level: number | string;
   personaType: string;
   size?: PersonaBannerSize;
+  label?: string;
 }) {
   const isSmall = size === 'small';
   return (
@@ -23,7 +25,7 @@ export function PersonaBanner({
           className={cn(imageStyle, isSmall && imageSmallStyle)}
         />
       </div>
-      <div className={cn(levelTextStyle, isSmall && levelTextSmallStyle)}>Level {level}</div>
+      <div className={cn(levelTextStyle, isSmall && levelTextSmallStyle)}>{label ?? `Level ${level}`}</div>
     </div>
   );
 }
