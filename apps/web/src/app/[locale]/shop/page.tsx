@@ -5,7 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import GNB from '@/components/GNB/GNB';
 
 import { ShopBackgroundSection } from './_background/ShopBackgroundSection';
-import { FloatingPointSection } from './_common/FloatingPointSection';
+import { ShopNav } from './_common/ShopNav';
 import { AuctionSection } from './_auction';
 import { PetGotcha } from './_petGotcha';
 import type { TabType } from './type';
@@ -36,7 +36,7 @@ async function ShopPage({
   return (
     <div>
       <GNB />
-      <FloatingPointSection />
+      <ShopNav />
       <main>
         <PetGotcha />
         <AuctionSection selectedTab={searchParamsTab} />

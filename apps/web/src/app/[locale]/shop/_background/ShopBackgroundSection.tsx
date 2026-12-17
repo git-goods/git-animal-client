@@ -65,11 +65,11 @@ export const ShopBackgroundSection = wrap
     };
 
     return (
-      <div className="relative flex flex-col items-center p-[120px_20px] w-full bg-[#6DE575] before:content-[''] before:absolute before:top-[-2px] before:left-0 before:right-0 before:h-[2px] before:bg-[#6DE575] mobile:p-[40px_16px]">
-        <h2
-          ref={backgroundRef}
-          className="glyph82-bold text-black mb-[80px] mobile:mb-[40px] mobile:glyph40-bold"
-        >
+      <div
+        id="background"
+        className="relative flex flex-col items-center p-[120px_20px] w-full scroll-mt-[var(--header-height)] bg-[#6DE575] before:content-[''] before:absolute before:top-[-2px] before:left-0 before:right-0 before:h-[2px] before:bg-[#6DE575] mobile:p-[40px_16px]"
+      >
+        <h2 ref={backgroundRef} className="glyph82-bold text-black mb-[80px] mobile:mb-[40px] mobile:glyph40-bold">
           Background
         </h2>
         <EmblaCarousel>
@@ -108,12 +108,7 @@ function BackgroundItem({
           {t('event-sale')}
         </div>
       )}
-      <div
-        className={cn(
-          'w-full aspect-[2/1] relative',
-          isPurchased && 'brightness-[0.5] cursor-not-allowed',
-        )}
-      >
+      <div className={cn('w-full aspect-[2/1] relative', isPurchased && 'brightness-[0.5] cursor-not-allowed')}>
         <img src={getBackgroundImage(item.type)} alt={item.type} width={550} height={275} />
       </div>
       <div className="glyph18-bold text-black-alpha-75 border border-[#3FB458] bg-[#56CA6F] mt-[4px] mb-[24px] p-[4px_25px] w-full">
