@@ -224,7 +224,13 @@
     "my-pets": "My pets",
     "farm-pet-count": "On farm {count} / {max}",
     "farm-background": "Farm background",
-    "farm-background-count": "{count} backgrounds"
+    "farm-background-count": "{count} backgrounds",
+    "line-pet-count": "Pick 1 pet",
+    "image-size": "Image size",
+    "width": "Width",
+    "height": "Height",
+    "reset-size": "Reset",
+    "size-hint": "Shown at this size in your README"
   },
   "Event": {
     "event-end": "Event has ended.",

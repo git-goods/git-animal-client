@@ -225,7 +225,13 @@
     "my-pets": "내 펫",
     "farm-pet-count": "농장에 보일 펫 {count} / {max}",
     "farm-background": "농장 배경",
-    "farm-background-count": "상점에서 산 배경 {count}개"
+    "farm-background-count": "상점에서 산 배경 {count}개",
+    "line-pet-count": "고를 펫 1마리",
+    "image-size": "이미지 크기",
+    "width": "가로",
+    "height": "세로",
+    "reset-size": "기본값",
+    "size-hint": "README 에서 이 크기로 보여요"
   },
   "Event": {
     "event-end": "이벤트가 종료되었습니다.",

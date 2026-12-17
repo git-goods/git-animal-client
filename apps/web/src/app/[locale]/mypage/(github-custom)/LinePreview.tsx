@@ -1,111 +1,92 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Button, cn, TextField } from '@gitanimals/ui-tailwind';
-import { Github } from 'lucide-react';
+import { TextField } from '@gitanimals/ui-tailwind';
 import { toast } from 'sonner';
 
-import { getGitanimalsLineString, GitanimalsLine } from '@/components/Gitanimals';
-import { useClientUser } from '@/hooks/clientAuth';
-import { customScrollStyle } from '@/styles/scrollStyle';
+import { GitanimalsLine } from '@/components/Gitanimals';
 
-import { useGithubPublish } from './useGithubPublish';
+import { LINE_SIZE } from './lineParams';
 
-const DEFAULT_SIZE = { width: 600, height: 120 };
-
-export function LinePreview({ selectPersona }: { selectPersona: string | null }) {
-  const t = useTranslations('Mypage');
-
-  const { name } = useClientUser();
-  const publish = useGithubPublish();
-  const [sizes, setSizes] = useState<{ width: number; height: number }>(DEFAULT_SIZE);
-
-  const onPublish = () =>
-    publish({
-      code: getGitanimalsLineString({
-        username: name,
-        petId: selectPersona ?? undefined,
-        sizes: [sizes.width, sizes.height],
-      }),
-      username: name,
-      type: 'line',
-    });
-
-  return (
-    <div className={cn(customScrollStyle, sectionContainerStyle)}>
-      {/* TODO: 임시로 모바일에선 input 안보이게 처리 */}
-      <SizeInputList onApply={(width, height) => setSizes({ width, height })} />
-      <section>
-        <div className={lineContainerStyle} style={{ width: sizes.width, height: sizes.height }} data-tour="preview">
-          <GitanimalsLine sizes={[sizes.width, sizes.height]} petId={selectPersona} />
-
-          <Button size="s" className={publishButtonStyle} onClick={onPublish} data-tour="publish">
-            <Github size={16} />
-            {t('GithubGuide.upload-button')}
-          </Button>
-        </div>
-      </section>
-    </div>
-  );
+interface PreviewProps {
+  petId: string | null;
+  width: number;
+  height: number;
 }
 
-const publishButtonStyle = 'absolute top-[12px] right-[12px] inline-flex items-center gap-[6px] whitespace-nowrap';
-
-const sectionContainerStyle = 'flex flex-col gap-[24px] overflow-x-auto h-fit min-h-fit';
-
-const lineContainerStyle =
-  'w-full bg-white h-full transition-all duration-300 max-w-[1000px] rounded-[12px] relative [&_img]:max-w-full mobile:max-w-full';
-
-function SizeInputList({ onApply }: { onApply: (width: number, height: number) => void }) {
-  const t = useTranslations('Mypage');
-
-  const [width, setWidth] = useState(DEFAULT_SIZE.width);
-  const [height, setHeight] = useState(DEFAULT_SIZE.height);
-
+// 렌더 서버의 1 Type 이미지는 줄이면 잘리므로 늘 실제 크기로 그리고, 좁으면 가로로 민다
+export function LinePreview({ petId, width, height }: PreviewProps) {
   return (
-    <div className={sizeInputStyle}>
-      <h2 className="glyph18-bold text-white mb-[16px]">{t('customize-size')}</h2>
-      <div className="flex gap-[12px]">
-        <SizeInput value={width} onChange={(e) => setWidth(parseInt(e.target.value))} name="width" />
-        <SizeInput value={height} onChange={(e) => setHeight(parseInt(e.target.value))} name="height" />
-        <Button
-          style={{ minWidth: 'fit-content' }}
-          onClick={() => {
-            if (width <= 0 || height <= 0) {
-              toast.error(t('invalid-size-error'));
-              return;
-            }
-            onApply(width, height);
-          }}
-        >
-          {t('apply-button')}
-        </Button>
+    <div className="overflow-x-auto rounded-[16px] bg-white mobile:rounded-[12px]">
+      <div className="grid place-items-center min-w-fit p-[24px] mobile:p-[12px]" style={{ height: height + 48 }}>
+        <div className="outline-dashed outline-2 outline-offset-4 outline-black-alpha-25 rounded-[4px]">
+          <GitanimalsLine petId={petId} sizes={[width, height]} />
+        </div>
       </div>
     </div>
   );
 }
 
-const sizeInputStyle = 'relative mobile:hidden';
+interface SizeInputProps {
+  width: number;
+  height: number;
+  onChange: (width: number, height: number) => void;
+}
 
-function SizeInput(props: { value: number; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; name: string }) {
+const APPLY_DELAY_MS = 300;
+
+export function LineSizeInput({ width, height, onChange }: SizeInputProps) {
   const t = useTranslations('Mypage');
+  const [draft, setDraft] = useState({ width: String(width), height: String(height) });
 
-  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = parseInt(e.target.value);
-
-    if (isNaN(value)) {
-      toast.error(t('invalid-size-error'));
-      return;
-    }
-
-    if (value > 1000) {
+  useEffect(() => {
+    const w = Number(draft.width);
+    const h = Number(draft.height);
+    if (w === width && h === height) return;
+    if (w > LINE_SIZE.max || h > LINE_SIZE.max) {
       toast.error(t('line-set-error'));
       return;
     }
+    if (!(w >= LINE_SIZE.min && h >= LINE_SIZE.min)) return;
+    const timer = setTimeout(() => onChange(w, h), APPLY_DELAY_MS);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft]);
 
-    props.onChange(e);
-  };
+  return (
+    <section>
+      <h2 className="glyph15-bold text-white mb-[10px]">{t('image-size')}</h2>
+      <div className="flex items-end gap-[10px]">
+        <SizeField label={t('width')} value={draft.width} onChange={(v) => setDraft((d) => ({ ...d, width: v }))} />
+        <span className="pb-[10px] text-white-alpha-75">×</span>
+        <SizeField label={t('height')} value={draft.height} onChange={(v) => setDraft((d) => ({ ...d, height: v }))} />
+        <button
+          type="button"
+          className="h-[40px] px-[14px] rounded-[10px] bg-white-alpha-25 glyph14-regular text-white hover:bg-white-alpha-50"
+          onClick={() => onChange(LINE_SIZE.default.width, LINE_SIZE.default.height)}
+        >
+          {t('reset-size')}
+        </button>
+      </div>
+      <p className="mt-[8px] glyph12-regular text-white-alpha-50">{t('size-hint')}</p>
+    </section>
+  );
+}
 
-  return <TextField type="number" name={props.name} id={props.name} value={props.value} onChange={onChange} />;
+function SizeField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+  return (
+    <label className="flex flex-col gap-[4px] glyph12-regular text-white-alpha-75">
+      {label}
+      <TextField
+        type="number"
+        inputMode="numeric"
+        min={LINE_SIZE.min}
+        max={LINE_SIZE.max}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-[110px] mobile:w-[96px]"
+      />
+    </label>
+  );
 }
