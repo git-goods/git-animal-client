@@ -143,16 +143,10 @@
     "copy-link-title": "Copy Link",
     "copy-link-success": "Copy success!",
     "line-set-error": "Cannot set more than 1000.",
-    "apply-button": "Apply",
-    "customize-size": "Customize Size",
-    "extend-button": "Extend",
-    "shrink-button": "Shrink",
-    "change-pet": "Change pet",
     "no-mobile-support": "Currently, mobile is not supported.\nPlease connect to the desktop.",
     "pet-list": "Pet list",
     "sell-to-other": "Tip. If you want to sell your pet to other users, please use the auction.",
     "my-pet": "My pet",
-    "github-custom": "Github Custom",
     "GithubGuide": {
       "upload-button": "Add to my GitHub",
       "modal-title": "Copied! Now paste it on your profile",
@@ -167,8 +161,6 @@
       "later-button": "Later"
     },
     "invalid-size-error": "Invalid size",
-    "farm-type-select-pet": "Select a pet for Farm Type",
-    "line-type-select-pet": "Select a pet for Line Type",
     "evolution": "Evolution",
     "evolution-result": "Evolution Success!",
     "Merge": {
