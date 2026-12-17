@@ -5,8 +5,9 @@ import { signOut } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@gitanimals/ui-tailwind';
 
-import { getGithubOauthUrl } from '@/apis/auth/getGithubOauth';
 import { COOKIE_KEY, LOCAL_STORAGE_KEY } from '@/constants/storage';
+
+import { getGithubOauthUrl } from './getGithubOauth';
 
 export const login = (callbackUrl?: string) => {
   // 인자가 없으면(예: 헤더 로그인 버튼) 미들웨어가 심어둔 딥링크 복귀 경로를 우선 사용한다.

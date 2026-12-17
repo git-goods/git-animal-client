@@ -7,13 +7,13 @@ import { XIcon } from '@gitanimals/ui-icon';
 import { Button } from '@gitanimals/ui-tailwind';
 import { toast } from 'sonner';
 
-import { usePostFeedback } from '@/apis/github/usePostFeedback';
-import type { PostIssueRequest } from '@/apis/github/usePostIssue';
 import type { GithubIssueType } from '@/constants/github';
 import { GITHUB_ISSUE_TYPE, SERVICE_MAINTAINER } from '@/constants/github';
 import { useClientUser } from '@/hooks/clientAuth';
 import { sendLog } from '@/utils/log';
 
+import { usePostFeedback } from './github/usePostFeedback';
+import type { PostIssueRequest } from './github/usePostIssue';
 import Input from './Input';
 import Select from './Select';
 import TextArea from './TextArea';
