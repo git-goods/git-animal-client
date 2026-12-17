@@ -219,7 +219,8 @@
       "line-pet-desc": "Pick the pet that walks on the line.",
       "line-publish-title": "Add to GitHub",
       "line-publish-desc": "Add it to your GitHub profile."
-    }
+    },
+    "customize": "Customize"
   },
   "Event": {
     "event-end": "Event has ended.",

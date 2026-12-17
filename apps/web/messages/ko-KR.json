@@ -220,7 +220,8 @@
       "line-pet-desc": "걸어 다닐 펫 한 마리를 골라요.",
       "line-publish-title": "GitHub에 올리기",
       "line-publish-desc": "눌러서 내 GitHub 프로필에 붙여요."
-    }
+    },
+    "customize": "꾸미기"
   },
   "Event": {
     "event-end": "이벤트가 종료되었습니다.",
