@@ -12,6 +12,7 @@ import Tabs from '@/components/Tabs/Tabs';
 import TabsList from '@/components/Tabs/TabsList';
 import TabsTrigger from '@/components/Tabs/TabsTrigger';
 import { useClientUser } from '@/hooks/clientAuth';
+import { trackEvent } from '@/lib/analytics';
 
 import { SelectPersonaList, useSelectPersonaListContext } from '../PersonaList';
 
@@ -30,6 +31,7 @@ function MypageMyPets() {
 
   const onSelectPersona = useCallback(
     (persona: Persona) => {
+      trackEvent('click_persona_card', { page_name: 'mypage', location: 'my_pet' });
       const next = new Map(selectedRef.current);
       if (next.has(persona.id)) next.delete(persona.id);
       else if (next.size >= BULK_SELL_MAX) return toast(t('max', { max: BULK_SELL_MAX }));

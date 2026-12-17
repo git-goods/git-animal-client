@@ -42,7 +42,8 @@ export const BackgroundSection = wrap
     const isLoggedIn = Boolean(name);
 
     const { mutate: buyBackground } = useBuyBackground({
-      onSuccess: () => {
+      onSuccess: (_, { type }) => {
+        trackEvent('complete_buy_background', { background: type });
         toast.success(t('buy-success'));
         queryClient.invalidateQueries({ queryKey: renderUserQueries.backgroundKey(name) });
       },
