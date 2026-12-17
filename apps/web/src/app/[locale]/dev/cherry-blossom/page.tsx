@@ -1,8 +1,7 @@
 'use client';
 
-import DevModePage from '@/components/DevMode/DevModePage';
-
 import { CherryBlossom } from '../../landing/(spring)/CherryBlossom';
+import DevModePage from '../_devtools/DevModePage';
 
 const VARIANT_LABELS = ['Variant 0: 큰 4방향 꽃 (11x11)', 'Variant 1: 다이아몬드 꽃 (7x7)', 'Variant 2: 작은 꽃잎 (3x3)', 'Variant 3: 점 (2x2)'];
 

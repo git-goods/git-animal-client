@@ -12,10 +12,11 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { NextButton, PrevButton, usePrevNextButtons } from '@/components/EmblaCarousel/EmblaCarouselArrowButtons';
 import { DotButton, useDotButton } from '@/components/EmblaCarousel/EmblaCarouselDotButton';
 import { MemoizedBannerPersonaItem } from '@/components/PersonaItem';
-import { PersonaListToolbar } from '@/components/PersonaListToolbar';
 import { useClientUser } from '@/hooks/clientAuth';
-import type { PersonaFilterState } from '@/hooks/persona/usePersonaListFilter';
-import { usePersonaListFilter } from '@/hooks/persona/usePersonaListFilter';
+
+import { PersonaListToolbar } from './PersonaListToolbar';
+import type { PersonaFilterState } from './usePersonaListFilter';
+import { usePersonaListFilter } from './usePersonaListFilter';
 
 interface SelectPersonaListContextValue {
   filterState: PersonaFilterState;

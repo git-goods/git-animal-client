@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import type { PaginationSchema } from '@/schema/pagination';
+import type { PaginationSchema } from './types';
 
 function Pagination(props: { currentPage: number; onSetPage: (page: number) => void } & PaginationSchema) {
   const getPaginationGroup = () => {

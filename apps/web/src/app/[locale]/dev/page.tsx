@@ -1,8 +1,8 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@gitanimals/ui-tailwind';
 
-import DevModePage from '@/components/DevMode/DevModePage';
 import GNB from '@/components/GNB/GNB';
 
+import DevModePage from './_devtools/DevModePage';
 import DevClient from './Client';
 
 async function DevPage() {

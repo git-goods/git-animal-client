@@ -9,13 +9,14 @@ import { toast } from 'sonner';
 
 import { usePostFeedback } from '@/apis/github/usePostFeedback';
 import type { PostIssueRequest } from '@/apis/github/usePostIssue';
-import Input from '@/components/Input';
-import Select from '@/components/Select';
-import TextArea from '@/components/TextArea';
 import type { GithubIssueType } from '@/constants/github';
 import { GITHUB_ISSUE_TYPE, SERVICE_MAINTAINER } from '@/constants/github';
 import { useClientUser } from '@/hooks/clientAuth';
 import { sendLog } from '@/utils/log';
+
+import Input from './Input';
+import Select from './Select';
+import TextArea from './TextArea';
 
 const ISSUE_LABEL: Record<
   string,
