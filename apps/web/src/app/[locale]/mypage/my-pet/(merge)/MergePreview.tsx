@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { PropsWithChildren } from 'react';
 import type { Persona } from '@gitanimals/api';
+import { cn } from '@gitanimals/ui-tailwind';
 import { motion } from 'framer-motion';
 import { EqualIcon, PlusIcon } from 'lucide-react';
 
@@ -9,6 +10,10 @@ import { PersonaBanner, PersonaBannerUnknown } from '../_components/PersonaBanne
 type MergePersonaProps = {
   targetPersona: Persona | null;
   materialPersona: Persona | null;
+  // 여러 마리 합치기: 재료 칸에 첫 펫과 ×N 을 보여 주고, 결과 레벨은 밖에서 계산해 넘긴다
+  materialCount?: number;
+  resultLevel?: number;
+  className?: string;
 };
 
 const mergePersona = ({ targetPersona, materialPersona }: MergePersonaProps) => {
@@ -25,12 +30,19 @@ const mergePersona = ({ targetPersona, materialPersona }: MergePersonaProps) => 
   };
 };
 
-export const MergePreview = ({ materialPersona, targetPersona }: MergePersonaProps) => {
-  const resultPersona = mergePersona({ targetPersona, materialPersona });
+export const MergePreview = ({
+  materialPersona,
+  targetPersona,
+  materialCount = 1,
+  resultLevel,
+  className,
+}: MergePersonaProps) => {
+  const merged = mergePersona({ targetPersona, materialPersona });
+  const resultPersona = merged && resultLevel !== undefined ? { ...merged, level: String(resultLevel) } : merged;
 
   return (
     <div className={containerStyle}>
-      <div className={itemContainerStyle}>
+      <div className={cn(itemContainerStyle, className)}>
         {targetPersona ? (
           <PersonaBanner level={targetPersona.level} personaType={targetPersona.type} size="small" />
         ) : (
@@ -39,7 +51,12 @@ export const MergePreview = ({ materialPersona, targetPersona }: MergePersonaPro
         <PlusIcon width={24} height={24} className={iconStyle} color="#FFFFFFBF" />
 
         {materialPersona ? (
-          <PersonaBanner level={materialPersona.level} personaType={materialPersona.type} size="small" />
+          <PersonaBanner
+            level={materialPersona.level}
+            label={materialCount > 1 ? `×${materialCount}` : undefined}
+            personaType={materialPersona.type}
+            size="small"
+          />
         ) : (
           <PersonaBannerUnknown size="small" />
         )}

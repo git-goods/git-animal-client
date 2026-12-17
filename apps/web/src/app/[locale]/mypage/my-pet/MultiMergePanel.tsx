@@ -1,19 +1,20 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { mergePersonas, type Persona } from '@gitanimals/api';
 import { userQueries } from '@gitanimals/react-query';
-import { Button, cn } from '@gitanimals/ui-tailwind';
+import { Button, cn, Dialog } from '@gitanimals/ui-tailwind';
 import { useQueryClient } from '@tanstack/react-query';
 import { overlay } from 'overlay-kit';
 import { toast } from 'sonner';
 
-import { useDialog } from '@/components/Global/useDialog';
 import { trackEvent } from '@/lib/analytics';
 import { getPersonaImage } from '@/utils/image';
 
+import { SpinningLoader } from './_components/SpinningLoader';
+import { MergePreview } from './(merge)/MergePreview';
 import { MergeResultModal } from './(merge)/MergeResult';
 import { isBulkSellable, isRare } from './BulkSellPanel';
 import { getMergeGain } from './mergeGain';
@@ -26,7 +27,6 @@ interface MultiMergePanelProps {
 export function MultiMergePanel({ selected, onChange }: MultiMergePanelProps) {
   const t = useTranslations('Mypage.Cleanup');
   const queryClient = useQueryClient();
-  const { showDialog } = useDialog();
 
   // 레벨 높은 순. 맨 앞이 기본으로 남길 펫이고, 남길 펫을 바꿔도 순서는 그대로다.
   const pets = [...selected.values()].sort((a, b) => Number(b.level) - Number(a.level));
@@ -57,16 +57,23 @@ export function MultiMergePanel({ selected, onChange }: MultiMergePanelProps) {
   const onMergeClick = () => {
     const rareCount = materials.filter(isRare).length;
 
-    showDialog({
-      title: t('merge-confirm-title', { count: materials.length }),
-      description: (
-        <>
-          <span className="block">{t('merge-confirm-desc', { from, to })}</span>
-          {rareCount > 0 && <span className="block text-brand-canary">{t('rare-warning', { count: rareCount })}</span>}
-        </>
-      ),
-      onConfirm: merge,
-    });
+    overlay.open(({ isOpen, close }) => (
+      <MergeConfirm
+        isOpen={isOpen}
+        onClose={close}
+        onConfirm={async () => {
+          await merge();
+          close();
+        }}
+        title={t('merge-confirm-title', { count: materials.length })}
+        target={target}
+        materials={materials}
+        resultLevel={to}
+      >
+        <span className="block">{t('merge-confirm-desc', { from, to })}</span>
+        {rareCount > 0 && <span className="block text-brand-canary">{t('rare-warning', { count: rareCount })}</span>}
+      </MergeConfirm>
+    ));
   };
 
   return (
@@ -104,5 +111,61 @@ export function MultiMergePanel({ selected, onChange }: MultiMergePanelProps) {
         {t('merge')}
       </Button>
     </div>
+  );
+}
+
+interface MergeConfirmProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onConfirm: () => Promise<void>;
+  title: string;
+  target: Persona;
+  materials: Persona[];
+  resultLevel: number;
+  children: ReactNode;
+}
+
+// 한 마리 합치기 창(MergePersona)과 같은 미리보기로 확인받는다
+function MergeConfirm({
+  isOpen,
+  onClose,
+  onConfirm,
+  title,
+  target,
+  materials,
+  resultLevel,
+  children,
+}: MergeConfirmProps) {
+  const t = useTranslations('Mypage.Merge');
+  const [isMerging, setIsMerging] = useState(false);
+
+  const confirm = async () => {
+    setIsMerging(true);
+    await onConfirm();
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => !open && !isMerging && onClose()}>
+      <Dialog.Content size="md">
+        <Dialog.Title>{title}</Dialog.Title>
+        <MergePreview
+          targetPersona={target}
+          materialPersona={materials[0]}
+          materialCount={materials.length}
+          resultLevel={resultLevel}
+          className="justify-center gap-[20px]"
+        />
+        <Dialog.Description>{children}</Dialog.Description>
+        <Dialog.Footer>
+          <Button variant="secondary" onClick={onClose} disabled={isMerging}>
+            {t('cancel')}
+          </Button>
+          <Button onClick={confirm} disabled={isMerging}>
+            {t('merge')}
+          </Button>
+        </Dialog.Footer>
+        {isMerging && <SpinningLoader />}
+      </Dialog.Content>
+    </Dialog>
   );
 }
