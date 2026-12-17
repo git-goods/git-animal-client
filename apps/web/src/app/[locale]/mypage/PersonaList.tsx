@@ -100,13 +100,14 @@ const CARD_PAGE = 60;
 
 function CardGrid() {
   const t = useTranslations('Mypage.Filter');
-  const { filteredList, selectedIds, onSelectPersona, loadingPersona } = useSelectPersonaListContext();
+  const { filteredList, filterState, selectedIds, onSelectPersona, loadingPersona } = useSelectPersonaListContext();
 
   // 펫이 천 마리를 넘는 사람도 있어, 끝에 닿을 때마다 조금씩 더 그린다
   const [limit, setLimit] = useState(CARD_PAGE);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => setLimit(CARD_PAGE), [filteredList]);
+  // 펫을 고를 때마다 목록이 다시 오므로, 검색·필터가 바뀔 때만 처음부터 그린다
+  useEffect(() => setLimit(CARD_PAGE), [filterState]);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -130,7 +131,7 @@ function CardGrid() {
           key={persona.id}
           persona={persona}
           isSelected={selectedIds.has(persona.id)}
-          onClick={() => onSelectPersona(persona)}
+          onSelect={onSelectPersona}
           loading={loadingPersona?.includes(persona.id) ?? false}
         />
       ))}
@@ -146,9 +147,9 @@ const cardGridStyle = cn(
   'mobile:grid-cols-4 mobile:gap-[8px] mobile:overflow-visible mobile:pb-0 mobile:[mask-image:none]',
 );
 
-function Count({ children }: { children: (count: { selected: number; total: number }) => React.ReactNode }) {
-  const { selectedIds, counts } = useSelectPersonaListContext();
-  return <>{children({ selected: selectedIds.size, total: counts.total })}</>;
+function Count({ children }: { children: (count: { selected: number }) => React.ReactNode }) {
+  const { selectedIds } = useSelectPersonaListContext();
+  return <>{children({ selected: selectedIds.size })}</>;
 }
 
 const MAX_DOTS = 5;

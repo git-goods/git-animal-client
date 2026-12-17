@@ -31,11 +31,13 @@ export function toLineQuery({ petId, width, height }: LineParams): string {
 
 /** 클릭 핸들러가 오래된 값을 쥐고 있어도 덮어쓰지 않도록, 바꾸는 순간의 URL 에서 읽는다 */
 export function nextLineQuery(search: string, partial: Partial<LineParams>): string {
-  const query = new URLSearchParams(search);
-  const current = parseLineParams({
+  return toLineQuery({ ...readLineParams(new URLSearchParams(search)), ...partial });
+}
+
+export function readLineParams(query: Pick<URLSearchParams, 'get'>): LineParams {
+  return parseLineParams({
     pet: query.get('pet') ?? undefined,
     w: query.get('w') ?? undefined,
     h: query.get('h') ?? undefined,
   });
-  return toLineQuery({ ...current, ...partial });
 }

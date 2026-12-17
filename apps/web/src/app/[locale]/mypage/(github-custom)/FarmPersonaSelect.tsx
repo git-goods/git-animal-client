@@ -13,7 +13,7 @@ import { SelectPersonaList } from '../PersonaList';
 import { PetPanelHeader } from './PetPanelHeader';
 
 /** 서버가 넘으면 400 을 주는 농장 펫 수. `maximum-pet-count-error` 문구와 같은 값 */
-export const FARM_PET_LIMIT = 30;
+const FARM_PET_LIMIT = 30;
 
 export function FarmPersonaSelect({ onImageRefresh }: { onImageRefresh: () => void }) {
   const queryClient = useQueryClient();

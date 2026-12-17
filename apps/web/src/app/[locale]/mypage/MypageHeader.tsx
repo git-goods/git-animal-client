@@ -88,7 +88,7 @@ const tabStyle = cn(
 
 const tabSelectedStyle = cn(
   'text-white hover:text-white bg-black-alpha-10',
-  "before:content-[''] before:absolute before:bottom-0 before:-left-[16px] before:w-[16px] before:h-[16px] before:bg-[radial-gradient(circle_at_0_0,transparent_16px,rgba(0,0,0,0.1)_16.5px)]",
-  "after:content-[''] after:absolute after:bottom-0 after:-right-[16px] after:w-[16px] after:h-[16px] after:bg-[radial-gradient(circle_at_100%_0,transparent_16px,rgba(0,0,0,0.1)_16.5px)]",
+  "before:content-[''] before:absolute before:bottom-0 before:-left-[16px] before:w-[16px] before:h-[16px] before:bg-[radial-gradient(circle_at_0_0,transparent_16px,theme(colors.black-alpha.10)_16.5px)]",
+  "after:content-[''] after:absolute after:bottom-0 after:-right-[16px] after:w-[16px] after:h-[16px] after:bg-[radial-gradient(circle_at_100%_0,transparent_16px,theme(colors.black-alpha.10)_16.5px)]",
   'mobile:bg-transparent mobile:border-white mobile:before:hidden mobile:after:hidden',
 );

@@ -6,12 +6,13 @@ import { renderUserQueries, useChangeMyBackgroundByToken } from '@gitanimals/rea
 import { cn } from '@gitanimals/ui-tailwind';
 import { wrap } from '@suspensive/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Check } from 'lucide-react';
 
 import { useClientSession, useClientUser } from '@/hooks/clientAuth';
 import { trackEvent } from '@/lib/analytics';
 import { getBackgroundImage } from '@/utils/image';
 import { formatTypeName } from '@/utils/typeName';
+
+import { SelectedBadge } from '../SelectedBadge';
 
 export const FarmBackgroundSelect = wrap
   .ErrorBoundary({ fallback: null })
@@ -71,14 +72,12 @@ function BackgroundItem({ type, isSelected, onClick }: { type: string; isSelecte
         width={138}
         height={69}
         draggable={false}
+        loading="lazy"
+        decoding="async"
         className={cn(thumbStyle, isSelected && 'outline outline-[3px] -outline-offset-[3px] outline-brand-canary')}
       />
       <span className={cn(nameStyle, isSelected && 'text-white glyph12-bold')}>{formatTypeName(type)}</span>
-      {isSelected && (
-        <span className={checkStyle} aria-hidden>
-          <Check size={11} strokeWidth={4} />
-        </span>
-      )}
+      {isSelected && <SelectedBadge />}
     </button>
   );
 }
@@ -92,6 +91,3 @@ const listStyle = cn(
 const thumbStyle = 'block w-full aspect-[2/1] object-cover rounded-[10px]';
 
 const nameStyle = 'block pt-[5px] px-[2px] glyph12-regular text-white-alpha-75 truncate';
-
-const checkStyle =
-  'absolute top-[6px] right-[6px] w-[18px] h-[18px] rounded-full grid place-items-center bg-brand-canary text-black shadow-[0_1px_2px_rgba(0,0,0,0.25)]';

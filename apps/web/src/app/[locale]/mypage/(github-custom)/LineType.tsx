@@ -4,11 +4,10 @@ import { useSearchParams } from 'next/navigation';
 
 import { getGitanimalsLineString } from '@/components/Gitanimals';
 import { useClientUser } from '@/hooks/clientAuth';
-import { useRouter } from '@/i18n/routing';
 
 import { CustomizeLayout } from './CustomizeLayout';
 import type { LineParams } from './lineParams';
-import { nextLineQuery, parseLineParams } from './lineParams';
+import { nextLineQuery, readLineParams } from './lineParams';
 import { LinePersonaSelect } from './LinePersonaSelect';
 import { LinePreview, LineSizeInput } from './LinePreview';
 import { useGithubPublish } from './useGithubPublish';
@@ -17,19 +16,15 @@ import { useMypageTour } from './useMypageTour';
 export function LineType() {
   const { name } = useClientUser();
   const publish = useGithubPublish();
-  const router = useRouter();
   const searchParams = useSearchParams();
   useMypageTour('line');
 
   // 고른 펫과 크기는 URL 에만 둔다. 새로고침하거나 Farm 에 다녀와도 남는다
-  const params = parseLineParams({
-    pet: searchParams.get('pet') ?? undefined,
-    w: searchParams.get('w') ?? undefined,
-    h: searchParams.get('h') ?? undefined,
-  });
+  const params = readLineParams(searchParams);
 
+  // 클라이언트만 쓰는 값이라 서버를 거치지 않고 주소만 바꾼다(useSearchParams 는 따라 바뀐다)
   const update = (partial: Partial<LineParams>) =>
-    router.replace(`/mypage?${nextLineQuery(window.location.search, partial)}`, { scroll: false });
+    window.history.replaceState(null, '', `?${nextLineQuery(window.location.search, partial)}`);
 
   const onPublish = () =>
     publish({
