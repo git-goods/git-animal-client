@@ -8,20 +8,5 @@ export type BuyProductRequest = {
 
 export type BuyProductResponse = z.infer<typeof HistoryProductSchema>;
 
-export const buyProduct = async (request: BuyProductRequest): Promise<BuyProductResponse> => {
-  return await safePost(HistoryProductSchema)(`/auctions/products/${request.productId}`);
-};
-
-export const buyProductWithToken = async (
-  request: BuyProductRequest & { token: string },
-): Promise<BuyProductResponse> => {
-  return await safePost(HistoryProductSchema)(
-    `/auctions/products/${request.productId}`,
-    {},
-    {
-      headers: {
-        Authorization: `Bearer ${request.token}`,
-      },
-    },
-  );
-};
+export const buyProduct = (request: BuyProductRequest): Promise<BuyProductResponse> =>
+  safePost(HistoryProductSchema)(`/auctions/products/${request.productId}`);

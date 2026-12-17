@@ -5,8 +5,8 @@ import { userQueries } from '@gitanimals/react-query';
 import { Banner, cn } from '@gitanimals/ui-tailwind';
 import { useQuery } from '@tanstack/react-query';
 
-import { customScrollStyle } from '@/styles/scrollStyle';
 import { useClientUser } from '@/hooks/clientAuth';
+import { customScrollStyle } from '@/styles/scrollStyle';
 import { getPersonaImage } from '@/utils/image';
 
 interface Props {

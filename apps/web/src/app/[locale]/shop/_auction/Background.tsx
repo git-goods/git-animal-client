@@ -22,7 +22,11 @@ export const Background = memo(function Background() {
               <Image width={188} height={191} src="/shop/coin.webp" alt="coin" />
             </motion.div>
 
-            <motion.div className="absolute w-fit top-[300px] right-[86px]" variants={carrotVariants} animate="floating">
+            <motion.div
+              className="absolute w-fit top-[300px] right-[86px]"
+              variants={carrotVariants}
+              animate="floating"
+            >
               <Image width={313} height={316} src="/shop/carrot.webp" alt="carrot" />
             </motion.div>
           </div>
