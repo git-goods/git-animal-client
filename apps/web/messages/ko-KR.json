@@ -221,7 +221,11 @@
       "line-publish-title": "GitHub에 올리기",
       "line-publish-desc": "눌러서 내 GitHub 프로필에 붙여요."
     },
-    "customize": "꾸미기"
+    "customize": "꾸미기",
+    "my-pets": "내 펫",
+    "farm-pet-count": "농장에 보일 펫 {count} / {max}",
+    "farm-background": "농장 배경",
+    "farm-background-count": "상점에서 산 배경 {count}개"
   },
   "Event": {
     "event-end": "이벤트가 종료되었습니다.",

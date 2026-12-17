@@ -220,7 +220,11 @@
       "line-publish-title": "Add to GitHub",
       "line-publish-desc": "Add it to your GitHub profile."
     },
-    "customize": "Customize"
+    "customize": "Customize",
+    "my-pets": "My pets",
+    "farm-pet-count": "On farm {count} / {max}",
+    "farm-background": "Farm background",
+    "farm-background-count": "{count} backgrounds"
   },
   "Event": {
     "event-end": "Event has ended.",
