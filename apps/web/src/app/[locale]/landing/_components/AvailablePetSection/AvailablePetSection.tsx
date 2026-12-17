@@ -70,7 +70,7 @@ function AvailablePetSection() {
           <Responsive
             component={AnchorButton}
             desktop={{ size: 'l' }}
-            mobile={{ size: 'm' }}
+            mobile={{ size: 'm', className: 'mobile:inline-flex items-center' }}
             target="_blank"
             href={MORE_PET_GITHUB_URL}
           >

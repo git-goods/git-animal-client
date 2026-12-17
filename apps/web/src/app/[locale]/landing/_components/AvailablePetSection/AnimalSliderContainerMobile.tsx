@@ -10,8 +10,8 @@ import { sliderContainer } from '../MainSection/MainSlider.styles';
 import { SliderArrowButton } from '../SliderArrowButton';
 
 function AnimalSliderContainerMobile({ children }: { children: React.ReactNode }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'center' });
-  usePerspectiveTween(emblaApi, { rotate: 0.5, scale: 0.2 });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'center', containScroll: false });
+  usePerspectiveTween(emblaApi, { rotate: 0.2, scale: 0.15, fade: 0.4 });
 
   const [currentPanelIndex, setCurrentPanelIndex] = useState(0);
 
@@ -33,7 +33,7 @@ function AnimalSliderContainerMobile({ children }: { children: React.ReactNode }
 
   return (
     <div>
-      <div className={cn(sliderContainer, 'slider-container')}>
+      <div className={cn(sliderContainer, 'slider-container mobile:w-full')}>
         <SliderArrowButton
           className="mobile:bottom-0 mobile:left-[8px]"
           onClick={moveToPrevPanel}
@@ -47,9 +47,9 @@ function AnimalSliderContainerMobile({ children }: { children: React.ReactNode }
           disabled={isLastPanel}
         />
         <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex">
+          <div className="-ml-[12px] flex">
             {Children.map(children, (child, index) => (
-              <div key={index} className="min-w-0 flex-[0_0_auto]">
+              <div key={index} className="min-w-0 flex-[0_0_auto] pl-[12px]">
                 {child}
               </div>
             ))}

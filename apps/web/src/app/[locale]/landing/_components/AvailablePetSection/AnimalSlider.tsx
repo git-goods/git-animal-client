@@ -14,8 +14,9 @@ function shuffle(array: PersonaInfo[]): PersonaInfo[] {
   return array.sort(() => Math.random() - 0.5);
 }
 
+// Tailwind 가 arbitrary media 를 넓은 순으로 정렬해 주지 않아(600 이 900 보다 먼저 나옴) 구간을 겹치지 않게 나눈다
 const containerStyle =
-  'w-[1120px] h-[1024px] [@media(max-width:1200px)]:w-[835px] [@media(max-width:900px)]:w-[530px] [@media(max-width:600px)]:w-[calc(100vw-40px)] [@media(max-width:600px)]:h-[325px] [@media(max-width:600px)]:relative';
+  'w-[1120px] h-[1024px] [@media(min-width:901px)_and_(max-width:1200px)]:w-[835px] [@media(min-width:601px)_and_(max-width:900px)]:w-[530px] [@media(max-width:600px)]:w-screen [@media(max-width:600px)]:h-[325px] [@media(max-width:600px)]:relative';
 
 const cardContainer =
   'grid justify-center grid-cols-[repeat(4,1fr)] grid-rows-[repeat(3,1fr)] w-[1120px] h-[1024px] gap-[20px] px-px [@media(max-width:1200px)]:grid-cols-[repeat(3,1fr)] [@media(max-width:1200px)]:grid-rows-[repeat(3,1fr)] [@media(max-width:1200px)]:w-[835px] [@media(max-width:1200px)]:mx-auto [@media(max-width:1200px)]:[&>div:nth-child(n+10)]:hidden [@media(max-width:900px)]:grid-cols-[repeat(2,1fr)] [@media(max-width:900px)]:grid-rows-[repeat(3,1fr)] [@media(max-width:900px)]:w-[530px] [@media(max-width:900px)]:[&>div:nth-child(n+7)]:hidden';
