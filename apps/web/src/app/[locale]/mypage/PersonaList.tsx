@@ -17,6 +17,8 @@ import { useClientUser } from '@/hooks/clientAuth';
 import type { PersonaFilterState } from '@/hooks/persona/usePersonaListFilter';
 import { usePersonaListFilter } from '@/hooks/persona/usePersonaListFilter';
 
+import { MemoizedPersonaCard } from './PersonaCard';
+
 interface SelectPersonaListContextValue {
   filterState: PersonaFilterState;
   updateFilter: (partial: Partial<PersonaFilterState>) => void;
@@ -90,6 +92,41 @@ function Grid() {
       ))}
     </div>
   );
+}
+
+// 꾸미기용: 이름·레벨이 보이는 카드를 세로로 스크롤한다. 아래 끝은 흐려서 뒤에 더 있음을 알린다
+function CardGrid() {
+  const t = useTranslations('Mypage.Filter');
+  const { filteredList, selectedIds, onSelectPersona, loadingPersona } = useSelectPersonaListContext();
+
+  if (filteredList.length === 0) {
+    return <p className={emptyStyle}>{t('no-results')}</p>;
+  }
+
+  return (
+    <div className={cardGridStyle}>
+      {filteredList.map((persona) => (
+        <MemoizedPersonaCard
+          key={persona.id}
+          persona={persona}
+          isSelected={selectedIds.has(persona.id)}
+          onClick={() => onSelectPersona(persona)}
+          loading={loadingPersona?.includes(persona.id) ?? false}
+        />
+      ))}
+    </div>
+  );
+}
+
+const cardGridStyle = cn(
+  'grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-[10px] content-start min-h-0 flex-1 overflow-y-auto',
+  'pr-[4px] pb-[40px] [mask-image:linear-gradient(#000_90%,transparent)]',
+  'mobile:grid-cols-4 mobile:gap-[8px] mobile:overflow-visible mobile:pb-0 mobile:[mask-image:none]',
+);
+
+function Count({ children }: { children: (count: { selected: number; total: number }) => React.ReactNode }) {
+  const { selectedIds, counts } = useSelectPersonaListContext();
+  return <>{children({ selected: selectedIds.size, total: counts.total })}</>;
 }
 
 const MAX_DOTS = 5;
@@ -355,4 +392,6 @@ export const SelectPersonaList = Object.assign(Root, {
   Toolbar,
   Grid,
   InventoryGrid,
+  CardGrid,
+  Count,
 });
