@@ -1,10 +1,8 @@
 'use client';
 
-import { OrderTypeSelect, SortDirectionSelect } from '@/components/SortSelect';
-
-import { useSearchOptions } from '../useSearchOptions';
-
 import { PersonaSearch } from './PersonaSearch';
+import { OrderTypeSelect, SortDirectionSelect } from './SortSelect';
+import { useSearchOptions } from './useSearchOptions';
 
 export function DefaultTabRight() {
   const { searchOptions, onSearchOptionChange } = useSearchOptions();

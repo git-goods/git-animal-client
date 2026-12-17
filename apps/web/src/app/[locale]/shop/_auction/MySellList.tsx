@@ -9,9 +9,8 @@ import { useQuery } from '@tanstack/react-query';
 
 import Pagination from '@/components/Pagination/Pagination';
 
-import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from '../_common/ShopTable';
-
 import EditModal from './SellSection/EditModal';
+import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from './ShopTable';
 
 function SellListSection() {
   const t = useTranslations('Shop');

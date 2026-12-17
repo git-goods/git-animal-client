@@ -8,8 +8,8 @@ import { useQuery } from '@tanstack/react-query';
 
 import Pagination from '@/components/Pagination/Pagination';
 
-import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from '../_common/ShopTable';
-import { useSearchOptions } from '../useSearchOptions';
+import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from './ShopTable';
+import { useSearchOptions } from './useSearchOptions';
 
 // 2024-12-16T... → 24.12.16
 const formatSoldAt = (soldAt: string) => soldAt.slice(2, 10).replace(/-/g, '.');

@@ -14,7 +14,7 @@ import { trackEvent } from '@/lib/analytics';
 import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 import { getPersonaImage } from '@/utils/image';
 
-import { rowStyle, ShopTableHeader, ShopTableMobileRow, tableCss } from '../../_common/ShopTable';
+import { rowStyle, ShopTableHeader, ShopTableMobileRow, tableCss } from '../ShopTable';
 import { useInvalidateAuction } from '../useInvalidateAuction';
 
 import { clampPrice, priceInputStyle } from './price';

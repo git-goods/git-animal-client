@@ -15,10 +15,9 @@ import { useGetPersonaTier } from '@/hooks/persona/useGetPersonaDropRate';
 import { trackEvent } from '@/lib/analytics';
 import { ANIMAL_TIER_TEXT_MAP } from '@/utils/animals';
 
-import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from '../_common/ShopTable';
-import { useSearchOptions } from '../useSearchOptions';
-
+import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from './ShopTable';
 import { useInvalidateAuction } from './useInvalidateAuction';
+import { useSearchOptions } from './useSearchOptions';
 
 function ProductTable() {
   const { id: myId } = useClientUser();
