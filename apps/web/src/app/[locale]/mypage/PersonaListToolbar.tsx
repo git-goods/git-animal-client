@@ -52,7 +52,7 @@ const VISIBILITY_OPTIONS: { value: VisibilityFilter; labelKey: string }[] = [
 ];
 
 const toggleChipStyle =
-  'glyph12-regular h-[30px] cursor-pointer rounded-[6px] border border-solid border-transparent bg-white-alpha-5 px-[12px] py-[6px] text-white-alpha-50 transition-all duration-150 [transition-timing-function:ease] hover:bg-white-alpha-10 data-[active]:border-brand-sky data-[active]:bg-brand-sky_25 data-[active]:text-white-alpha-90';
+  'glyph12-regular h-[30px] cursor-pointer rounded-[6px] border border-solid border-transparent bg-white-alpha-10 px-[12px] py-[6px] text-white-alpha-75 transition-all duration-150 [transition-timing-function:ease] hover:bg-white-alpha-10 data-[active]:border-brand-sky data-[active]:bg-brand-sky_25 data-[active]:text-white-alpha-90';
 
 const SORT_OPTIONS: { value: SortBy; labelKey: string }[] = [
   { value: 'grade', labelKey: 'sort-grade' },

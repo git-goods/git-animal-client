@@ -102,10 +102,10 @@ function SelectionActions({ selected, onChange }: { selected: Selection; onChang
 
   return (
     <div className="flex items-center gap-[8px] mb-[10px]">
-      <Button variant="secondary" size="s" onClick={selectAll}>
+      <Button variant="outline" size="s" onClick={selectAll}>
         {t('select-all')}
       </Button>
-      <Button variant="secondary" size="s" onClick={() => onChange(new Map())} disabled={selected.size === 0}>
+      <Button variant="outline" size="s" onClick={() => onChange(new Map())} disabled={selected.size === 0}>
         {t('clear')}
       </Button>
     </div>
