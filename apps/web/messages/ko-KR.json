@@ -225,7 +225,7 @@
     "size-hint": "README 에서 이 크기로 보여요",
     "Cleanup": {
       "selected": "{count} / {max}마리 선택",
-      "max": "한 번에 {max}마리까지 팔 수 있어요.",
+      "max": "한 번에 {max}마리까지 고를 수 있어요.",
       "select-all": "필터 결과 전체 선택",
       "clear": "선택 비우기",
       "sell": "판매 (+{point}P)",
@@ -235,9 +235,18 @@
       "result": "{count}마리를 팔고 {point}P를 받았어요.",
       "result-fail": "{count}마리는 팔지 못했어요. 다시 시도해 주세요.",
       "total": "펫 {count}마리",
-      "how-to": "펫을 누르면 골라져요. 한 마리면 팔기·합치기·진화, 여러 마리면 한 번에 팔 수 있어요.",
+      "how-to": "펫을 누르면 골라져요. 한 마리면 팔기·합치기·진화, 여러 마리면 한 번에 팔거나 합칠 수 있어요.",
       "show-evolvable": "진화할 수 있는 펫 {count}마리 보기",
-      "excluded": "{count}마리는 팔 수 없어 빠져요 (보이는 펫·콜라보·진화 가능)"
+      "excluded": "{count}마리는 팔 수 없어 빠져요 (보이는 펫·콜라보·진화 가능)",
+      "mode-sell": "팔기",
+      "mode-merge": "합치기",
+      "merge-target-hint": "노란 테두리 펫만 남고, 나머지는 이 펫에 합쳐져요. 다른 펫을 누르면 바뀌어요.",
+      "merge-preview": "{count}마리를 합쳐 Lv.{from} → Lv.{to}",
+      "merge": "합치기",
+      "merge-confirm-title": "{count}마리를 합칠까요?",
+      "merge-confirm-desc": "남길 펫이 Lv.{from}에서 Lv.{to}가 되고, 재료 펫은 사라져요. 되돌릴 수 없어요.",
+      "merge-excluded": "{count}마리는 재료로 쓸 수 없어 빠져요 (보이는 펫·콜라보·진화 가능)",
+      "merge-fail": "합치지 못했어요. 다시 시도해 주세요."
     }
   },
   "Event": {

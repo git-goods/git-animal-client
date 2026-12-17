@@ -21,7 +21,7 @@ const SELL_POINT = 100;
 export const isBulkSellable = (persona: Persona) =>
   !persona.visible && !persona.appVisible && persona.grade !== 'COLLABORATOR' && !persona.isEvolutionable;
 
-const isRare = (persona: Persona) => {
+export const isRare = (persona: Persona) => {
   const tier = getAnimalTierInfo(Number(persona.dropRate.replace('%', '')));
   return tier === AnimalTier.EX || tier === AnimalTier.S_PLUS;
 };
@@ -83,7 +83,6 @@ export function BulkSellPanel({ selected, onChange }: BulkSellPanelProps) {
 
   return (
     <div className="flex flex-col gap-[12px] text-white min-h-0">
-      <b className="glyph18-bold">{t('selected', { count: selected.size, max: BULK_SELL_MAX })}</b>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(40px,1fr))] gap-[4px] overflow-y-auto min-h-0 max-h-[240px] mobile:hidden">
         {pets.map((p) => (
           <img

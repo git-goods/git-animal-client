@@ -8,11 +8,15 @@ import { Button, cn } from '@gitanimals/ui-tailwind';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import Tabs from '@/components/Tabs/Tabs';
+import TabsList from '@/components/Tabs/TabsList';
+import TabsTrigger from '@/components/Tabs/TabsTrigger';
 import { useClientUser } from '@/hooks/clientAuth';
 
 import { SelectPersonaList, useSelectPersonaListContext } from '../PersonaList';
 
 import { BULK_SELL_MAX, BulkSellPanel, isBulkSellable } from './BulkSellPanel';
+import { MultiMergePanel } from './MultiMergePanel';
 import { SinglePetPanel } from './SinglePetPanel';
 
 type Selection = Map<string, Persona>;
@@ -59,7 +63,29 @@ function SelectionPanel({ selected, onChange }: { selected: Selection; onChange:
     const persona = [...selected.values()][0];
     return <SinglePetPanel key={persona.id} currentPersona={persona} reset={() => onChange(new Map())} />;
   }
-  return <BulkSellPanel selected={selected} onChange={onChange} />;
+  return <ManyPetsPanel selected={selected} onChange={onChange} />;
+}
+
+function ManyPetsPanel({ selected, onChange }: { selected: Selection; onChange: (next: Selection) => void }) {
+  const t = useTranslations('Mypage.Cleanup');
+  const [mode, setMode] = useState<'sell' | 'merge'>('sell');
+
+  return (
+    <div className="flex flex-col gap-[12px] min-h-0">
+      <b className="glyph18-bold text-white">{t('selected', { count: selected.size, max: BULK_SELL_MAX })}</b>
+      <Tabs value={mode} onValueChange={(value) => setMode(value as 'sell' | 'merge')}>
+        <TabsList>
+          <TabsTrigger value="sell">{t('mode-sell')}</TabsTrigger>
+          <TabsTrigger value="merge">{t('mode-merge')}</TabsTrigger>
+        </TabsList>
+      </Tabs>
+      {mode === 'sell' ? (
+        <BulkSellPanel selected={selected} onChange={onChange} />
+      ) : (
+        <MultiMergePanel selected={selected} onChange={onChange} />
+      )}
+    </div>
+  );
 }
 
 function Overview() {

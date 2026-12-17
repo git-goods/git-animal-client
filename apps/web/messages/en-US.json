@@ -224,7 +224,7 @@
     "size-hint": "Shown at this size in your README",
     "Cleanup": {
       "selected": "{count} / {max} selected",
-      "max": "You can sell up to {max} pets at once.",
+      "max": "You can select up to {max} pets at once.",
       "select-all": "Select all results",
       "clear": "Clear",
       "sell": "Sell (+{point}P)",
@@ -234,9 +234,18 @@
       "result": "Sold {count} pets for {point}P.",
       "result-fail": "Couldn't sell {count} pets. Please try again.",
       "total": "{count} pets",
-      "how-to": "Tap pets to select. One pet: sell, merge, or evolve. Several: sell them at once.",
+      "how-to": "Tap pets to select. One pet: sell, merge, or evolve. Several: sell or merge them at once.",
       "show-evolvable": "Show {count} evolvable pets",
-      "excluded": "{count} can't be sold and are left out (visible, collaborator, evolvable)"
+      "excluded": "{count} can't be sold and are left out (visible, collaborator, evolvable)",
+      "mode-sell": "Sell",
+      "mode-merge": "Merge",
+      "merge-target-hint": "Only the pet with the yellow border stays; the rest merge into it. Tap another pet to change.",
+      "merge-preview": "Merge {count} pets: Lv.{from} → Lv.{to}",
+      "merge": "Merge",
+      "merge-confirm-title": "Merge {count} pets?",
+      "merge-confirm-desc": "The kept pet goes from Lv.{from} to Lv.{to}, and the material pets disappear. This can't be undone.",
+      "merge-excluded": "{count} can't be used as materials and are left out (visible, collaborator, evolvable)",
+      "merge-fail": "Couldn't merge. Please try again."
     }
   },
   "Event": {

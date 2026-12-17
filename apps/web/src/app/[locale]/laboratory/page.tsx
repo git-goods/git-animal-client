@@ -17,14 +17,7 @@ interface LaboratoryItem {
   href: string;
 }
 
-const list: LaboratoryItem[] = [
-  {
-    id: 'multi-merge',
-    title: '펫 합치기',
-    description: '펫을 선택하여 한번에 합칠 수 있어요.',
-    href: '/laboratory/multi-merge',
-  },
-];
+const list: LaboratoryItem[] = [];
 
 export default function LaboratoryPage() {
   return (
