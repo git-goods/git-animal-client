@@ -28,11 +28,15 @@ export default function LaboratoryPage() {
         </h1>
         <p className="text-[16px] text-white">새로운 기능을 먼저 경험하고 피드백을 남겨주세요</p>
       </header>
-      <div className="grid grid-cols-[1fr] gap-[24px] [@media(min-width:768px)]:grid-cols-[repeat(2,_1fr)]">
-        {list.map((item) => (
-          <Card key={item.id} item={item} />
-        ))}
-      </div>
+      {list.length === 0 ? (
+        <p className="py-[80px] text-center glyph18-regular text-white-alpha-75">새 실험을 준비하고 있어요 🧪</p>
+      ) : (
+        <div className="grid grid-cols-[1fr] gap-[24px] [@media(min-width:768px)]:grid-cols-[repeat(2,_1fr)]">
+          {list.map((item) => (
+            <Card key={item.id} item={item} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
