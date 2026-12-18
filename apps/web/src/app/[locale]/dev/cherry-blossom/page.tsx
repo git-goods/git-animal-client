@@ -1,8 +1,7 @@
 'use client';
 
-import DevModePage from '@/components/DevMode/DevModePage';
-
 import { CherryBlossom } from '../../landing/(spring)/CherryBlossom';
+import DevModePage from '../_devtools/DevModePage';
 
 const VARIANT_LABELS = ['Variant 0: 큰 4방향 꽃 (11x11)', 'Variant 1: 다이아몬드 꽃 (7x7)', 'Variant 2: 작은 꽃잎 (3x3)', 'Variant 3: 점 (2x2)'];
 
@@ -14,7 +13,6 @@ export default function CherryBlossomDemoPage() {
       <div className={pageStyle}>
         <h1 className={titleStyle}>Cherry Blossom Particle Demo</h1>
 
-        {/* Static variants */}
         <section className={sectionStyle}>
           <h2 className={subtitleStyle}>Static Variants (sizes: {SIZES.join(', ')}px)</h2>
           <div className={gridStyle}>
@@ -41,7 +39,6 @@ export default function CherryBlossomDemoPage() {
           </div>
         </section>
 
-        {/* Animated preview */}
         <section className={sectionStyle}>
           <h2 className={subtitleStyle}>Animated Preview</h2>
           <div className={previewStyle}>

@@ -5,8 +5,9 @@ import { useSearchParams } from 'next/navigation';
 import { SearchBar } from '@gitanimals/ui-tailwind';
 import { ChevronLeftIcon } from 'lucide-react';
 
-import { useGetNextUrl } from '@/hooks/useGetNewUrl';
 import { useRouter } from '@/i18n/routing';
+
+import { useGetNextUrl } from './useGetNewUrl';
 
 export function GuildSearch() {
   const router = useRouter();

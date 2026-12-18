@@ -32,7 +32,13 @@
     "about": "Go to the about page"
   },
   "Landing": {
-    "title": "Have your pet in GITHUB! "
+    "title": "Have your pet in GITHUB! ",
+    "christmas-line1": "Christmas is here in GitAnimals!",
+    "christmas-line2": "Draw a Christmas pet now!",
+    "christmas-go-mypage": "Go To Mypage ->",
+    "christmas-login": "Login ->",
+    "christmas-hint-qr": "Tap the tree to see QR code",
+    "christmas-hint-tree": "Tap to see the tree"
   },
   "Common": {
     "pet": "Pet",
@@ -67,7 +73,12 @@
     "pet-gotcha-title": "Pet Gotcha",
     "pull-lever": "Tap the egg to hatch your pet!",
     "open-pack": "Tap the pack to open it!",
-    "tap-to-skip": "Tap the screen to skip"
+    "tap-to-skip": "Tap the screen to skip",
+    "error-server": "The server is temporarily unstable. Please try again in a moment.",
+    "error-timeout": "The response is taking too long. Please try again in a moment.",
+    "error-network": "Check your network connection and try again.",
+    "points-not-charged": "Your points were not deducted.",
+    "retry": "Try again"
   },
   "Shop": {
     "no-mobile-support": "Currently, mobile is not supported. Please connect to the desktop.",
@@ -99,6 +110,15 @@
     "sell-confirm-checkbox": "Do not show this message again",
     "sell-price-modal-title": "Enter the price you want to sell",
     "evolution": "Evolution",
+    "register-product-success": "Listed for sale!",
+    "enter-price": "Please enter a price.",
+    "type-price": "Type price...",
+    "save": "Save",
+    "edit-product-fail": "Failed to edit.",
+    "my-pets": "My Pets",
+    "select-persona": "Find a pet",
+    "selected-persona": "Selected",
+    "other": "Other",
     "Background": {
       "buy-success": "Background purchased successfully",
       "buy-fail": "Failed to purchase background",
@@ -123,16 +143,8 @@
     "copy-link-title": "Copy Link",
     "copy-link-success": "Copy success!",
     "line-set-error": "Cannot set more than 1000.",
-    "apply-button": "Apply",
-    "customize-size": "Customize Size",
-    "extend-button": "Extend",
-    "shrink-button": "Shrink",
-    "change-pet": "Change pet",
     "no-mobile-support": "Currently, mobile is not supported.\nPlease connect to the desktop.",
-    "pet-list": "Pet list",
-    "sell-to-other": "Tip. If you want to sell your pet to other users, please use the auction.",
     "my-pet": "My pet",
-    "github-custom": "Github Custom",
     "GithubGuide": {
       "upload-button": "Add to my GitHub",
       "modal-title": "Copied! Now paste it on your profile",
@@ -146,9 +158,6 @@
       "create-repo-button": "Create a repo on GitHub",
       "later-button": "Later"
     },
-    "invalid-size-error": "Invalid size",
-    "farm-type-select-pet": "Select a pet for Farm Type",
-    "line-type-select-pet": "Select a pet for Line Type",
     "evolution": "Evolution",
     "evolution-result": "Evolution Success!",
     "Merge": {
@@ -178,7 +187,65 @@
       "sort-tier": "By Rarity",
       "sort-name": "By Name",
       "reset": "Reset filters",
-      "no-results": "No pets match the criteria."
+      "no-results": "No pets match the criteria.",
+      "max-level": "Max level",
+      "duplicate-only": "Duplicates only"
+    },
+    "Tour": {
+      "close": "Close",
+      "next": "Next",
+      "prev": "Back",
+      "done": "Got it",
+      "farm-preview-title": "Farm preview",
+      "farm-preview-desc": "This is how your chosen pets roam around your farm.",
+      "farm-pet-title": "Choose pets",
+      "farm-pet-desc": "Tap a pet to add it to or remove it from the farm. Use the search box above to find a pet.",
+      "farm-background-title": "Choose a background",
+      "farm-background-desc": "Change your farm background.",
+      "farm-publish-title": "Add to GitHub",
+      "farm-publish-desc": "When you are done, add it to your GitHub profile.",
+      "line-preview-title": "1 Type preview",
+      "line-preview-desc": "One pet walks along a single line.",
+      "line-pet-title": "Choose a pet",
+      "line-pet-desc": "Pick the pet that walks on the line.",
+      "line-publish-title": "Add to GitHub",
+      "line-publish-desc": "Add it to your GitHub profile."
+    },
+    "customize": "Customize",
+    "my-pets": "My pets",
+    "farm-pet-count": "On farm {count} / {max}",
+    "farm-background": "Farm background",
+    "farm-background-count": "{count, plural, one {# background} other {# backgrounds}}",
+    "line-pet-count": "Pick 1 pet",
+    "image-size": "Image size",
+    "width": "Width",
+    "height": "Height",
+    "reset-size": "Reset",
+    "size-hint": "Shown at this size in your README",
+    "Cleanup": {
+      "selected": "{count} / {max} selected",
+      "max": "You can select up to {max} pets at once.",
+      "select-all": "Select all results",
+      "clear": "Clear",
+      "sell": "Sell (+{point}P)",
+      "confirm-title": "Sell {count} pets?",
+      "confirm-desc": "You'll get {point}P. Sold pets can't be restored.",
+      "rare-warning": "Includes {count} rare pets (EX·S+).",
+      "result": "Sold {count} pets for {point}P.",
+      "result-fail": "Couldn't sell {count} pets. Please try again.",
+      "total": "{count} pets",
+      "how-to": "Tap pets to select. One pet: sell, merge, or evolve. Several: sell or merge them at once.",
+      "show-evolvable": "Show {count} evolvable pets",
+      "excluded": "{count} can't be sold and are left out (visible, collaborator, evolvable)",
+      "mode-sell": "Sell",
+      "mode-merge": "Merge",
+      "merge-target-hint": "Only the pet with the yellow border stays; the rest merge into it. Tap another pet to change.",
+      "merge-preview": "Merge {count} pets: Lv.{from} → Lv.{to}",
+      "merge": "Merge",
+      "merge-confirm-title": "Merge {count} pets?",
+      "merge-confirm-desc": "The kept pet goes from Lv.{from} to Lv.{to}, and the material pets disappear. This can't be undone.",
+      "merge-excluded": "{count} can't be used as materials and are left out (visible, collaborator, evolvable)",
+      "merge-fail": "Couldn't merge. Please try again."
     }
   },
   "Event": {
@@ -198,16 +265,6 @@
       "result-halloween-star-bonus-coupon-already-star": "🎃 It's Halloween! 🎃\nFor users who have given us a Github Star, use your Halloween bonus!",
       "not-login-toast": "🎃 It's Halloween! 🎃\nLogin and draw your Halloween pet!",
       "go": "GO!"
-    }
-  },
-  "Laboratory": {
-    "property-pet-sell": {
-      "title": "Property Pet Sell",
-      "description": "Sell your pet to other users!",
-      "count": "ea",
-      "saleSuccess": "sale success",
-      "saleFail": "sale fail",
-      "totalAmount": "Total Amount"
     }
   },
   "Inbox": {
@@ -315,6 +372,7 @@
     "errorDescriptionCredentials": "Account verification failed. Please try again in a moment.",
     "errorRetryDesktop": "Retry desktop connection",
     "errorRetryDefault": "Sign in again",
-    "errorGoHome": "Back to home"
+    "errorGoHome": "Back to home",
+    "loginLoading": "Our turtle is running at full speed"
   }
 }

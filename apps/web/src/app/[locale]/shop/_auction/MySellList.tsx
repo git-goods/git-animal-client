@@ -2,23 +2,15 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import type { Product } from '@gitanimals/api';
 import { useIsMobile } from '@gitanimals/react';
 import { auctionQueries } from '@gitanimals/react-query';
 import { Button } from '@gitanimals/ui-tailwind';
 import { useQuery } from '@tanstack/react-query';
 
-import { MediaQuery } from '@/components/MediaQuery';
 import Pagination from '@/components/Pagination/Pagination';
 
-import { ShopTableDesktopRow, ShopTableMobileRow, ShopTableRowViewSkeleton } from '../_common/ShopTableMobileRow';
-
 import EditModal from './SellSection/EditModal';
-
-const tableCss = 'w-full mb-[32px] mobile:mb-[12px]';
-const theadCss =
-  'grid grid-cols-[1fr_2.5fr_1fr_1fr_4.2fr_1.5fr] gap-[16px] px-[32px] py-[4px] rounded-[12px] bg-white-50 items-center h-[46px] glyph18-bold text-white-100 mb-[4px] [&>span:nth-child(1)]:text-center mobile:hidden';
-const tbodyCss = 'flex flex-col gap-[4px] mobile:min-h-[428px]';
+import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from './ShopTable';
 
 function SellListSection() {
   const t = useTranslations('Shop');
@@ -31,49 +23,27 @@ function SellListSection() {
     placeholderData: (prevData) => prevData,
   });
 
-  const onEditAction = (id: Product['id']) => {
-    setEditProductId(id);
-  };
-
   return (
     <>
       <div className={tableCss}>
-        <div className={theadCss}>
-          <span>{t('pet')}</span>
-          <span>{t('name')}</span>
-          <span>{t('grade')}</span>
-          <span>{t('level')}</span>
-          <span>{t('price')}</span>
-          <span></span>
-        </div>
+        <ShopTableHeader />
         <div className={tbodyCss}>
-          {!data && Array.from({ length: 8 }).map((_, index) => <ShopTableRowViewSkeleton key={`skeleton-${index}`} />)}
+          {!data && <ShopTableSkeletonRows />}
           {data?.products.map((product) => (
-            <MediaQuery
+            <ShopTableRow
               key={product.id}
-              mobile={
-                <ShopTableMobileRow
-                  personaType={product.persona.personaType}
-                  personaLevel={product.persona.personaLevel}
-                  price={product.price}
-                  rightElement={
-                    <Button variant="secondary" size="s" onClick={() => onEditAction(product.id)}>
-                      {t('edit')}
-                    </Button>
-                  }
-                />
+              personaType={product.persona.personaType}
+              personaLevel={product.persona.personaLevel}
+              price={product.price}
+              rightElement={
+                <Button variant="secondary" onClick={() => setEditProductId(product.id)}>
+                  {t('edit')}
+                </Button>
               }
-              desktop={
-                <ShopTableDesktopRow
-                  personaType={product.persona.personaType}
-                  personaLevel={product.persona.personaLevel}
-                  price={product.price}
-                  rightElement={
-                    <Button variant="secondary" onClick={() => onEditAction(product.id)}>
-                      {t('edit')}
-                    </Button>
-                  }
-                />
+              mobileRightElement={
+                <Button variant="secondary" size="s" onClick={() => setEditProductId(product.id)}>
+                  {t('edit')}
+                </Button>
               }
             />
           ))}
@@ -88,9 +58,7 @@ function SellListSection() {
         key={editProductId}
         isOpen={Boolean(editProductId)}
         productId={editProductId}
-        onClose={() => {
-          setEditProductId(undefined);
-        }}
+        onClose={() => setEditProductId(undefined)}
       />
     </>
   );

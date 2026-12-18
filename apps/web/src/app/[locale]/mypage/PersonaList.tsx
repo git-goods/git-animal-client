@@ -12,12 +12,13 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { NextButton, PrevButton, usePrevNextButtons } from '@/components/EmblaCarousel/EmblaCarouselArrowButtons';
 import { DotButton, useDotButton } from '@/components/EmblaCarousel/EmblaCarouselDotButton';
 import { MemoizedBannerPersonaItem } from '@/components/PersonaItem';
-import { PersonaListToolbar } from '@/components/PersonaListToolbar';
-import type { PersonaFilterState } from '@/hooks/persona/usePersonaListFilter';
-import { usePersonaListFilter } from '@/hooks/persona/usePersonaListFilter';
 import { useClientUser } from '@/hooks/clientAuth';
+import { customScrollStyle } from '@/styles/scrollStyle';
 
-// ─── Context ────────────────────────────────────────────────────────
+import { MemoizedPersonaCard } from './PersonaCard';
+import { PersonaListToolbar } from './PersonaListToolbar';
+import type { PersonaFilterState } from './usePersonaListFilter';
+import { usePersonaListFilter } from './usePersonaListFilter';
 
 interface SelectPersonaListContextValue {
   filterState: PersonaFilterState;
@@ -34,30 +35,27 @@ interface SelectPersonaListContextValue {
 
 const SelectPersonaListContext = createContext<SelectPersonaListContextValue | null>(null);
 
-function useSelectPersonaListContext() {
+export function useSelectPersonaListContext() {
   const ctx = useContext(SelectPersonaListContext);
   if (!ctx) throw new Error('SelectPersonaList compound components must be used within <SelectPersonaList>');
   return ctx;
 }
-
-// ─── Styles ─────────────────────────────────────────────────────────
 
 const listStyle = cn(
   'gap-[4px] grid grid-cols-[repeat(auto-fill,minmax(64px,auto))]',
   'mobile:grid-cols-[repeat(auto-fill,minmax(52px,auto))]',
 );
 
-const emptyStyle = 'glyph14-regular text-white-50 text-center px-0 py-[24px]';
-
-// ─── Sub-components ─────────────────────────────────────────────────
+const emptyStyle = 'glyph14-regular text-white-alpha-50 text-center px-0 py-[24px]';
 
 interface ToolbarProps {
   showSearch?: boolean;
   showVisibilityFilter?: boolean;
   showEvolvableFilter?: boolean;
+  showLevelFilters?: boolean;
 }
 
-function Toolbar({ showSearch, showVisibilityFilter, showEvolvableFilter }: ToolbarProps) {
+function Toolbar({ showSearch, showVisibilityFilter, showEvolvableFilter, showLevelFilters }: ToolbarProps) {
   const { filterState, updateFilter, resetFilter, counts, isFiltering } = useSelectPersonaListContext();
 
   return (
@@ -70,6 +68,7 @@ function Toolbar({ showSearch, showVisibilityFilter, showEvolvableFilter }: Tool
       showSearch={showSearch}
       showVisibilityFilter={showVisibilityFilter}
       showEvolvableFilter={showEvolvableFilter}
+      showLevelFilters={showLevelFilters}
     />
   );
 }
@@ -98,7 +97,64 @@ function Grid() {
   );
 }
 
-// ─── InventoryGrid (Embla carousel + dynamic grid) ─────────────────
+// 꾸미기용: 이름·레벨이 보이는 카드를 세로로 스크롤한다. 아래 끝은 흐려서 뒤에 더 있음을 알린다
+const CARD_PAGE = 60;
+
+function CardGrid() {
+  const t = useTranslations('Mypage.Filter');
+  const { filteredList, filterState, selectedIds, onSelectPersona, loadingPersona, isSpecialEffect } =
+    useSelectPersonaListContext();
+
+  // 펫이 천 마리를 넘는 사람도 있어, 끝에 닿을 때마다 조금씩 더 그린다
+  const [limit, setLimit] = useState(CARD_PAGE);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  // 펫을 고를 때마다 목록이 다시 오므로, 검색·필터가 바뀔 때만 처음부터 그린다
+  useEffect(() => setLimit(CARD_PAGE), [filterState]);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setLimit((prev) => prev + CARD_PAGE),
+      { rootMargin: '200px' },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [limit, filteredList]);
+
+  if (filteredList.length === 0) {
+    return <p className={emptyStyle}>{t('no-results')}</p>;
+  }
+
+  return (
+    <div className={cardGridStyle}>
+      {filteredList.slice(0, limit).map((persona) => (
+        <MemoizedPersonaCard
+          key={persona.id}
+          persona={persona}
+          isSelected={selectedIds.has(persona.id)}
+          onSelect={onSelectPersona}
+          loading={loadingPersona?.includes(persona.id) ?? false}
+          showEvolvable={isSpecialEffect}
+        />
+      ))}
+      {limit < filteredList.length && <div ref={sentinelRef} className="col-span-full h-[1px]" />}
+    </div>
+  );
+}
+
+const cardGridStyle = cn(
+  customScrollStyle,
+  'grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-[10px] content-start min-h-0 flex-1 overflow-y-auto',
+  'pr-[4px] pb-[40px] [mask-image:linear-gradient(#000_90%,transparent)]',
+  'mobile:grid-cols-4 mobile:gap-[8px] mobile:overflow-visible mobile:pb-0 mobile:[mask-image:none]',
+);
+
+function Count({ children }: { children: (count: { selected: number }) => React.ReactNode }) {
+  const { selectedIds } = useSelectPersonaListContext();
+  return <>{children({ selected: selectedIds.size })}</>;
+}
 
 const MAX_DOTS = 5;
 
@@ -108,8 +164,7 @@ function computeCols(width: number, minItemSize: number, gap: number): number {
   return Math.max(Math.floor((width + gap) / (minItemSize + gap)), 1);
 }
 
-// cols는 항상 너비에서 계산. rows는 prop(고정) 또는 'auto'(gridArea 높이에서 도출).
-// 그리드 높이는 cols/rows에서 직접 계산하므로, 고정 rows일 땐 부모 높이 제약이 필요 없다.
+// 고정 rows 면 그리드 높이를 cols/rows 로 계산하므로 부모 높이 제약이 필요 없다.
 function useGridLayout(rows: number | 'auto', minRows: number, minItemSize: number, gap: number) {
   const containerRef = useRef<HTMLDivElement>(null);
   const gridAreaRef = useRef<HTMLDivElement>(null);
@@ -277,8 +332,6 @@ function InventoryGrid({ rows = 3, minRows = 1, minItemSize = 64, gap = 4 }: Inv
   );
 }
 
-// ─── Root ───────────────────────────────────────────────────────────
-
 interface Props {
   selectPersona?: string[];
   onSelectPersona: (persona: Persona) => void;
@@ -362,10 +415,10 @@ const Root = wrap
     );
   });
 
-// ─── Export ─────────────────────────────────────────────────────────
-
 export const SelectPersonaList = Object.assign(Root, {
   Toolbar,
   Grid,
   InventoryGrid,
+  CardGrid,
+  Count,
 });

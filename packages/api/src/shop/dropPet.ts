@@ -19,22 +19,21 @@ export const dropPet = async ({ personaId }: DropPetRequest): Promise<DropPetRes
   return safePost(DropPetResponseSchema)(`/shops/drop/${personaId}`);
 };
 
+// 판매 1건이 서버에서 여러 서비스를 거치므로 한꺼번에 보내지 않고 나눠 보낸다.
+const DROP_CONCURRENCY = 5;
+
 export const dropPets = async ({ personaIds }: { personaIds: string[] }) => {
-  const results = await Promise.allSettled(personaIds.map((id) => dropPet({ personaId: id })));
+  const success: DropPetResponse[] = [];
+  const errors: unknown[] = [];
 
-  const successResults: DropPetResponse[] = [];
-  const errorResults: any[] = [];
+  for (let i = 0; i < personaIds.length; i += DROP_CONCURRENCY) {
+    const chunk = personaIds.slice(i, i + DROP_CONCURRENCY);
+    const results = await Promise.allSettled(chunk.map((id) => dropPet({ personaId: id })));
+    results.forEach((result) => {
+      if (result.status === 'fulfilled') success.push(result.value);
+      else errors.push(result.reason);
+    });
+  }
 
-  results.forEach((result) => {
-    if (result.status === 'fulfilled') {
-      successResults.push(result.value);
-    } else {
-      errorResults.push(result.reason);
-    }
-  });
-
-  return {
-    success: successResults,
-    errors: errorResults,
-  };
+  return { success, errors };
 };

@@ -2,8 +2,9 @@ import { Button } from '@gitanimals/ui-tailwind';
 
 import { getServerAuth } from '@/auth';
 import { LoginButton } from '@/components/AuthButton';
-import { Responsive } from '@/components/Responsive';
 import { Link } from '@/i18n/routing';
+
+import { Responsive } from '../Responsive';
 
 const styles = {
   section:

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { type Guild, updateGuild } from '@gitanimals/api';
 import { Button } from '@gitanimals/ui-tailwind';
 
+import { useInvalidateGuild } from '@/app/[locale]/guild/_components/useInvalidateGuild';
 import { useRouter } from '@/i18n/routing';
 
 import { GuildInfoFormClient } from './GuidlInfoFormClient';
@@ -20,6 +21,7 @@ export function GuildSetting({
   initialData?: Guild;
 }) {
   const router = useRouter();
+  const invalidateGuild = useInvalidateGuild(guildId);
   const [state, setState] = useState<{
     title: string;
     body: string;
@@ -43,6 +45,8 @@ export function GuildSetting({
   const onSubmit = async () => {
     try {
       await updateGuild(guildId, state);
+      // 다시 열 때 옛 캐시로 폼이 채워지지 않게
+      await invalidateGuild();
 
       router.push(`/guild/${guildId}`);
     } catch (error) {

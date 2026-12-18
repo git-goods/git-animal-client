@@ -5,8 +5,6 @@ import { Banner, cn, LevelBanner } from '@gitanimals/ui-tailwind';
 
 import { getPersonaImage } from '@/utils/image';
 
-// --- LevelPersonaItem (LevelBanner 기반) ---
-
 interface LevelPersonaItemProps {
   persona: Persona;
   isSelected: boolean;
@@ -46,8 +44,6 @@ export const MemoizedLevelPersonaItem = memo(LevelPersonaItem, (prev, next) => {
     prev.persona.level === next.persona.level
   );
 });
-
-// --- BannerPersonaItem (Banner 기반) ---
 
 interface BannerPersonaItemProps {
   persona: Persona;
@@ -105,7 +101,3 @@ export const MemoizedBannerPersonaItem = memo(BannerPersonaItem, (prev, next) =>
     prev.isSpecialEffect === next.isSpecialEffect
   );
 });
-
-// multi-merge 호환 alias
-export { MemoizedLevelPersonaItem as MemoizedPersonaItem };
-export { MemoizedBannerPersonaItem as MemoizedPersonaBannerItem };

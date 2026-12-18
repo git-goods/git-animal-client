@@ -7,9 +7,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { GuildJoinPetSelectDialog } from '@/app/[locale]/guild/_components/GuildPetSelectDialog';
-import RouteModal, { RouteModalTitle } from '@/components/RouteModal';
+import RouteModal, { RouteModalTitle } from '@/app/[locale]/guild/_components/RouteModal';
+import { joinGuildAction } from '@/app/[locale]/guild/actions';
 import { useRouter } from '@/i18n/routing';
-import { joinGuildAction } from '@/serverActions/guild';
 
 export default function GuildJoinModal({ params }: { params: { id: string } }) {
   const queryClient = useQueryClient();
@@ -39,7 +39,7 @@ export default function GuildJoinModal({ params }: { params: { id: string } }) {
     <RouteModal>
       <div>
         <RouteModalTitle>Choose your pet</RouteModalTitle>
-        <p className="glyph20-regular text-white-50 mt-3 text-center">
+        <p className="glyph20-regular text-white-alpha-50 mt-3 text-center">
           If you choose a pet, it will be shown in the guild image.
         </p>
       </div>

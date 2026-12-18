@@ -1,74 +1,95 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import type { RenderBackground } from '@gitanimals/api';
 import { renderUserQueries, useChangeMyBackgroundByToken } from '@gitanimals/react-query';
 import { cn } from '@gitanimals/ui-tailwind';
 import { wrap } from '@suspensive/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
-import { customScrollStyle } from '@/styles/scrollStyle';
 import { useClientSession, useClientUser } from '@/hooks/clientAuth';
+import { trackEvent } from '@/lib/analytics';
+import { customScrollStyle } from '@/styles/scrollStyle';
 import { getBackgroundImage } from '@/utils/image';
+import { formatTypeName } from '@/utils/typeName';
+
+import { SelectedBadge } from '../SelectedBadge';
 
 export const FarmBackgroundSelect = wrap
-  .ErrorBoundary({ fallback: <></> })
-  .Suspense({
-    fallback: <></>,
-  })
+  .ErrorBoundary({ fallback: null })
+  .Suspense({ fallback: null })
   .on(function FarmBackgroundSelect({ onImageRefresh }: { onImageRefresh: () => void }) {
+    const t = useTranslations('Mypage');
     const session = useClientSession();
     const { name } = useClientUser();
 
-    const [selectedBackground, setSelectedBackground] = useState<RenderBackground | null>(null);
+    // 렌더 서버가 지금 쓰는 배경을 알려 주지 않아, 이 화면에서 고른 것만 표시한다
+    const [selectedType, setSelectedType] = useState<string | null>(null);
 
     const {
       data: { backgrounds },
     } = useSuspenseQuery(renderUserQueries.getMyBackground(name));
     const { mutate: changeMyBackground } = useChangeMyBackgroundByToken(session.data?.user.accessToken ?? '', {
-      onSettled: () => {
-        onImageRefresh();
-      },
+      onSettled: onImageRefresh,
     });
 
-    const handleChangeBackground = (background: RenderBackground) => {
-      changeMyBackground({ type: background.type });
-      setSelectedBackground(background);
+    const handleChangeBackground = ({ type }: RenderBackground) => {
+      changeMyBackground({ type });
+      trackEvent('mypage_change_background', { background: type });
+      setSelectedType(type);
     };
 
-    // TODO: 마우스로도 스크롤 움직일 수 있도록 개선 필요
+    // 고를 게 없으면(0~1개) 칸을 두지 않는다
+    if (backgrounds.length <= 1) return null;
+
     return (
-      <div className={backgroundContainerStyle}>
-        <div className={backgroundListStyle}>
+      <section>
+        <h2 className="flex items-baseline gap-[8px] mb-[10px]">
+          <span className="glyph15-bold text-white">{t('farm-background')}</span>
+          <span className="glyph12-regular text-white-alpha-50">
+            {t('farm-background-count', { count: backgrounds.length })}
+          </span>
+        </h2>
+        <div className={listStyle}>
           {backgrounds.map((background) => (
             <BackgroundItem
               key={background.type}
-              {...background}
-              isSelected={selectedBackground?.type === background.type}
+              type={background.type}
+              isSelected={selectedType === background.type}
               onClick={() => handleChangeBackground(background)}
             />
           ))}
         </div>
-      </div>
+      </section>
     );
   });
 
-interface BackgroundItemProps extends RenderBackground {
-  isSelected: boolean;
-  onClick: () => void;
-}
-
-function BackgroundItem({ type, isSelected, onClick }: BackgroundItemProps) {
+function BackgroundItem({ type, isSelected, onClick }: { type: string; isSelected: boolean; onClick: () => void }) {
   return (
-    <button className={cn(backgroundItemStyle, isSelected && backgroundItemSelectedStyle)} onClick={onClick}>
-      <img src={getBackgroundImage(type)} alt={type} width={248} height={124} draggable={false} />
+    <button type="button" className="relative text-left min-w-0" onClick={onClick} aria-pressed={isSelected}>
+      <img
+        src={getBackgroundImage(type)}
+        alt=""
+        width={138}
+        height={69}
+        draggable={false}
+        loading="lazy"
+        decoding="async"
+        className={cn(thumbStyle, isSelected && 'outline outline-[3px] -outline-offset-[3px] outline-brand-canary')}
+      />
+      <span className={cn(nameStyle, isSelected && 'text-white glyph12-bold')}>{formatTypeName(type)}</span>
+      {isSelected && <SelectedBadge />}
     </button>
   );
 }
 
-const backgroundListStyle = 'w-fit flex flex-nowrap gap-[4px]';
+const listStyle = cn(
+  // 마우스 휠로는 가로로 못 넘기므로 얇은 스크롤바를 보여 준다
+  customScrollStyle,
+  'grid grid-flow-col auto-cols-[138px] gap-[10px] overflow-x-auto pb-[8px]',
+  'mobile:auto-cols-[116px] mobile:-mr-[16px]',
+);
 
-const backgroundContainerStyle = cn('overflow-x-auto', customScrollStyle);
+const thumbStyle = 'block w-full aspect-[2/1] object-cover rounded-[10px]';
 
-const backgroundItemStyle = 'border border-solid border-transparent w-[248px] rounded-[8px] overflow-hidden';
-
-const backgroundItemSelectedStyle = 'border-white-90';
+const nameStyle = 'block pt-[5px] px-[2px] glyph12-regular text-white-alpha-75 truncate';

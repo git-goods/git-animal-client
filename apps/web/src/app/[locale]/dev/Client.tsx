@@ -2,10 +2,11 @@
 
 import { Button } from '@gitanimals/ui-tailwind';
 
-import { Link } from '@/i18n/routing';
-import { useDevMode } from '@/lib/devtools/devtools';
 import { useClientSession } from '@/hooks/clientAuth';
+import { Link } from '@/i18n/routing';
 import { getIsOnLoadSheet, sendLog } from '@/utils/log';
+
+import { useDevMode } from './_devtools/devtools';
 
 function DevClient() {
   const { isDevMode } = useDevMode();

@@ -7,9 +7,14 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "org.gitanimals.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "org.gitanimals.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -25,11 +30,25 @@
       "expo-router",
       "expo-status-bar",
       "expo-font",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#098761",
+          "image": "./assets/brand/logo.png",
+          "imageWidth": 242,
+          "resizeMode": "contain"
+        }
+      ],
       "expo-secure-store",
       "expo-localization",
       "expo-web-browser"
     ],
-    "scheme": "gitanimals"
+    "scheme": "gitanimals",
+    "owner": "selina2000",
+    "extra": {
+      "eas": {
+        "projectId": "84f02e0e-a149-4cc8-857f-099c0f519e9e"
+      }
+    }
   }
 }

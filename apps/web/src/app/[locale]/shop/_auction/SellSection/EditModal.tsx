@@ -2,55 +2,46 @@
 
 import React, { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { auctionQueries, useChangeProductPrice, useDeleteProduct, userQueries } from '@gitanimals/react-query';
+import { useChangeProductPrice, useDeleteProduct } from '@gitanimals/react-query';
 import { Button, Dialog } from '@gitanimals/ui-tailwind';
-import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { useInvalidateAuction } from '../useInvalidateAuction';
+
+import { clampPrice, priceInputStyle } from './price';
+
 function EditModal({ isOpen, onClose, productId }: { isOpen: boolean; onClose: () => void; productId?: string }) {
-  const queryClient = useQueryClient();
   const t = useTranslations('Shop');
+  const invalidateAuction = useInvalidateAuction();
 
   const [price, setPrice] = useState<number>(0);
 
-  const { mutate: deleteMutate } = useDeleteProduct({
-    onSuccess: () => {
-      onClose();
-      queryClient.invalidateQueries({
-        queryKey: auctionQueries.allKey(),
-      });
-      queryClient.invalidateQueries({
-        queryKey: userQueries.allPersonasKey(),
-      });
-    },
+  const onSuccess = () => {
+    onClose();
+    invalidateAuction();
+  };
+
+  const { mutate: deleteMutate, isPending: isDeleting } = useDeleteProduct({
+    onSuccess,
+    onError: () => toast.error(t('delete-product-fail')),
   });
 
-  const { mutate: changePriceMutate } = useChangeProductPrice({
-    onSuccess: () => {
-      onClose();
-      queryClient.invalidateQueries({
-        queryKey: auctionQueries.allKey(),
-      });
-      queryClient.invalidateQueries({
-        queryKey: userQueries.allPersonasKey(),
-      });
-    },
+  const { mutate: changePriceMutate, isPending: isChanging } = useChangeProductPrice({
+    onSuccess,
+    onError: () => toast.error(t('edit-product-fail')),
   });
+
+  const isPending = isDeleting || isChanging;
 
   const onDelete = () => {
     if (!productId) return;
-    // TODO: loading 추가
-    // TODO :optimistic update (react query)
-
     deleteMutate(productId);
   };
 
   const onSave = () => {
     if (!productId) return;
     if (!price) {
-      toast.info('수정할 금액을 입력해주세요', {
-        position: 'top-center',
-      });
+      toast.info(t('enter-price'), { position: 'top-center' });
       return;
     }
     changePriceMutate({ id: productId, price: String(price) });
@@ -61,18 +52,18 @@ function EditModal({ isOpen, onClose, productId }: { isOpen: boolean; onClose: (
       <Dialog.Content>
         <Dialog.Title>{t('edit-product')}</Dialog.Title>
         <input
-          className={inputStyle}
-          placeholder="Type price..."
+          className={priceInputStyle}
+          placeholder={t('type-price')}
           type="number"
-          value={Boolean(price) ? price : ''}
-          onChange={(e) => setPrice(Number(e.target.value))}
+          value={price || ''}
+          onChange={(e) => setPrice(clampPrice(Number(e.target.value)))}
         />
         <div className="flex justify-end gap-[8px] w-full">
-          <Button onClick={onSave} variant="secondary" size="m">
-            Save
+          <Button onClick={onSave} variant="secondary" size="m" disabled={isPending}>
+            {t('save')}
           </Button>
-          <Button onClick={onDelete} variant="primary" size="m">
-            Delete
+          <Button onClick={onDelete} variant="primary" size="m" disabled={isPending}>
+            {t('delete')}
           </Button>
         </div>
       </Dialog.Content>
@@ -81,6 +72,3 @@ function EditModal({ isOpen, onClose, productId }: { isOpen: boolean; onClose: (
 }
 
 export default EditModal;
-
-const inputStyle =
-  'flex h-[55px] pt-[14px] pr-[14px] pb-[13px] pl-[20px] items-start gap-[8px] w-full outline-none rounded-[8px] border border-[rgba(255,255,255,0.25)] glyph16-regular text-white-100 placeholder:glyph16-regular placeholder:text-white-75 [&::-webkit-outer-spin-button]:[-webkit-appearance:none] [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:[-webkit-appearance:none] [&::-webkit-inner-spin-button]:m-0';

@@ -49,7 +49,13 @@
     "about": "Go to the about page"
   },
   "Landing": {
-    "title": "Have your pet in GITHUB! "
+    "title": "Have your pet in GITHUB! ",
+    "christmas-line1": "GitAnimals 에 크리스마스가 왔어요!",
+    "christmas-line2": "지금 크리스마스 펫을 뽑아보세요!",
+    "christmas-go-mypage": "마이페이지로 ->",
+    "christmas-login": "로그인 ->",
+    "christmas-hint-qr": "트리를 누르면 QR 이 보여요",
+    "christmas-hint-tree": "누르면 트리로 돌아가요"
   },
   "Gotcha": {
     "pet-gotcha-desc": "1,000 포인트로 S+ 등급 펫을 뽑으세요!",
@@ -67,7 +73,12 @@
     "pet-gotcha-title": "펫 뽑기",
     "pull-lever": "알을 눌러 펫을 부화시켜보세요!",
     "open-pack": "카드팩을 눌러 개봉하세요!",
-    "tap-to-skip": "화면을 탭하면 건너뛰기"
+    "tap-to-skip": "화면을 탭하면 건너뛰기",
+    "error-server": "서버가 일시적으로 불안정합니다. 잠시 후 다시 시도해주세요.",
+    "error-timeout": "응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.",
+    "error-network": "네트워크 연결을 확인한 뒤 다시 시도해주세요.",
+    "points-not-charged": "포인트는 차감되지 않았습니다.",
+    "retry": "다시 시도"
   },
   "Shop": {
     "no-mobile-support": "현재 모바일은 지원하지 않습니다. 데스크탑으로 접속해주세요.",
@@ -100,6 +111,15 @@
     "sell-confirm-checkbox": "메시지 다시 보지 않기",
     "sell-price-modal-title": "판매하고 싶은 가격을 입력해주세요.",
     "evolution": "진화",
+    "register-product-success": "판매 등록이 완료되었습니다.",
+    "enter-price": "가격을 입력해주세요.",
+    "type-price": "가격 입력",
+    "save": "저장",
+    "edit-product-fail": "수정에 실패했습니다.",
+    "my-pets": "내 펫",
+    "select-persona": "펫 찾기",
+    "selected-persona": "선택됨",
+    "other": "기타",
     "Background": {
       "buy-success": "배경 구매 완료!",
       "buy-fail": "배경 구매에 실패했습니다.",
@@ -124,16 +144,8 @@
     "copy-link-title": "이미지 복사",
     "copy-link-success": "복사 성공!",
     "line-set-error": "1000 이상은 설정할 수 없습니다.",
-    "apply-button": "적용하기",
-    "customize-size": "Customize Size",
-    "extend-button": "확장",
-    "shrink-button": "축소",
-    "change-pet": "펫 변경",
     "no-mobile-support": "현재 모바일은 지원하지 않습니다.\n데스크탑으로 접속해주세요.",
-    "pet-list": "펫 목록",
-    "sell-to-other": "Tip. 다른 사용자에게 펫을 팔고싶다면, 경매장을 이용해주세요.",
     "my-pet": "내 펫",
-    "github-custom": "Github Custom",
     "GithubGuide": {
       "upload-button": "내 GitHub에 올리기",
       "modal-title": "복사 완료! 이제 프로필에 붙여넣어요",
@@ -147,9 +159,6 @@
       "create-repo-button": "GitHub에서 저장소 만들기",
       "later-button": "다음에"
     },
-    "invalid-size-error": "유효하지 않은 사이즈",
-    "farm-type-select-pet": "Farm Type에 사용할 펫을 선택해주세요.",
-    "line-type-select-pet": "Line Type에 사용할 펫을 선택해주세요.",
     "evolution": "진화",
     "evolution-result": "진화 성공!",
     "Merge": {
@@ -179,7 +188,65 @@
       "sort-tier": "희귀도순",
       "sort-name": "이름순",
       "reset": "필터 초기화",
-      "no-results": "조건에 맞는 펫이 없습니다."
+      "no-results": "조건에 맞는 펫이 없습니다.",
+      "max-level": "최대 레벨",
+      "duplicate-only": "중복만"
+    },
+    "Tour": {
+      "close": "닫기",
+      "next": "다음",
+      "prev": "이전",
+      "done": "시작하기",
+      "farm-preview-title": "Farm 미리보기",
+      "farm-preview-desc": "고른 펫들이 내 농장을 돌아다니는 모습이에요.",
+      "farm-pet-title": "펫 고르기",
+      "farm-pet-desc": "농장에 풀어 둘 펫을 눌러서 넣고 빼요. 위 검색창으로 펫을 찾을 수 있어요.",
+      "farm-background-title": "배경 고르기",
+      "farm-background-desc": "농장 배경을 바꿀 수 있어요.",
+      "farm-publish-title": "GitHub에 올리기",
+      "farm-publish-desc": "다 꾸몄으면 눌러서 내 GitHub 프로필에 붙여요.",
+      "line-preview-title": "1 Type 미리보기",
+      "line-preview-desc": "펫 한 마리가 한 줄 위를 걸어 다니는 모습이에요.",
+      "line-pet-title": "펫 고르기",
+      "line-pet-desc": "걸어 다닐 펫 한 마리를 골라요.",
+      "line-publish-title": "GitHub에 올리기",
+      "line-publish-desc": "눌러서 내 GitHub 프로필에 붙여요."
+    },
+    "customize": "꾸미기",
+    "my-pets": "내 펫",
+    "farm-pet-count": "농장에 보일 펫 {count} / {max}",
+    "farm-background": "농장 배경",
+    "farm-background-count": "상점에서 산 배경 {count}개",
+    "line-pet-count": "고를 펫 1마리",
+    "image-size": "이미지 크기",
+    "width": "가로",
+    "height": "세로",
+    "reset-size": "기본값",
+    "size-hint": "README 에서 이 크기로 보여요",
+    "Cleanup": {
+      "selected": "{count} / {max}마리 선택",
+      "max": "한 번에 {max}마리까지 고를 수 있어요.",
+      "select-all": "필터 결과 전체 선택",
+      "clear": "선택 비우기",
+      "sell": "판매 (+{point}P)",
+      "confirm-title": "{count}마리를 팔까요?",
+      "confirm-desc": "{point}P를 받아요. 판 펫은 되돌릴 수 없어요.",
+      "rare-warning": "희귀 펫(EX·S+) {count}마리가 들어 있어요.",
+      "result": "{count}마리를 팔고 {point}P를 받았어요.",
+      "result-fail": "{count}마리는 팔지 못했어요. 다시 시도해 주세요.",
+      "total": "펫 {count}마리",
+      "how-to": "펫을 누르면 골라져요. 한 마리면 팔기·합치기·진화, 여러 마리면 한 번에 팔거나 합칠 수 있어요.",
+      "show-evolvable": "진화할 수 있는 펫 {count}마리 보기",
+      "excluded": "{count}마리는 팔 수 없어 빠져요 (보이는 펫·콜라보·진화 가능)",
+      "mode-sell": "팔기",
+      "mode-merge": "합치기",
+      "merge-target-hint": "노란 테두리 펫만 남고, 나머지는 이 펫에 합쳐져요. 다른 펫을 누르면 바뀌어요.",
+      "merge-preview": "{count}마리를 합쳐 Lv.{from} → Lv.{to}",
+      "merge": "합치기",
+      "merge-confirm-title": "{count}마리를 합칠까요?",
+      "merge-confirm-desc": "남길 펫이 Lv.{from}에서 Lv.{to}가 되고, 재료 펫은 사라져요. 되돌릴 수 없어요.",
+      "merge-excluded": "{count}마리는 재료로 쓸 수 없어 빠져요 (보이는 펫·콜라보·진화 가능)",
+      "merge-fail": "합치지 못했어요. 다시 시도해 주세요."
     }
   },
   "Event": {
@@ -199,16 +266,6 @@
       "result-halloween-star-bonus-coupon-already-star": "🎃 Halloween이 찾아왔어요! 🎃\n Github Star를 누른 유저를 위한 할로윈 보너스를 사용해보세요!",
       "not-login-toast": "🎃 Halloween이 찾아왔어요! 🎃\n로그인 후 할로윈 펫을 뽑아보세요!",
       "go": "GO!"
-    }
-  },
-  "Laboratory": {
-    "property-pet-sell": {
-      "title": "펫 판매",
-      "description": "보유한 펫을 판매해보세요!",
-      "count": "개",
-      "saleSuccess": "판매 완료",
-      "saleFail": "판매 실패",
-      "totalAmount": "총 판매 금액"
     }
   },
   "Inbox": {
@@ -316,6 +373,7 @@
     "errorDescriptionCredentials": "계정 인증에 실패했어요. 잠시 후 다시 시도해주세요.",
     "errorRetryDesktop": "데스크톱 연결 다시 시도",
     "errorRetryDefault": "다시 로그인",
-    "errorGoHome": "처음으로"
+    "errorGoHome": "처음으로",
+    "loginLoading": "거북이가 전속력으로 달리는 중이에요"
   }
 }

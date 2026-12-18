@@ -105,13 +105,21 @@
     "account": "Account",
     "clear_cache": "Clear Cache",
     "reload_app": "Reload App",
-    "logout": "Logout",
+    "logout": "Log out",
     "logout_confirm_title": "Confirm Logout",
     "logout_confirm_description": "Are you sure you want to logout? You will need to authenticate again to use the app.",
     "banner_message": "Settings page for managing your WebView preferences",
     "yes": "Yes",
     "no": "No",
-    "unknown": "Unknown"
+    "unknown": "Unknown",
+    "setting": "Setting",
+    "feedback": "Feedback",
+    "terms": "Terms of Service",
+    "deleteAccount": "Delete Account",
+    "logoutConfirmShort": "Are you sure you want to log out?",
+    "deleteConfirm": "Are you sure you want to delete your account information?",
+    "delete": "Delete",
+    "deletePending": "Account deletion is coming soon"
   },
   "notfound": {
     "title": "Page Not Found",
@@ -192,7 +200,9 @@
     "click-to-close": "Touch the screen to close.",
     "pet-gotcha-title": "Pet Gotcha",
     "draw-one": "1 Pet / 1,000 P",
-    "draw-ten": "10 Pets / 10,000 P"
+    "draw-ten": "10 Pets / 10,000 P",
+    "one-title": "Choose one card\nyou want!",
+    "ten-title": "You can have all 10 pets!"
   },
   "shop": {
     "no-mobile-support": "Currently, mobile is not supported. Please connect to the desktop.",
@@ -246,5 +256,26 @@
     "hint": "Pick the pets shown at home",
     "save": "Save",
     "preview": "Preview"
+  },
+  "mypage": {
+    "petsList": "Pets List",
+    "sell": "Sell {{price}}P",
+    "merge": "Merge Level",
+    "sellConfirm": "Would you like to sell your pet for {{price}} points?",
+    "sellAction": "Sell",
+    "sellFail": "Couldn't sell the pet",
+    "mergeTitle": "Merge Persona Level",
+    "mergeHint": "Please choose a pet to use to merge the level.\nThe pet used disappears.",
+    "mergeAction": "Merge",
+    "mergeFail": "Couldn't merge the level",
+    "level": "Level",
+    "grade": "Grade",
+    "asc": "Ascending",
+    "desc": "Descending"
+  },
+  "game": {
+    "description": "Join the game and earn points!",
+    "matching-card-title": "Matching Card",
+    "matching-card-description": "Flip the cards to find the same animal and earn points!"
   }
 }

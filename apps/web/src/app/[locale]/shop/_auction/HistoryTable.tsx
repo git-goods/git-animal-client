@@ -6,16 +6,13 @@ import { useIsMobile } from '@gitanimals/react';
 import { auctionQueries } from '@gitanimals/react-query';
 import { useQuery } from '@tanstack/react-query';
 
-import { MediaQuery } from '@/components/MediaQuery';
 import Pagination from '@/components/Pagination/Pagination';
 
-import { ShopTableDesktopRow, ShopTableMobileRow, ShopTableRowViewSkeleton } from '../_common/ShopTableMobileRow';
-import { useSearchOptions } from '../useSearchOptions';
+import { ShopTableHeader, ShopTableRow, ShopTableSkeletonRows, tableCss, tbodyCss } from './ShopTable';
+import { useSearchOptions } from './useSearchOptions';
 
-const tableCss = 'w-full mb-[32px] mobile:mb-[12px]';
-const theadCss =
-  'grid grid-cols-[1fr_2.5fr_1fr_1fr_4.2fr_1.5fr] gap-[16px] px-[32px] py-[4px] rounded-[12px] bg-white-50 items-center h-[46px] glyph18-bold text-white-100 mb-[4px] [&>span:nth-child(1)]:text-center mobile:hidden';
-const tbodyCss = 'flex flex-col gap-[4px] mobile:min-h-[428px]';
+// 2024-12-16T... → 24.12.16
+const formatSoldAt = (soldAt: string) => soldAt.slice(2, 10).replace(/-/g, '.');
 
 function HistoryTable() {
   const t = useTranslations('Shop');
@@ -36,48 +33,22 @@ function HistoryTable() {
     [searchOptions],
   );
 
-  // TODO: 개선하기 @sumi-0011
-  const getHistoryActionLabel = (soldAt: string) => {
-    return String(soldAt)?.slice(2, 10).replace(/-/g, '.');
-  };
-
   return (
     <>
       <div className={tableCss}>
-        <div className={theadCss}>
-          <span>{t('pet')}</span>
-          <span>{t('name')}</span>
-          <span>{t('grade')}</span>
-          <span>{t('level')}</span>
-          <span>{t('price')}</span>
-          <span>{t('date')}</span>
-        </div>
+        <ShopTableHeader lastColumn={t('date')} />
 
         <div className={tbodyCss}>
-          {!data && Array.from({ length: 8 }).map((_, index) => <ShopTableRowViewSkeleton key={`skeleton-${index}`} />)}
+          {!data && <ShopTableSkeletonRows />}
           {data?.products.map((product) => (
-            <MediaQuery
+            <ShopTableRow
               key={product.id}
-              mobile={
-                <ShopTableMobileRow
-                  key={product.id}
-                  personaType={product.persona.personaType}
-                  personaLevel={product.persona.personaLevel}
-                  price={product.price}
-                  rightElement={
-                    <span className="glyph15-regular text-white">
-                      {getHistoryActionLabel(product?.receipt.soldAt)}
-                    </span>
-                  }
-                />
-              }
-              desktop={
-                <ShopTableDesktopRow
-                  personaType={product.persona.personaType}
-                  personaLevel={product.persona.personaLevel}
-                  price={product.price}
-                  rightElement={getHistoryActionLabel(product?.receipt.soldAt)}
-                />
+              personaType={product.persona.personaType}
+              personaLevel={product.persona.personaLevel}
+              price={product.price}
+              rightElement={formatSoldAt(product.receipt.soldAt)}
+              mobileRightElement={
+                <span className="glyph15-regular text-white">{formatSoldAt(product.receipt.soldAt)}</span>
               }
             />
           ))}

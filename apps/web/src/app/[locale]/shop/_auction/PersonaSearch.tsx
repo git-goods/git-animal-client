@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import React from 'react';
+import { useTranslations } from 'next-intl';
 import { useIsMobile } from '@gitanimals/react';
 import { auctionQueries } from '@gitanimals/react-query';
 import { Banner, cn, Dialog } from '@gitanimals/ui-tailwind';
@@ -35,7 +36,7 @@ interface PersonaSearchProps {
   selected?: string;
 }
 
-const buttonWrapperStyle = 'flex items-center justify-center w-[36px] h-[36px] bg-white-25 rounded-[10px]';
+const buttonWrapperStyle = 'flex items-center justify-center w-[36px] h-[36px] bg-white-alpha-25 rounded-[10px]';
 
 export const PersonaSearch = wrap
   .ErrorBoundary({ fallback: <></> })
@@ -48,6 +49,7 @@ export const PersonaSearch = wrap
   })
 
   .on(function PersonaSearch({ onSelect, selected }: PersonaSearchProps) {
+    const t = useTranslations('Shop');
     const [isOpen, setIsOpen] = useState(false);
     const isMobile = useIsMobile();
 
@@ -69,11 +71,11 @@ export const PersonaSearch = wrap
 
         <Dialog open={isOpen} onOpenChange={() => setIsOpen(false)}>
           <Dialog.Content size="lg" className={containerStyle}>
-            <Dialog.Title>Select Find Persona</Dialog.Title>
+            <Dialog.Title>{t('select-persona')}</Dialog.Title>
             <div className={selectedPersonaWrapperStyle}>
               {selected && (
                 <div className={selectedPersonaTagStyle}>
-                  <span>Selected Persona</span>
+                  <span>{t('selected-persona')}</span>
                   <span>{selected}</span>
                   <button onClick={() => onSelect('')}>
                     <XIcon width={20} height={20} color="#ffffff5d" />
@@ -100,7 +102,7 @@ export const PersonaSearch = wrap
               ))}
               {filteredPersonaTypeList && (
                 <>
-                  <h4 className={personaListHeadingStyle}>Other</h4>
+                  <h4 className={personaListHeadingStyle}>{t('other')}</h4>
                   <div className={personaListStyle}>
                     {filteredPersonaTypeList.map((type) => (
                       <button key={type.name} onClick={() => onClick(type.name)}>
@@ -123,11 +125,10 @@ export const PersonaSearch = wrap
 
 const containerStyle = 'flex flex-col items-center justify-center';
 
-const selectedPersonaWrapperStyle =
-  'flex justify-start w-full mb-[16px] mobile:mb-0 mobile:mx-0 mobile:my-[24px]';
+const selectedPersonaWrapperStyle = 'flex justify-start w-full mb-[16px] mobile:mb-0 mobile:mx-0 mobile:my-[24px]';
 
 const selectedPersonaTagStyle =
-  'glyph16-bold text-white-90 rounded-[8px] bg-[rgba(255,255,255,0.25)] h-[36px] flex gap-[2px] items-center px-[8px] mobile:glyph12-regular mobile:text-white-50 mobile:h-[30px] mobile:px-[12px]';
+  'glyph16-bold text-white-alpha-90 rounded-[8px] bg-white-alpha-25 h-[36px] flex gap-[2px] items-center px-[8px] mobile:glyph12-regular mobile:text-white-alpha-50 mobile:h-[30px] mobile:px-[12px]';
 
 const contentStyle = cn('flex-1 overflow-auto gap-[4px] justify-center', customScrollStyle);
 

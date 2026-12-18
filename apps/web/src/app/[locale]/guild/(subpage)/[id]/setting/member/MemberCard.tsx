@@ -5,18 +5,18 @@ import { kickMemberFromGuild } from '@gitanimals/api';
 import { Button } from '@gitanimals/ui-tailwind';
 import { toast } from 'sonner';
 
-import { useRouter } from '@/i18n/routing';
+import { useInvalidateGuild } from '@/app/[locale]/guild/_components/useInvalidateGuild';
 import { getPersonaImage } from '@/utils/image';
 
 import { BannerGuildMember } from './BannerGuildMember';
 
 export function MemberCard({ member, guildId }: { member: GuildMember; guildId: string }) {
-  const router = useRouter();
+  const invalidateGuild = useInvalidateGuild(guildId);
 
   const kickMember = async () => {
     await kickMemberFromGuild({ guildId, userId: member.userId });
     toast.success('Kicked member');
-    router.refresh();
+    await invalidateGuild();
   };
 
   return (

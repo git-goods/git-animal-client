@@ -13,11 +13,11 @@
         "paths": [
           {
             "name": "styled-jsx/css",
-            "message": "Please use panda/css instead."
+            "message": "Please use Tailwind className instead."
           }
         ]
       }
     ]
   },
-  "ignorePatterns": ["node_modules/", "next.config.mjs", "**/*.test.ts"]
+  "ignorePatterns": ["node_modules/", "next.config.mjs", "**/*.test.ts", "**/tree-engine.js"]
 }

@@ -1,5 +1,4 @@
-/* PandaCSS 제거 완료(PR final): Tailwind preflight 가 base reset 을 담당하고,
-   GitAnimals 커스텀 전역 reset 은 아래 @layer base 에 둔다(preflight 뒤에 적용). */
+/* 커스텀 전역 reset 은 @layer base 에 둬야 preflight 뒤에 적용된다. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -75,7 +74,6 @@
   }
 }
 
-/* toast */
 [data-sonner-toaster] {
   isolation: isolate;
 }
@@ -144,7 +142,6 @@
   animation: gradientMove 3s ease infinite;
 }
 
-/* Laboratory page animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -181,5 +178,42 @@
   }
   100% {
     transform: scale(1);
+  }
+}
+
+/* 튜토리얼 말풍선: driver.css 와 특이도가 같으면 CSS 로드 순서로 승패가 갈려(개발 서버에서 뒤집힘) 클래스를 두 단계로 쓴다 */
+.mypage-tour.driver-popover {
+  @apply bg-gray-150 text-white rounded-2xl border border-solid border-white-alpha-10 p-5 min-w-[280px] max-w-[320px] shadow-lg;
+}
+.mypage-tour .driver-popover-title {
+  @apply glyph16-bold text-white;
+}
+.mypage-tour .driver-popover-description {
+  @apply glyph14-regular text-white-alpha-75;
+}
+.mypage-tour .driver-popover-progress-text {
+  @apply glyph12-regular text-white-alpha-50;
+}
+.mypage-tour .driver-popover-close-btn {
+  @apply text-white-alpha-50 hover:text-white focus-visible:text-white;
+}
+
+/* 튜토리얼 말풍선 화살표: driver.css 는 흰색 고정이라 말풍선(gray-150)과 같은 색으로 */
+.mypage-tour .driver-popover-arrow-side-left {
+  border-left-color: theme('colors.gray.150');
+}
+.mypage-tour .driver-popover-arrow-side-right {
+  border-right-color: theme('colors.gray.150');
+}
+.mypage-tour .driver-popover-arrow-side-top {
+  border-top-color: theme('colors.gray.150');
+}
+.mypage-tour .driver-popover-arrow-side-bottom {
+  border-bottom-color: theme('colors.gray.150');
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }

@@ -1,7 +1,6 @@
 import z from 'zod';
 import { GuildSchema } from './schema';
 import { renderGet } from '../_instance';
-import { getUser } from '../user';
 
 const GetGuildByIdRequestSchema = z.object({
   guildId: z.string(),
@@ -17,19 +16,10 @@ export const getGuildById = async (request: GetGuildByIdRequest): Promise<GetGui
   // return safeRenderGet(GetGuildByIdResponseSchema)(`/guilds/${request.guildId}`);
 };
 
-export const checkIsLeader = async (guildId: string): Promise<boolean> => {
-  const guild = await getGuildById({ guildId: guildId });
-  const user = await getUser();
-
-  return guild.leader.userId === user.id;
+export const checkIsLeader = (guild: GetGuildByIdResponse, userId: string): boolean => {
+  return guild.leader.userId === userId;
 };
 
-export const checkIsMyGuild = async (guildId: string): Promise<boolean> => {
-  const guild = await getGuildById({ guildId: guildId });
-  const user = await getUser();
-  console.log('user: ', user);
-  console.log('guild.leader.userId: ', guild.leader.userId);
-  console.log('user.id: ', user.id);
-  console.log('guild.members: ', guild.members);
-  return guild.leader.userId === user.id || guild.members.some((member) => member.userId === user.id);
+export const checkIsMyGuild = (guild: GetGuildByIdResponse, userId: string): boolean => {
+  return checkIsLeader(guild, userId) || guild.members.some((member) => member.userId === userId);
 };

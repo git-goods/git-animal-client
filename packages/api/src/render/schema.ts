@@ -6,6 +6,7 @@ export const PersonaSchema = z.object({
   type: z.string(),
   level: z.string(),
   visible: z.boolean(),
+  appVisible: z.boolean().optional(),
   dropRate: z.string(),
   grade: PersonaGradeSchema,
   isEvolutionable: z.boolean().optional(),
