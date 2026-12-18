@@ -12,7 +12,7 @@ function SellSection() {
   const [selectPersona, setSelectPersona] = useState<Persona | null>(null);
 
   return (
-    <div className="mobile:mt-[32px]">
+    <div className="flex flex-col flex-1 min-h-0 mobile:mt-[32px]">
       {selectPersona && <SellInputRow item={selectPersona} initPersona={() => setSelectPersona(null)} />}
       <h3 className="glyph18-bold mb-[16px] text-white mobile:glyph15-bold mobile:mb-[8px] mobile:mt-[28px]">
         {t('my-pets')}

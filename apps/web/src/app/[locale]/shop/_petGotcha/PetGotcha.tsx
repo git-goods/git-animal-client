@@ -18,7 +18,10 @@ export function PetGotcha() {
   const [openModal, setOpenModal] = useState<'one-pet' | 'ten-pet' | 'ratio-chart' | 'one-pet-1' | null>(null);
 
   return (
-    <div className="relative flex flex-col items-center justify-center py-[120px] mobile:py-[100px]">
+    <div
+      id="gotcha"
+      className="relative flex flex-col items-center justify-center py-[120px] scroll-mt-[var(--header-height)] mobile:py-[100px]"
+    >
       <ResponsiveImage
         src="/shop/pet-gotcha-bg"
         alt="pet-gotcha-bg"
@@ -27,7 +30,9 @@ export function PetGotcha() {
         className="absolute left-0 top-0 z-hide h-full w-full object-cover"
       />
       <h1 className="glyph82-bold text-white mobile:glyph40-bold">Pet Gotcha</h1>
-      <p className="glyph24-regular mt-[16px] text-white mobile:glyph16-regular mobile:mt-[8px]">{t('pet-gotcha-desc')}</p>
+      <p className="glyph24-regular mt-[16px] text-white mobile:glyph16-regular mobile:mt-[8px]">
+        {t('pet-gotcha-desc')}
+      </p>
 
       <ButtonWrapper onClickOnePet={() => setOpenModal('one-pet')} onClickTenPet={() => setOpenModal('ten-pet')} />
 

@@ -41,7 +41,7 @@ interface Props {
 // TODO: tab 구조 변경 필요, rightElement 분리
 function Tab({ selectedTab, rightElement }: Props) {
   return (
-    <div className="flex items-center justify-between mb-[32px] mobile:flex-col mobile:items-start mobile:gap-[32px] mobile:mb-[12px]">
+    <div className="flex items-center justify-between mb-[20px] mobile:flex-col mobile:items-start mobile:gap-[32px] mobile:mb-[12px]">
       <div className="mobile:bg-black-alpha-25 mobile:p-[4px] mobile:m-auto mobile:rounded-[16px]">
         {TAB.map((item) => (
           <TabItem isSelected={item.key === selectedTab} {...item} key={item.key} />

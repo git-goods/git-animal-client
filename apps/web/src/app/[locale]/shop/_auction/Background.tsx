@@ -18,16 +18,20 @@ export const Background = memo(function Background() {
       <MediaQuery
         desktop={
           <div className="absolute top-0 left-0 w-full h-full z-base">
-            <motion.div className="absolute w-fit top-[860px] left-[80px]" variants={coinVariants} animate="floating">
-              <Image width={188} height={191} src="/shop/coin.webp" alt="coin" />
+            <motion.div
+              className="absolute w-fit top-[110px] left-[max(24px,calc(50%-600px))]"
+              variants={coinVariants}
+              animate="floating"
+            >
+              <Image width={118} height={120} src="/shop/coin.webp" alt="coin" />
             </motion.div>
 
             <motion.div
-              className="absolute w-fit top-[300px] right-[86px]"
+              className="absolute w-fit top-[40px] right-[max(24px,calc(50%-600px))]"
               variants={carrotVariants}
               animate="floating"
             >
-              <Image width={313} height={316} src="/shop/carrot.webp" alt="carrot" />
+              <Image width={200} height={202} src="/shop/carrot.webp" alt="carrot" />
             </motion.div>
           </div>
         }
