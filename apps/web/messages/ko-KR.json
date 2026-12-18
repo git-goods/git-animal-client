@@ -373,6 +373,7 @@
     "errorDescriptionCredentials": "계정 인증에 실패했어요. 잠시 후 다시 시도해주세요.",
     "errorRetryDesktop": "데스크톱 연결 다시 시도",
     "errorRetryDefault": "다시 로그인",
-    "errorGoHome": "처음으로"
+    "errorGoHome": "처음으로",
+    "loginLoading": "거북이가 전속력으로 달리는 중이에요"
   }
 }

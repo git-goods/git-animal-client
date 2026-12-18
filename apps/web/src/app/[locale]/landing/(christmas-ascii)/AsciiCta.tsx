@@ -22,7 +22,7 @@ function AsciiBox({ label }: { label: string }) {
 }
 
 const boxClass =
-  'pointer-events-auto m-0 whitespace-pre font-[inherit] text-[18px] leading-[1.25] text-brand-canary [text-shadow:0_0_8px_rgba(252,253,156,0.5)] transition-colors hover:bg-brand-canary hover:text-black hover:[text-shadow:none] mobile:text-[clamp(12px,3.4vw,16px)]';
+  'pointer-events-auto m-0 w-fit whitespace-pre font-[inherit] text-[18px] leading-[1.25] text-brand-canary [text-shadow:0_0_8px_rgba(252,253,156,0.5)] transition-colors hover:bg-brand-canary hover:text-black hover:[text-shadow:none] mobile:text-[clamp(12px,3.4vw,16px)]';
 
 export function AsciiCta({ isAuth, label }: { isAuth: boolean; label: string }) {
   if (isAuth) {

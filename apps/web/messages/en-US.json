@@ -372,6 +372,7 @@
     "errorDescriptionCredentials": "Account verification failed. Please try again in a moment.",
     "errorRetryDesktop": "Retry desktop connection",
     "errorRetryDefault": "Sign in again",
-    "errorGoHome": "Back to home"
+    "errorGoHome": "Back to home",
+    "loginLoading": "Our turtle is running at full speed"
   }
 }
