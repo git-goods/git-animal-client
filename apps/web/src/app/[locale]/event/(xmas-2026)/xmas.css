@@ -1,108 +1,17 @@
-/* 목업 vscode-v13.html 의 스타일을 이 페이지(.x26) 안으로만 옮겼다. 색은 목업 값 그대로. */
-.x26 {
-  position: relative;
-  height: calc(100vh - 60px);
-  min-height: 560px;
-  display: grid;
-  grid-template-rows: 2.6em 1fr 2em;
-  overflow: hidden;
-  background: #000;
-  color: #d4d4d4;
-  font-size: max(10px, 0.8vw);
-  line-height: 1.5;
-  font-variant-ligatures: none;
+/* Tailwind 로 못 쓰는 키프레임만 둔다. 쓰는 곳: animate-[x26-*] (styles.ts, Terminal, TipToast) */
+@keyframes x26-glow {
+  50% {
+    text-shadow: 0 0 18px rgba(252, 253, 156, 0.95);
+  }
 }
-.x26 pre { margin: 0; font-family: inherit; white-space: pre; }
-.x26 button { font: inherit; }
-
-.x26-title { background: #181818; border-bottom: 1px solid #2a2a2a; display: flex; align-items: center; padding: 0 1em; color: #9d9d9d; font-family: system-ui; font-size: 0.92em; }
-.x26-title .dots span { display: inline-block; width: 0.85em; height: 0.85em; border-radius: 50%; margin-right: 0.45em; }
-.x26-title .t { margin: 0 auto; }
-
-.x26-body { display: grid; grid-template-columns: 3.4% 14% 1fr 25%; min-height: 0; }
-.x26-act { background: #181818; border-right: 1px solid #2a2a2a; display: flex; flex-direction: column; align-items: center; gap: 1.4em; padding-top: 1em; color: #6e6e6e; font-size: 1.25em; }
-.x26-act .on { color: #fff; border-left: 2px solid #7dff9b; padding-left: 0.3em; }
-
-.x26-side { background: #141414; border-right: 1px solid #2a2a2a; padding: 0.6em 0; overflow: hidden; font-size: 0.92em; }
-.x26-side .h { padding: 0 1em 0.5em; color: #9d9d9d; font-size: 0.85em; letter-spacing: 0.08em; }
-.x26-side .r { display: block; width: 100%; text-align: left; padding: 0.12em 1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none; border: 0; color: inherit; }
-.x26-side button.r { cursor: pointer; }
-.x26-side button.r:hover { background: #222; }
-.x26-side .sel { background: #2a2d2e; outline: 1px solid #7dff9b55; }
-.x26 .ic { display: inline-block; width: 1.2em; text-align: center; margin-right: 0.3em; }
-
-.x26-main { display: grid; grid-template-rows: 56% 44%; min-height: 0; transition: grid-template-rows 0.5s ease; }
-.x26-main.big { grid-template-rows: 34% 66%; }
-.x26-editors { display: grid; grid-template-columns: 52% 48%; min-height: 0; border-bottom: 1px solid #2a2a2a; }
-.x26-group { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-right: 1px solid #2a2a2a; }
-.x26-group:last-child { border-right: none; }
-.x26-tabs { display: flex; background: #181818; height: 2.2em; flex: none; font-family: system-ui; font-size: 0.9em; }
-.x26-tab { padding: 0 1.1em; display: flex; align-items: center; color: #8b8b8b; border: 0; border-right: 1px solid #2a2a2a; gap: 0.4em; background: none; cursor: pointer; white-space: nowrap; }
-.x26-tab:hover { color: #ddd; }
-.x26-tab.on { background: #000; color: #fff; border-top: 1px solid #7dff9b; }
-.x26-crumb { color: #777; font-size: 0.82em; padding: 0.2em 1em; flex: none; }
-.x26-code { display: flex; flex: 1; min-height: 0; overflow: hidden; padding-top: 0.2em; }
-.x26-code .ln { color: #555; text-align: right; padding: 0 1em 0 0.8em; user-select: none; }
-
-.x26 .k { color: #c586c0; } .x26 .s { color: #ce9178; } .x26 .n { color: #b5cea8; } .x26 .c { color: #6a9955; }
-.x26 .p { color: #9cdcfe; } .x26 .f { color: #dcdcaa; } .x26 .h1 { color: #569cd6; font-weight: 700; }
-.x26 .canary { color: #fcfd9c; text-shadow: 0 0 8px rgba(252, 253, 156, 0.5); }
-.x26 .dim { color: rgba(255, 255, 255, 0.42); } .x26 .grn { color: #7dff9b; } .x26 .red { color: #ff6b6b; }
-.x26 .gold { color: #fcfd9c; text-shadow: 0 0 10px #fcfd9c; font-weight: 700; }
-.x26 .hint { color: #8fd8ff; }
-.x26 .blink { animation: blink 1s steps(1) infinite; }
-
-.x26-panel { display: flex; flex-direction: column; min-height: 0; }
-.x26-ptabs { display: flex; gap: 1.8em; padding: 0.5em 1.2em; font-family: system-ui; font-size: 0.82em; color: #8b8b8b; letter-spacing: 0.05em; flex: none; }
-.x26-ptabs button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0 0 0.2em; letter-spacing: inherit; }
-.x26-ptabs button.on { color: #fff; border-bottom: 1px solid #7dff9b; }
-.x26-pane { flex: 1; min-height: 0; padding: 0.4em 1.4em; overflow-y: auto; scrollbar-width: thin; }
-
-.x26-right { background: #000; border-left: 1px solid #2a2a2a; position: relative; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.x26 .rh { font-family: system-ui; font-size: 0.8em; letter-spacing: 0.06em; color: #8b8b8b; padding: 0.6em 1em; position: absolute; top: 0; left: 0; }
-
-.x26-sbar { background: #7dff9b; color: #000; display: flex; align-items: center; gap: 1.4em; padding: 0 1em; font-size: 0.85em; font-weight: 700; white-space: nowrap; overflow: hidden; }
-.x26-sbar .r { margin-left: auto; }
-.x26-sbar .mtab { display: none; background: none; border: 0; color: inherit; font-weight: 700; cursor: pointer; padding: 0 0.2em; }
-.x26-sbar .mtab.on { background: #000; color: #7dff9b; }
-
-.x26-tree { display: flex; flex-direction: column; flex: 1; min-height: 0; background: #0d0d0f; }
-.x26-tree canvas { display: block; width: 100%; flex: 1; min-height: 0; }
-.x26-gifts { display: flex; justify-content: center; gap: 1em; align-items: flex-end; padding: 0.2em 0 0.6em; flex: none; }
-.x26-gifts .pet { width: 4.6em; height: auto; }
-.x26-svg { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: repeating-conic-gradient(#151515 0 25%, #0c0c0c 0 50%) 0 0 / 16px 16px; }
-.x26 .pet { image-rendering: pixelated; display: block; }
-
-.x26-cta { all: unset; cursor: pointer; display: inline-block; color: #fcfd9c; font-size: 1.15em; white-space: pre; line-height: 1.25; text-shadow: 0 0 8px rgba(252, 253, 156, 0.5); animation: x26-glow 1.8s ease-in-out infinite; }
-.x26-cta:hover, .x26-cta:focus-visible { background: #fcfd9c; color: #000; text-shadow: none; animation: none; }
-.x26-cta:disabled { opacity: 0.5; cursor: wait; }
-@keyframes x26-glow { 50% { text-shadow: 0 0 18px rgba(252, 253, 156, 0.95); } }
-.x26-sbtn { all: unset; cursor: pointer; color: #fcfd9c; }
-.x26-sbtn:hover, .x26-sbtn:focus-visible { background: #fcfd9c; color: #000; }
-
-.x26-toast { position: absolute; right: 1.2em; bottom: 5em; width: 24em; max-width: calc(100% - 2.4em); background: #202020; border: 1px solid #333; border-radius: 4px; box-shadow: 0 6px 20px #000a; font-family: system-ui; font-size: 0.88em; color: #ccc; padding: 0.8em 1em; display: flex; gap: 0.7em; z-index: 5; animation: x26-tin 0.4s ease 0.8s both; }
-.x26-toast b { color: #fff; }
-.x26-toast button { margin-left: auto; cursor: pointer; color: #888; background: none; border: 0; align-self: flex-start; }
-@keyframes x26-tin { from { transform: translateY(20px); opacity: 0; } }
-.x26 .flash { animation: x26-flash 0.25s steps(2) 6; }
-@keyframes x26-flash { 50% { filter: brightness(2.2) saturate(1.6); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .x26 *, .x26-cta { animation: none !important; transition: none !important; }
+@keyframes x26-tin {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
 }
-
-/* 모바일: 창 장식·탐색기·에디터 탭을 숨기고 한 번에 한 패널만 보인다 */
-@media (max-width: 768px) {
-  .x26 { height: calc(100dvh - 60px); grid-template-rows: 1fr 2.4em; font-size: 12px; }
-  .x26-title, .x26-act, .x26-side, .x26-tabs, .x26-crumb, .x26-ptabs, .x26-sbar .dsk { display: none; }
-  .x26-body { display: block; min-height: 0; overflow: hidden; }
-  .x26-main, .x26-main.big { display: block; height: 100%; }
-  .x26-editors { display: block; height: 100%; border: 0; }
-  .x26-editors > .x26-group:first-child { display: none; }
-  .x26-group, .x26-panel, .x26-right { height: 100%; border: 0; }
-  .x26[data-m='draw'] .x26-editors, .x26[data-m='draw'] .x26-right { display: none; }
-  .x26[data-m='tree'] .x26-panel, .x26[data-m='tree'] .x26-right { display: none; }
-  .x26[data-m='pets'] .x26-main { display: none; }
-  .x26-sbar .mtab { display: inline-block; }
-  .x26-toast { display: none; }
+@keyframes x26-flash {
+  50% {
+    filter: brightness(2.2) saturate(1.6);
+  }
 }

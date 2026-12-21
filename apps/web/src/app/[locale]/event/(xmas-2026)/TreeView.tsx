@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { cn } from '@gitanimals/ui-tailwind';
 
 import { createTreeEngine } from '../../landing/(christmas-ascii)/tree-engine';
 
 import { PetImg } from './PetImg';
+import { FLASH } from './styles';
 
 const GIFTS = ['GINGERBREAD', 'GINGERBREAD_SMILE', 'POLAR_BEAR', 'GINGERBREAD_DOT', 'GINGERBREAD_ICING'];
 
@@ -55,11 +57,15 @@ export function TreeView({ flash }: { flash: boolean }) {
   }, []);
 
   return (
-    <div className="x26-tree">
-      <canvas ref={canvasRef} className={flash ? 'flash' : undefined} aria-label="ascii christmas tree" />
-      <div className="x26-gifts">
+    <div className="flex min-h-0 flex-1 flex-col bg-[#0d0d0f]">
+      <canvas
+        ref={canvasRef}
+        className={cn('block min-h-0 w-full flex-1', flash && FLASH)}
+        aria-label="ascii christmas tree"
+      />
+      <div className="flex flex-none items-end justify-center gap-[1em] pb-[0.6em] pt-[0.2em]">
         {GIFTS.map((type) => (
-          <PetImg key={type} type={type} size={56} />
+          <PetImg key={type} type={type} size={56} className="h-auto w-[4.6em]" />
         ))}
       </div>
     </div>

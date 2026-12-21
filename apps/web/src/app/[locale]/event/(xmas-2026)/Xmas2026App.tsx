@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { cn } from '@gitanimals/ui-tailwind';
 
 import { BottomPanel, type PanelTab } from './BottomPanel';
 import { DrawShView, ReadmeView } from './CodeViews';
@@ -9,6 +10,7 @@ import type { XmasPet } from './event';
 import { XMAS_2026, XMAS_PETS } from './event';
 import { Explorer, type FileOpen, petFile } from './Explorer';
 import { PetPreview, PetSvgView } from './PetPreview';
+import { C } from './styles';
 import { Terminal } from './Terminal';
 import { TipToast } from './TipToast';
 import { TreeView } from './TreeView';
@@ -17,6 +19,8 @@ import { useCountdown } from './useCountdown';
 type LeftTab = 'readme' | 'draw';
 type RightTab = 'tree' | 'svg';
 type MobileTab = 'draw' | 'tree' | 'pets';
+
+const GROUP = 'flex min-h-0 flex-col overflow-hidden mobile:h-full';
 
 const isXmasPet = (pet: string): pet is XmasPet => XMAS_PETS.some((p) => p.type === pet);
 
@@ -48,19 +52,30 @@ export function Xmas2026App() {
   };
 
   return (
-    <div className="x26" data-m={mobile}>
-      <div className="x26-title">
-        <span className="dots">
-          <span style={{ background: '#ff5f57' }} />
-          <span style={{ background: '#febc2e' }} />
-          <span style={{ background: '#28c840' }} />
+    <div
+      data-m={mobile}
+      className={cn(
+        'group/x26 relative grid h-[calc(100vh-60px)] min-h-[560px] grid-rows-[2.6em_1fr_2em] overflow-hidden bg-black',
+        'text-[length:max(10px,0.8vw)] leading-[1.5] text-[#d4d4d4] [font-variant-ligatures:none] [&_pre]:[font-family:inherit]',
+        'motion-reduce:[&_*]:!animate-none motion-reduce:[&_*]:!transition-none',
+        'mobile:h-[calc(100dvh-60px)] mobile:grid-rows-[1fr_2.4em] mobile:text-[12px]',
+      )}
+    >
+      <div className="flex items-center border-b border-solid border-[#2a2a2a] bg-[#181818] px-[1em] font-[system-ui] text-[0.92em] text-[#9d9d9d] mobile:hidden">
+        <span>
+          <span className="mr-[0.45em] inline-block size-[0.85em] rounded-full bg-[#ff5f57]" />
+          <span className="mr-[0.45em] inline-block size-[0.85em] rounded-full bg-[#febc2e]" />
+          <span className="mr-[0.45em] inline-block size-[0.85em] rounded-full bg-[#28c840]" />
         </span>
-        <span className="t">xmas-2026 — gitanimals</span>
+        <span className="mx-auto">xmas-2026 — gitanimals</span>
       </div>
 
-      <div className="x26-body">
-        <div className="x26-act" aria-hidden>
-          <span className="on">❐</span>
+      <div className="grid min-h-0 grid-cols-[3.4%_14%_1fr_25%] mobile:block mobile:overflow-hidden">
+        <div
+          className="flex flex-col items-center gap-[1.4em] border-r border-solid border-[#2a2a2a] bg-[#181818] pt-[1em] text-[1.25em] text-[#6e6e6e] mobile:hidden"
+          aria-hidden
+        >
+          <span className="border-l-2 border-solid border-[#7dff9b] pl-[0.3em] text-white">❐</span>
           <span>⌕</span>
           <span>⑂</span>
           <span>▷</span>
@@ -69,16 +84,21 @@ export function Xmas2026App() {
 
         <Explorer selected={selected} onSelectPet={(type) => selectPet(type)} onOpen={openFile} />
 
-        <main className={`x26-main${expanded ? ' big' : ''}`}>
-          <div className="x26-editors">
-            <div className="x26-group">
+        <main
+          className={cn(
+            'grid min-h-0 [transition:grid-template-rows_0.5s_ease] mobile:block mobile:h-full mobile:group-data-[m=pets]/x26:hidden',
+            expanded ? 'grid-rows-[34%_66%]' : 'grid-rows-[56%_44%]',
+          )}
+        >
+          <div className="grid min-h-0 grid-cols-[52%_48%] border-b border-solid border-[#2a2a2a] mobile:block mobile:h-full mobile:border-0 mobile:group-data-[m=draw]/x26:hidden">
+            <div className={cn(GROUP, 'border-r border-solid border-[#2a2a2a] mobile:hidden')}>
               <EditorTabs<LeftTab>
                 tabs={[
                   {
                     id: 'readme',
                     label: (
                       <>
-                        <span style={{ color: '#569cd6' }}>ⓘ</span> README.md
+                        <span className="text-[#569cd6]">ⓘ</span> README.md
                       </>
                     ),
                   },
@@ -86,7 +106,7 @@ export function Xmas2026App() {
                     id: 'draw',
                     label: (
                       <>
-                        <span style={{ color: '#89e051' }}>$</span> draw.sh
+                        <span className="text-[#89e051]">$</span> draw.sh
                       </>
                     ),
                   },
@@ -94,17 +114,19 @@ export function Xmas2026App() {
                 active={left}
                 onChange={setLeft}
               />
-              <div className="x26-crumb">xmas-2026 › {left === 'readme' ? 'README.md' : 'draw.sh'}</div>
+              <div className="flex-none px-[1em] py-[0.2em] text-[0.82em] text-[#777] mobile:hidden">
+                xmas-2026 › {left === 'readme' ? 'README.md' : 'draw.sh'}
+              </div>
               {left === 'readme' ? <ReadmeView /> : <DrawShView />}
             </div>
-            <div className="x26-group">
+            <div className={GROUP}>
               <EditorTabs<RightTab>
                 tabs={[
                   {
                     id: 'tree',
                     label: (
                       <>
-                        <span className="grn">✳</span> tree.ascii
+                        <span className={C.grn}>✳</span> tree.ascii
                       </>
                     ),
                   },
@@ -112,7 +134,7 @@ export function Xmas2026App() {
                     id: 'svg',
                     label: (
                       <>
-                        <span style={{ color: '#FCFD9C' }}>★</span> {petFile(selected)}
+                        <span className="text-brand-canary">★</span> {petFile(selected)}
                       </>
                     ),
                   },
@@ -143,22 +165,27 @@ export function Xmas2026App() {
       </div>
 
       <TipToast />
-      <footer className="x26-sbar">
+      <footer className="flex items-center gap-[1.4em] overflow-hidden whitespace-nowrap bg-[#7dff9b] px-[1em] text-[0.85em] font-bold text-black">
         {(['draw', 'tree', 'pets'] as const).map((tab, i) => (
           <button
             key={tab}
             type="button"
-            className={`mtab${mobile === tab ? ' on' : ''}`}
+            className={cn(
+              'hidden cursor-pointer px-[0.2em] font-bold mobile:inline-block',
+              mobile === tab && 'bg-black text-[#7dff9b]',
+            )}
             onClick={() => setMobile(tab)}
           >
             {i}:{tab}
           </button>
         ))}
-        <span className="dsk">⑂ main</span>
-        <span className="dsk">⊗ 0 ⚠ 0</span>
-        <span className="dsk">🎄 xmas-2026</span>
-        <span className="r">{countdown && (countdown === 'ended' ? 'event ended' : `event ends in ${countdown}`)}</span>
-        <span className="dsk">UTF-8</span>
+        <span className="mobile:hidden">⑂ main</span>
+        <span className="mobile:hidden">⊗ 0 ⚠ 0</span>
+        <span className="mobile:hidden">🎄 xmas-2026</span>
+        <span className="ml-auto">
+          {countdown && (countdown === 'ended' ? 'event ended' : `event ends in ${countdown}`)}
+        </span>
+        <span className="mobile:hidden">UTF-8</span>
       </footer>
     </div>
   );

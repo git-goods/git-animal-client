@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { cn } from '@gitanimals/ui-tailwind';
 
 import type { XmasPet } from './event';
 import { XMAS_PETS } from './event';
 import { petFile } from './Explorer';
 import { PetImg } from './PetImg';
 import { nextIndex } from './petOrder';
+import { C, FLASH } from './styles';
 
 // 진열대 순서: 북극곰을 맨 앞에(목업 순서)
 export const SHOWCASE: XmasPet[] = [
@@ -51,17 +53,24 @@ export function PetPreview({
 
   const index = SHOWCASE.indexOf(selected);
   return (
-    <aside className={`x26-right${flash ? ' flash' : ''}`} aria-label="pet preview">
-      <span className="rh">PREVIEW · {petFile(selected)}</span>
-      <pre className="dim">+------------------------------+</pre>
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', margin: '.6em 0' }}>
+    <aside
+      className={cn(
+        'relative flex min-h-0 flex-col items-center justify-center overflow-hidden border-l border-solid border-[#2a2a2a] bg-black',
+        'mobile:h-full mobile:border-0 mobile:group-data-[m=draw]/x26:hidden mobile:group-data-[m=tree]/x26:hidden',
+        flash && FLASH,
+      )}
+      aria-label="pet preview"
+    >
+      <span className="absolute left-0 top-0 px-[1em] py-[0.6em] font-[system-ui] text-[0.8em] tracking-[0.06em] text-[#8b8b8b]">
+        PREVIEW · {petFile(selected)}
+      </span>
+      <pre className={C.dim}>+------------------------------+</pre>
+      <div className="my-[0.6em] flex items-end justify-center">
         <PetImg type={selected} size={190} />
       </div>
-      <pre className="dim">+------------------------------+</pre>
-      <pre className={selected === 'POLAR_BEAR' ? 'canary' : undefined} style={{ marginTop: '.6em' }}>
-        {petCaption(selected)}
-      </pre>
-      <pre className="dim" style={{ marginTop: '.3em' }}>
+      <pre className={C.dim}>+------------------------------+</pre>
+      <pre className={cn('mt-[0.6em]', selected === 'POLAR_BEAR' && C.canary)}>{petCaption(selected)}</pre>
+      <pre className={cn('mt-[0.3em]', C.dim)}>
         {`◀  ${SHOWCASE.map((_, i) => (i === index ? '●' : '○')).join(' ')}  ▶`}
       </pre>
     </aside>
@@ -70,11 +79,9 @@ export function PetPreview({
 
 export function PetSvgView({ selected }: { selected: XmasPet }) {
   return (
-    <div className="x26-svg">
+    <div className="flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden [background:repeating-conic-gradient(#151515_0_25%,#0c0c0c_0_50%)_0_0/16px_16px]">
       <PetImg type={selected} size={260} />
-      <pre className="dim" style={{ marginTop: '1em' }}>
-        {`${petCaption(selected)}  ·  pets/${petFile(selected)}`}
-      </pre>
+      <pre className={cn('mt-[1em]', C.dim)}>{`${petCaption(selected)}  ·  pets/${petFile(selected)}`}</pre>
     </div>
   );
 }

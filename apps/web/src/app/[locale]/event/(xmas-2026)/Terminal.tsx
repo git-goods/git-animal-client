@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { cn } from '@gitanimals/ui-tailwind';
 import { toast } from 'sonner';
 
 import { Link } from '@/i18n/routing';
@@ -10,6 +11,7 @@ import { asciiBox } from '../../landing/(christmas-ascii)/layout';
 
 import { XMAS_2026, XMAS_PETS } from './event';
 import { PetImg } from './PetImg';
+import { C, TEXT_BTN } from './styles';
 import { ctaLabel, phaseLines, resultLabel } from './terminalLines';
 import { useDrawFlow } from './useDrawFlow';
 
@@ -32,7 +34,7 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
 
   // 페이지 전체가 아니라 터미널 칸만 맨 아래로 내린다
   useEffect(() => {
-    const pane = bottomRef.current?.closest('.x26-pane');
+    const pane = bottomRef.current?.closest('[data-pane]');
     if (pane) pane.scrollTop = pane.scrollHeight;
   }, [log, result, view]);
 
@@ -66,18 +68,18 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
       settled = true;
     });
 
-    const typing = push({ cls: 'dim', node: prompt });
+    const typing = push({ cls: C.dim, node: prompt });
     const cmd = './draw.sh';
     for (let i = 1; i <= cmd.length && !fast; i++) {
-      typing({ cls: 'dim', node: prompt + cmd.slice(0, i) });
+      typing({ cls: C.dim, node: prompt + cmd.slice(0, i) });
       await wait(28);
     }
-    typing({ cls: 'dim', node: prompt + cmd });
+    typing({ cls: C.dim, node: prompt + cmd });
     await wait(250);
     push({
       node: (
         <>
-          connecting to north pole... <span className="grn">ok</span>
+          connecting to north pole... <span className={C.grn}>ok</span>
         </>
       ),
     });
@@ -86,8 +88,8 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
       bar({
         node: (
           <>
-            [<span className="grn">{'█'.repeat(i)}</span>
-            <span className="dim">{'.'.repeat(20 - i)}</span>] {i * 5}% shaking capsules...
+            [<span className={C.grn}>{'█'.repeat(i)}</span>
+            <span className={C.dim}>{'.'.repeat(20 - i)}</span>] {i * 5}% shaking capsules...
           </>
         ),
       });
@@ -100,7 +102,7 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
       roll({
         node: (
           <>
-            rolling: <span className="canary">{NAMES[i % NAMES.length]}</span>
+            rolling: <span className={C.canary}>{NAMES[i % NAMES.length]}</span>
           </>
         ),
       });
@@ -116,7 +118,7 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     roll({
       node: (
         <>
-          rolling: <span className="canary">{outcome.pet}</span> <span className="grn">✔</span>
+          rolling: <span className={C.canary}>{outcome.pet}</span> <span className={C.grn}>✔</span>
         </>
       ),
     });
@@ -152,40 +154,40 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
       {result && <ResultBlock pet={result} username={flow.username} />}
       {!busy && (
         <>
-          {log.length === 0 && !result && <pre className="dim">{`${prompt}./draw.sh`}</pre>}
-          {view === 'loading' && <pre className="dim">loading...</pre>}
-          {view === 'error' && <pre className="red">error: could not load your coupons — reload the page</pre>}
+          {log.length === 0 && !result && <pre className={C.dim}>{`${prompt}./draw.sh`}</pre>}
+          {view === 'loading' && <pre className={C.dim}>loading...</pre>}
+          {view === 'error' && <pre className={C.red}>error: could not load your coupons — reload the page</pre>}
           {view !== 'loading' &&
             view !== 'error' &&
             !result &&
             phaseLines(view, flow.drawnPets).map((l) => (
-              <pre key={l.text} className={l.tone === 'plain' ? undefined : l.tone}>
+              <pre key={l.text} className={l.tone === 'plain' ? undefined : C[l.tone]}>
                 {l.text}
               </pre>
             ))}
-          {flow.error && <pre className="red">{flow.error}</pre>}
+          {flow.error && <pre className={C.red}>{flow.error}</pre>}
           {label && (
             <>
               <br />
               <button
                 type="button"
-                className="x26-cta"
+                className="inline-block cursor-pointer whitespace-pre text-[1.15em] leading-[1.25] text-brand-canary animate-[x26-glow_1.8s_ease-in-out_infinite] [text-shadow:0_0_8px_rgba(252,253,156,0.5)] hover:animate-none hover:bg-brand-canary hover:text-black hover:[text-shadow:none] focus-visible:animate-none focus-visible:bg-brand-canary focus-visible:text-black focus-visible:[text-shadow:none] disabled:cursor-wait disabled:opacity-50"
                 aria-label={label}
                 onClick={() => void start()}
                 disabled={flow.pending}
               >
                 {asciiBox(label)}
               </button>
-              <pre className="dim" style={{ marginTop: '.5em' }}>
+              <pre className={cn('mt-[0.5em]', C.dim)}>
                 {'  ↑ click, or press '}
-                <span className="hint">Enter</span>
+                <span className={C.hint}>Enter</span>
               </pre>
             </>
           )}
           <br />
-          <pre className="dim">
+          <pre className={C.dim}>
             {prompt}
-            <span className="blink">█</span>
+            <span className={C.blink}>█</span>
           </pre>
         </>
       )}
@@ -212,36 +214,34 @@ function ResultBlock({ pet, username }: { pet: string; username: string | null }
     <>
       <pre>
         {legendary ? (
-          <span className="gold">!!! LEGENDARY — you got POLAR_BEAR ★ (1%) !!!</span>
+          <span className={C.gold}>!!! LEGENDARY — you got POLAR_BEAR ★ (1%) !!!</span>
         ) : (
-          <span className="grn">✔ you got a new pet!</span>
+          <span className={C.grn}>✔ you got a new pet!</span>
         )}
       </pre>
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: '1.4em', margin: '.4em 0 .2em' }}>
+      <div className="mb-[0.2em] mt-[0.4em] flex items-end gap-[1.4em]">
         <PetImg type={pet} size={120} />
         <pre>
-          <span className="canary" style={{ fontSize: '1.2em' }}>
-            {pet}
-          </span>
+          <span className={cn('text-[1.2em]', C.canary)}>{pet}</span>
           {'\n'}
-          <span className="dim">{resultLabel(pet)}</span>
+          <span className={C.dim}>{resultLabel(pet)}</span>
         </pre>
       </div>
       <pre>
-        <button type="button" className="x26-sbtn" onClick={shareX}>
+        <button type="button" className={TEXT_BTN} onClick={shareX}>
           [ share on X ]
         </button>{' '}
-        <button type="button" className="x26-sbtn" onClick={() => copy(eventUrl)}>
+        <button type="button" className={TEXT_BTN} onClick={() => copy(eventUrl)}>
           [ copy link ]
         </button>{' '}
-        <Link href="/mypage" className="x26-sbtn">
+        <Link href="/mypage" className={TEXT_BTN}>
           [ open mypage → ]
         </Link>
       </pre>
-      <pre className="dim"># put it in your README:</pre>
+      <pre className={C.dim}># put it in your README:</pre>
       <pre>
         {readme}{' '}
-        <button type="button" className="x26-sbtn" onClick={() => copy(readme)}>
+        <button type="button" className={TEXT_BTN} onClick={() => copy(readme)}>
           [copy]
         </button>
       </pre>

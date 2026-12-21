@@ -1,6 +1,12 @@
 'use client';
 
+import { cn } from '@gitanimals/ui-tailwind';
+
 import type { XmasPet } from './event';
+import { C, ICON } from './styles';
+
+const ROW = 'block w-full overflow-hidden text-ellipsis whitespace-nowrap px-[1em] py-[0.12em] text-left';
+const FILE = cn(ROW, 'cursor-pointer hover:bg-[#222]');
 
 export type FileOpen = 'readme' | 'draw' | 'tree';
 
@@ -26,13 +32,16 @@ export function Explorer({
 }) {
   const indent = '\u00a0\u00a0\u00a0\u00a0\u00a0';
   return (
-    <nav className="x26-side" aria-label="explorer">
-      <div className="h">EXPLORER</div>
-      <div className="r">
+    <nav
+      className="overflow-hidden border-r border-solid border-[#2a2a2a] bg-[#141414] py-[0.6em] text-[0.92em] mobile:hidden"
+      aria-label="explorer"
+    >
+      <div className="px-[1em] pb-[0.5em] text-[0.85em] tracking-[0.08em] text-[#9d9d9d]">EXPLORER</div>
+      <div className={ROW}>
         ⌄ <b>XMAS-2026</b>
       </div>
-      <div className="r">
-        {'\u00a0\u00a0'}⌄ <span className="ic">📁</span>pets
+      <div className={ROW}>
+        {'\u00a0\u00a0'}⌄ <span className={ICON}>📁</span>pets
       </div>
       {PET_FILES.map(({ type, file }) => {
         const legendary = type === 'POLAR_BEAR';
@@ -40,33 +49,29 @@ export function Explorer({
           <button
             key={type}
             type="button"
-            className={`r${selected === type ? ' sel' : ''}`}
+            className={cn(FILE, selected === type && 'bg-[#2a2d2e] outline outline-1 outline-[#7dff9b55]')}
             onClick={() => onSelectPet(type)}
           >
             {indent}
-            <span className="ic" style={{ color: legendary ? '#FCFD9C' : '#e5a46a' }}>
+            <span className={cn(ICON, legendary ? 'text-brand-canary' : 'text-[#e5a46a]')}>
               {legendary ? '★' : '◆'}
             </span>
-            <span className={legendary ? 'canary' : undefined}>{file}</span>
+            <span className={legendary ? C.canary : undefined}>{file}</span>
           </button>
         );
       })}
-      <button type="button" className="r" onClick={() => onOpen('readme')}>
+      <button type="button" className={FILE} onClick={() => onOpen('readme')}>
         {'\u00a0\u00a0'}
-        <span className="ic" style={{ color: '#569cd6' }}>
-          ⓘ
-        </span>
+        <span className={cn(ICON, 'text-[#569cd6]')}>ⓘ</span>
         README.md
       </button>
-      <button type="button" className="r" onClick={() => onOpen('tree')}>
+      <button type="button" className={FILE} onClick={() => onOpen('tree')}>
         {'\u00a0\u00a0'}
-        <span className="ic grn">✳</span>tree.ascii
+        <span className={cn(ICON, C.grn)}>✳</span>tree.ascii
       </button>
-      <button type="button" className="r" onClick={() => onOpen('draw')}>
+      <button type="button" className={FILE} onClick={() => onOpen('draw')}>
         {'\u00a0\u00a0'}
-        <span className="ic" style={{ color: '#89e051' }}>
-          $
-        </span>
+        <span className={cn(ICON, 'text-[#89e051]')}>$</span>
         draw.sh
       </button>
     </nav>
