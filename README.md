@@ -9,7 +9,7 @@
 40 종류가 넘는 펫을 뽑고 기르세요.
 
 GitAnimals 펫들을 쉽게 페이지에서 관리하고, 펫을 뽑을 수 있어요!
-[GitAnimals 관리하기 ->](https://www.gitanimals.org/)
+[GitAnimals 관리하기 ->](https://www.gitanimals.org/?utm_source=github&utm_medium=readme&utm_campaign=git-animal-client)
 
 ## Example Result
 
