@@ -16,8 +16,8 @@ export const initAnalytics = () => {
   labelBotTraffic();
 };
 
-// ponytail: 2026-12 GA4 에서 봇으로 확인한 해상도(SG headless Chrome, DE 브라우저 미상). 봇이 바뀌면 이 목록만 고친다
-const BOT_SCREENS = ['1280x1200', '800x600'];
+// ponytail: 2026-12 GA4 에서 봇으로 확인한 해상도(SG headless Chrome, DE 브라우저 미상, CN 1600x1600). 봇이 바뀌면 이 목록만 고친다
+const BOT_SCREENS = ['1280x1200', '800x600', '1600x1600'];
 
 const getBotReason = () => {
   if (navigator.webdriver) return 'webdriver';
