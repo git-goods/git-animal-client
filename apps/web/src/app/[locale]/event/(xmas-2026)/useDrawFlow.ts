@@ -12,7 +12,7 @@ import { trackEvent } from '@/lib/analytics';
 
 import type { DrawPhase } from './event';
 import { getDrawnPets, getDrawPhase, XMAS_2026 } from './event';
-import { drawCode } from './terminalLines';
+import { drawCode, terminalState } from './terminalLines';
 
 export type DrawOutcome = { pet: string } | null;
 
@@ -34,13 +34,20 @@ export function useDrawFlow() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const loading = status === 'loading' || (Boolean(session) && coupons.isLoading);
   const usedCodes = coupons.data?.coupons.map((c) => c.code) ?? [];
   const phaseAt = (now: Date, codes = usedCodes): DrawPhase =>
     getDrawPhase({ signedIn: Boolean(session), usedCodes: codes, now });
   const phase = phaseAt(new Date());
   const drawnPets = getDrawnPets(coupons.data?.coupons ?? []);
-  const starred = star.data?.isPressStar ?? false;
+  // 별 확인 API 가 실패하면 막지 않고 뽑기를 시도하게 둔다(서버가 판단)
+  const starred = star.data?.isPressStar ?? star.isError;
+  const view = terminalState({
+    phase,
+    sessionLoading: status === 'loading',
+    couponsLoading: Boolean(session) && coupons.isLoading,
+    couponsError: coupons.isError,
+    starLoading: star.isLoading,
+  });
 
   // 결과 펫을 돌려주거나, 뽑지 않았으면(로그인 이동·별 누르러 감·실패) null
   const draw = async (): Promise<DrawOutcome> => {
@@ -83,5 +90,5 @@ export function useDrawFlow() {
     }
   };
 
-  return { phase, loading, drawnPets, starred, pending, error, username, draw };
+  return { phase, view, drawnPets, starred, pending, error, username, draw };
 }

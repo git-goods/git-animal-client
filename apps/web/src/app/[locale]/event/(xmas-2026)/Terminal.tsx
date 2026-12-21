@@ -27,18 +27,19 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
   const bottomRef = useRef<HTMLDivElement>(null);
   const user = flow.username ?? 'guest';
   const prompt = `${user}@gitanimals xmas-2026 % `;
-  const label = busy || flow.loading ? null : ctaLabel(flow.phase, flow.starred);
+  const view = flow.view;
+  const label = busy || view === 'loading' || view === 'error' ? null : ctaLabel(view, flow.starred);
 
   // 페이지 전체가 아니라 터미널 칸만 맨 아래로 내린다
   useEffect(() => {
     const pane = bottomRef.current?.closest('.x26-pane');
     if (pane) pane.scrollTop = pane.scrollHeight;
-  }, [log, result, flow.phase]);
+  }, [log, result, view]);
 
   const start = async () => {
     if (busy || flow.pending) return;
     // 로그인 이동·별 누르러 가기는 연출 없이 바로
-    if (flow.phase === 'guest' || (flow.phase === 'bonus' && !flow.starred)) {
+    if (view === 'guest' || (view === 'bonus' && !flow.starred)) {
       await flow.draw();
       return;
     }
@@ -130,7 +131,10 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     if (!label) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      if (e.key !== 'Enter' || target.closest('button, a, input, textarea')) return;
+      if (e.key !== 'Enter' || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (target.closest('button, a, input, textarea')) return;
+      // 다른 패널 탭·모바일 다른 탭이 열려 있으면(터미널이 안 보이면) 무시
+      if (!bottomRef.current?.offsetParent) return;
       e.preventDefault();
       void start();
     };
@@ -139,7 +143,7 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
   });
 
   return (
-    <div>
+    <div aria-live="polite">
       {log.map((line, i) => (
         <pre key={i} className={line.cls}>
           {line.node}
@@ -149,21 +153,27 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
       {!busy && (
         <>
           {log.length === 0 && !result && <pre className="dim">{`${prompt}./draw.sh`}</pre>}
-          {flow.loading ? (
-            <pre className="dim">loading...</pre>
-          ) : (
+          {view === 'loading' && <pre className="dim">loading...</pre>}
+          {view === 'error' && <pre className="red">error: could not load your coupons — reload the page</pre>}
+          {view !== 'loading' &&
+            view !== 'error' &&
             !result &&
-            phaseLines(flow.phase, flow.drawnPets).map((l) => (
+            phaseLines(view, flow.drawnPets).map((l) => (
               <pre key={l.text} className={l.tone === 'plain' ? undefined : l.tone}>
                 {l.text}
               </pre>
-            ))
-          )}
+            ))}
           {flow.error && <pre className="red">{flow.error}</pre>}
           {label && (
             <>
               <br />
-              <button type="button" className="x26-cta" onClick={() => void start()} disabled={flow.pending}>
+              <button
+                type="button"
+                className="x26-cta"
+                aria-label={label}
+                onClick={() => void start()}
+                disabled={flow.pending}
+              >
                 {asciiBox(label)}
               </button>
               <pre className="dim" style={{ marginTop: '.5em' }}>

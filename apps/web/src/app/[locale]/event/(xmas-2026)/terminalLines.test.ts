@@ -1,6 +1,6 @@
-import { expect, test } from 'vitest';
+import { describe, expect, test } from 'vitest';
 
-import { drawCode, phaseLines, resultLabel } from './terminalLines';
+import { drawCode, phaseLines, resultLabel, terminalState } from './terminalLines';
 
 const texts = (...args: Parameters<typeof phaseLines>) => phaseLines(...args).map((l) => l.text);
 
@@ -16,4 +16,13 @@ test('drawCode', () => {
 test('결과 등급 문구', () => {
   expect(resultLabel('POLAR_BEAR')).toBe('legendary ★ · 1%');
   expect(resultLabel('GINGERBREAD_DOT')).toBe('uncommon · 15%');
+});
+
+describe('terminalState', () => {
+  const base = { phase: 'ready' as const, sessionLoading: false, couponsLoading: false, couponsError: false, starLoading: false };
+  test('쿠폰 조회 실패면 ready 대신 error', () => expect(terminalState({ ...base, couponsError: true })).toBe('error'));
+  test('bonus 인데 별 확인 중이면 loading', () =>
+    expect(terminalState({ ...base, phase: 'bonus', starLoading: true })).toBe('loading'));
+  test('ready 는 별 확인을 기다리지 않는다', () => expect(terminalState({ ...base, starLoading: true })).toBe('ready'));
+  test('세션 확인 중이면 loading', () => expect(terminalState({ ...base, sessionLoading: true })).toBe('loading'));
 });

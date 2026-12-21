@@ -49,3 +49,21 @@ export function ctaLabel(phase: DrawPhase, starred: boolean): string | null {
   if (phase === 'bonus') return starred ? 'DRAW BONUS PET' : 'STAR GITANIMALS & DRAW AGAIN';
   return null;
 }
+
+export type TerminalState = DrawPhase | 'loading' | 'error';
+
+// 조회가 끝나기 전·실패했을 때 phase 를 그대로 믿으면 이미 뽑은 사람에게도 뽑기 버튼이 보인다
+export function terminalState(input: {
+  phase: DrawPhase;
+  sessionLoading: boolean;
+  couponsLoading: boolean;
+  couponsError: boolean;
+  starLoading: boolean;
+}): TerminalState {
+  const { phase } = input;
+  if (phase === 'ended' || phase === 'guest') return input.sessionLoading ? 'loading' : phase;
+  if (input.sessionLoading || input.couponsLoading) return 'loading';
+  if (input.couponsError) return 'error';
+  if (phase === 'bonus' && input.starLoading) return 'loading';
+  return phase;
+}
