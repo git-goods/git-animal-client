@@ -64,9 +64,9 @@ export function BottomPanel({
       )}
       {tab === 'ports' && (
         <div className="x26-pane">
-          <pre className="dim">PORT     FORWARDED ADDRESS                  RUNNING PROCESS</pre>
+          <pre className="dim">PORT FORWARDED ADDRESS RUNNING PROCESS</pre>
           <pre>
-            1225     <span className="p">north-pole.gitanimals.org</span>          sleigh --deliver
+            1225 <span className="p">north-pole.gitanimals.org</span> sleigh --deliver
           </pre>
         </div>
       )}

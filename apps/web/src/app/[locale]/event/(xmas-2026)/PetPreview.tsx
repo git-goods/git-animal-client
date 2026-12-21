@@ -5,11 +5,17 @@ import { useEffect, useState } from 'react';
 import type { XmasPet } from './event';
 import { XMAS_PETS } from './event';
 import { petFile } from './Explorer';
-import { nextIndex } from './petOrder';
 import { PetImg } from './PetImg';
+import { nextIndex } from './petOrder';
 
 // 진열대 순서: 북극곰을 맨 앞에(목업 순서)
-export const SHOWCASE: XmasPet[] = ['POLAR_BEAR', 'GINGERBREAD', 'GINGERBREAD_SMILE', 'GINGERBREAD_DOT', 'GINGERBREAD_ICING'];
+export const SHOWCASE: XmasPet[] = [
+  'POLAR_BEAR',
+  'GINGERBREAD',
+  'GINGERBREAD_SMILE',
+  'GINGERBREAD_DOT',
+  'GINGERBREAD_ICING',
+];
 
 export const petCaption = (type: string) => {
   const info = XMAS_PETS.find((p) => p.type === type);

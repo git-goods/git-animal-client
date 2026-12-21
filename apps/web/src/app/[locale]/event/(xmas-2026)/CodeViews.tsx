@@ -69,7 +69,8 @@ export function DrawShView() {
         {'\n'}
         <span className="k">fi</span>
         {'\n\n'}
-        <span className="f">echo</span> <span className="s">&quot;your pet is waiting at gitanimals.org/mypage&quot;</span>
+        <span className="f">echo</span>{' '}
+        <span className="s">&quot;your pet is waiting at gitanimals.org/mypage&quot;</span>
       </pre>
     </div>
   );

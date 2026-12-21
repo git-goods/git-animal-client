@@ -73,7 +73,13 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     }
     typing({ cls: 'dim', node: prompt + cmd });
     await wait(250);
-    push({ node: <>connecting to north pole...     <span className="grn">ok</span></> });
+    push({
+      node: (
+        <>
+          connecting to north pole... <span className="grn">ok</span>
+        </>
+      ),
+    });
     const bar = push({ node: '' });
     for (let i = 0; i <= 20; i++) {
       bar({
@@ -90,7 +96,13 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     // 응답이 올 때까지 이름을 돌리고, 오면 그 펫에서 멈춘다
     const roll = push({ node: '' });
     for (let i = 0; !fast && (i < 16 || !settled); i++) {
-      roll({ node: <>rolling: <span className="canary">{NAMES[i % NAMES.length]}</span></> });
+      roll({
+        node: (
+          <>
+            rolling: <span className="canary">{NAMES[i % NAMES.length]}</span>
+          </>
+        ),
+      });
       await wait(60 + Math.min(i, 16) * 12);
     }
     const outcome = await request;

@@ -74,9 +74,7 @@ export function useDrawFlow() {
       if (fresh.data?.coupons.some((c) => c.code === code)) return null;
       const err = e as Error;
       setError('error: draw failed — try again');
-      sendMessageToErrorChannel(
-        `이벤트 실패, 이벤트 코드: ${code}, 사용자: ${username}\n${err.message} ${err.name}`,
-      );
+      sendMessageToErrorChannel(`이벤트 실패, 이벤트 코드: ${code}, 사용자: ${username}\n${err.message} ${err.name}`);
       trackEvent(XMAS_2026.code, { type: 'error', coupon: code });
       return null;
     } finally {

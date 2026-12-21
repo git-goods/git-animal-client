@@ -74,8 +74,22 @@ export function Xmas2026App() {
             <div className="x26-group">
               <EditorTabs<LeftTab>
                 tabs={[
-                  { id: 'readme', label: <><span style={{ color: '#569cd6' }}>ⓘ</span> README.md</> },
-                  { id: 'draw', label: <><span style={{ color: '#89e051' }}>$</span> draw.sh</> },
+                  {
+                    id: 'readme',
+                    label: (
+                      <>
+                        <span style={{ color: '#569cd6' }}>ⓘ</span> README.md
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'draw',
+                    label: (
+                      <>
+                        <span style={{ color: '#89e051' }}>$</span> draw.sh
+                      </>
+                    ),
+                  },
                 ]}
                 active={left}
                 onChange={setLeft}
@@ -86,8 +100,22 @@ export function Xmas2026App() {
             <div className="x26-group">
               <EditorTabs<RightTab>
                 tabs={[
-                  { id: 'tree', label: <><span className="grn">✳</span> tree.ascii</> },
-                  { id: 'svg', label: <><span style={{ color: '#FCFD9C' }}>★</span> {petFile(selected)}</> },
+                  {
+                    id: 'tree',
+                    label: (
+                      <>
+                        <span className="grn">✳</span> tree.ascii
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'svg',
+                    label: (
+                      <>
+                        <span style={{ color: '#FCFD9C' }}>★</span> {petFile(selected)}
+                      </>
+                    ),
+                  },
                 ]}
                 active={right}
                 onChange={setRight}

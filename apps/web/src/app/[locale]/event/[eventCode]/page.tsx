@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { notFound } from 'next/navigation';
 
 import { Footer } from '@/components/Footer';
+
 import { ChristmasContent } from '../(christmas)';
 import { EventEndOverlay } from '../(common)/EventEndOverlay';
 import { HalloweenContent } from '../(halloween)/Content';
