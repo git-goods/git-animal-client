@@ -9,7 +9,7 @@ import { Link } from '@/i18n/routing';
 
 import { asciiBox } from '../../landing/(christmas-ascii)/layout';
 
-import { XMAS_2026, XMAS_PETS } from './event';
+import { withUtm, XMAS_2026, XMAS_PETS } from './event';
 import { PetImg } from './PetImg';
 import { C, TEXT_BTN } from './styles';
 import { ctaLabel, phaseLines, resultLabel } from './terminalLines';
@@ -216,13 +216,16 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
 function ResultBlock({ pet, username }: { pet: string; username: string | null }) {
   const legendary = pet === 'POLAR_BEAR';
   const eventUrl = `${window.location.origin}/event/${XMAS_2026.code}`;
-  const readme = `![gitanimals](https://render.gitanimals.org/lines/${username ?? ''})`;
+  const xUrl = withUtm(eventUrl, { source: 'x', medium: 'social', content: pet });
+  const linkUrl = withUtm(eventUrl, { source: 'share', medium: 'copy_link', content: pet });
+  const homeUrl = withUtm(`${window.location.origin}/`, { source: 'github', medium: 'readme' });
+  const readme = `[![gitanimals](https://render.gitanimals.org/lines/${username ?? ''})](${homeUrl})`;
   const copy = (text: string) => navigator.clipboard.writeText(text).then(() => toast.success('copied'));
   const shareX = () =>
     window.open(
       `https://twitter.com/intent/tweet?text=${encodeURIComponent(
         `I got ${pet} from the gitanimals christmas draw 🎄`,
-      )}&url=${encodeURIComponent(eventUrl)}`,
+      )}&url=${encodeURIComponent(xUrl)}`,
       '_blank',
       'noopener',
     );
@@ -248,7 +251,7 @@ function ResultBlock({ pet, username }: { pet: string; username: string | null }
         <button type="button" className={TEXT_BTN} onClick={shareX}>
           [ share on X ]
         </button>{' '}
-        <button type="button" className={TEXT_BTN} onClick={() => copy(eventUrl)}>
+        <button type="button" className={TEXT_BTN} onClick={() => copy(linkUrl)}>
           [ copy link ]
         </button>{' '}
         <Link href="/mypage" className={TEXT_BTN}>

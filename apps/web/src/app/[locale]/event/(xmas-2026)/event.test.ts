@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { getDrawnPets, getDrawPhase, XMAS_PETS } from './event';
+import { getDrawnPets, getDrawPhase, withUtm, XMAS_PETS } from './event';
 
 const before = new Date('2026-12-31T23:59:59+09:00');
 const after = new Date('2027-01-01T00:00:00+09:00');
@@ -32,3 +32,16 @@ test('getDrawnPets 는 이벤트 코드의 pet 만', () =>
       { code: 'XMAS_2026_STAR_BONUS', pet: null },
     ]),
   ).toEqual(['POLAR_BEAR']));
+
+describe('withUtm', () => {
+  test('캠페인과 출처·매체를 붙인다', () =>
+    expect(withUtm('https://www.gitanimals.org/event/XMAS_2026', { source: 'x', medium: 'social' })).toBe(
+      'https://www.gitanimals.org/event/XMAS_2026?utm_source=x&utm_medium=social&utm_campaign=xmas_2026',
+    ));
+  test('content 가 있으면 뽑은 펫을 붙인다', () =>
+    expect(
+      withUtm('https://www.gitanimals.org/', { source: 'share', medium: 'copy_link', content: 'POLAR_BEAR' }),
+    ).toBe(
+      'https://www.gitanimals.org/?utm_source=share&utm_medium=copy_link&utm_campaign=xmas_2026&utm_content=POLAR_BEAR',
+    ));
+});

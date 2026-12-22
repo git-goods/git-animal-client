@@ -39,3 +39,13 @@ const EVENT_CODES: string[] = [XMAS_2026.code, XMAS_2026.bonusCode];
 export function getDrawnPets(coupons: { code: string; pet?: string | null }[]): string[] {
   return coupons.flatMap((c) => (EVENT_CODES.includes(c.code) && c.pet ? [c.pet] : []));
 }
+
+// 공유 링크 유입을 캠페인별로 보려고 붙인다. 사이트 안 이동(마이페이지 등)엔 붙이지 않는다(세션 유입이 덮어써진다).
+export function withUtm(url: string, utm: { source: string; medium: string; content?: string }): string {
+  const u = new URL(url);
+  u.searchParams.set('utm_source', utm.source);
+  u.searchParams.set('utm_medium', utm.medium);
+  u.searchParams.set('utm_campaign', 'xmas_2026');
+  if (utm.content) u.searchParams.set('utm_content', utm.content);
+  return u.toString();
+}
