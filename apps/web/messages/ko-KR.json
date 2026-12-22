@@ -257,7 +257,9 @@
   },
   "Event": {
     "Xmas2026": {
-      "share-tail": "GitHub README에 사는 크리스마스 펫, 12/31까지 무료 1회"
+      "share-tail": "GitHub README에 사는 크리스마스 펫, 12/31까지 무료 1회",
+      "og-title": "GitAnimals 크리스마스 이벤트 🎄",
+      "og-description": "진저브레드 4종과 북극곰 중 하나를 뽑아 보세요. 12/31까지예요."
     },
     "event-end": "이벤트가 종료되었습니다.",
     "Halloween": {
