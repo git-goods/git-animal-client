@@ -15,7 +15,11 @@ type EventInfo = {
   footerColor: string;
   // 자체 종료 화면을 그리는 이벤트는 공용 종료 오버레이를 띄우지 않는다.
   hideEndOverlay?: boolean;
+  // 공유 링크의 쿼리(?pet= 등)로 링크 미리보기 이미지를 고른다. undefined 면 기본 og-image.png
+  ogImage?: (searchParams: SearchParams) => string | undefined;
 };
+
+type SearchParams = Record<string, string | string[] | undefined>;
 
 const EVENT_INFO: Record<string, EventInfo> = {
   XMAS_2026: {
@@ -23,6 +27,7 @@ const EVENT_INFO: Record<string, EventInfo> = {
     Content: Xmas2026Content,
     footerColor: '#0D0D0F',
     hideEndOverlay: true,
+    ogImage: ({ pet }) => petOgImage(typeof pet === 'string' ? pet : undefined),
   },
   HALLOWEEN_2024: {
     endTime: new Date('2024-11-07'),
@@ -50,12 +55,11 @@ interface Params {
   eventCode: string;
 }
 
-// 결과 공유 링크(?pet=POLAR_BEAR)만 그 펫 카드로 미리보기를 바꾼다. 나머지는 레이아웃의 기본 OG.
-export function generateMetadata({ params, searchParams }: { params: Params; searchParams: { pet?: string } }) {
-  const image = params.eventCode === XMAS_2026.code ? petOgImage(searchParams.pet) : undefined;
-  if (!image) return {};
+// 이벤트 링크 미리보기(OG)는 여기 한 곳에서 정한다. 이벤트가 ogImage 를 주면 그 값, 아니면 기본 이미지.
+export function generateMetadata({ params, searchParams }: { params: Params; searchParams: SearchParams }) {
+  const image = EVENT_INFO[params.eventCode]?.ogImage?.(searchParams) ?? `/event/${params.eventCode}/og-image.png`;
   return {
-    openGraph: { images: [{ url: image, width: 1200, height: 630 }] },
+    openGraph: { images: [{ url: image }] },
     twitter: { card: 'summary_large_image', images: [image] },
   };
 }
