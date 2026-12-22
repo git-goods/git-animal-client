@@ -36,6 +36,7 @@ export function Xmas2026App() {
   const [selected, setSelected] = useState<XmasPet>('POLAR_BEAR');
   const [selectedAt, setSelectedAt] = useState(0);
   const [flash, setFlash] = useState(false);
+  const [drawn, setDrawn] = useState<string | null>(null);
   const countdown = useCountdown(XMAS_2026.endAt);
   const stats = useDrawStats();
 
@@ -48,6 +49,9 @@ export function Xmas2026App() {
   const openFile = (file: FileOpen) => (file === 'tree' ? setRight('tree') : setLeft(file));
 
   const onResult = (pet: string) => {
+    setDrawn(pet);
+    // 모바일은 결과 카드가 맨 위에 있어서 페이지를 위로 올린다
+    if (window.matchMedia('(max-width: 768px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
     if (isXmasPet(pet)) selectPet(pet, 60_000);
     if (pet === 'POLAR_BEAR') {
       setFlash(true);
@@ -63,6 +67,8 @@ export function Xmas2026App() {
         'text-[length:max(12px,0.95vw)] leading-[1.5] text-[#d4d4d4] [font-variant-ligatures:none] [&_pre]:[font-family:inherit]',
         'motion-reduce:[&_*]:!animate-none motion-reduce:[&_*]:!transition-none',
         'mobile:h-[calc(100dvh-60px)] mobile:grid-rows-[1fr_2.4em] mobile:text-[13px]',
+        // 모바일 0:draw 는 칸 안 스크롤 대신 페이지 전체가 스크롤된다
+        'mobile:data-[m=draw]:h-auto mobile:data-[m=draw]:min-h-[calc(100dvh-60px)] mobile:data-[m=draw]:overflow-visible',
       )}
     >
       <div className="flex items-center border-b border-solid border-[#2a2a2a] bg-[#181818] px-[1em] font-[system-ui] text-[0.92em] text-[#9d9d9d] mobile:hidden">
@@ -74,7 +80,7 @@ export function Xmas2026App() {
         <span className="mx-auto">xmas-2026 — gitanimals</span>
       </div>
 
-      <div className="grid min-h-0 grid-cols-[3.4%_14%_minmax(0,1fr)_25%] mobile:block mobile:overflow-hidden">
+      <div className="grid min-h-0 grid-cols-[3.4%_14%_minmax(0,1fr)_25%] mobile:block mobile:min-w-0 mobile:overflow-hidden mobile:group-data-[m=draw]/x26:overflow-visible">
         <div
           className="flex flex-col border-r border-solid border-[#2a2a2a] bg-[#181818] pt-[0.4em] text-[#858585] mobile:hidden"
           aria-hidden
@@ -156,7 +162,7 @@ export function Xmas2026App() {
             </div>
           </div>
 
-          <MobileHero selected={selected} onPick={(type) => selectPet(type)} />
+          <MobileHero selected={selected} drawn={drawn} onPick={(type) => selectPet(type)} />
           <BottomPanel
             tab={panel}
             onTab={setPanel}
@@ -165,6 +171,7 @@ export function Xmas2026App() {
                 onStart={() => {
                   setPanel('terminal');
                   setExpanded(true);
+                  setDrawn(null);
                 }}
                 onResult={onResult}
               />
@@ -180,7 +187,7 @@ export function Xmas2026App() {
       </div>
 
       <TipToast />
-      <footer className="flex items-center gap-[1.4em] overflow-hidden whitespace-nowrap bg-[#7dff9b] px-[1em] text-[0.85em] font-bold text-black">
+      <footer className="z-10 flex items-center mobile:sticky mobile:bottom-0 gap-[1.4em] overflow-hidden whitespace-nowrap bg-[#7dff9b] px-[1em] text-[0.85em] font-bold text-black">
         {(['draw', 'tree', 'pets'] as const).map((tab, i) => (
           <button
             key={tab}
