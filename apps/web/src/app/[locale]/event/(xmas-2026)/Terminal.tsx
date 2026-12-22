@@ -21,6 +21,8 @@ type LogLine = { cls?: string; node: ReactNode };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const NAMES = XMAS_PETS.map((p) => p.type);
 
+const COACH_KEY = 'xmas-2026-coach';
+
 export function Terminal({ onStart, onResult }: { onStart: () => void; onResult: (pet: string) => void }) {
   const flow = useDrawFlow();
   const [busy, setBusy] = useState(false);
@@ -39,6 +41,9 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
   // 무료를 다 썼으면 포인트 뽑기가 같은 버튼·Enter 자리를 쓴다
   const points = idle && !freeLabel && flow.offer?.canDraw;
   const label = freeLabel ?? (points ? 'DRAW AGAIN WITH 2,000P' : null);
+  // 처음 온 사람은 터미널 안 버튼을 못 찾아서, 한 번 누를 때까지 버튼 옆에 start here 를 깜빡인다
+  const [coach, setCoach] = useState(false);
+  useEffect(() => setCoach(!localStorage.getItem(COACH_KEY)), []);
 
   // 페이지 전체가 아니라 터미널 칸만 내린다. 방금 뽑은 결과는 펫이 보이게 결과 블록 맨 위에 맞춘다(모바일은 칸이 낮아 맨 아래로 내리면 펫이 가려진다)
   useEffect(() => {
@@ -52,6 +57,10 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
 
   const start = async (usePoints = points) => {
     if (busy || flow.pending) return;
+    if (coach) {
+      localStorage.setItem(COACH_KEY, '1');
+      setCoach(false);
+    }
     // 로그인 이동·별 누르러 가기는 연출 없이 바로
     if (view === 'guest' || (view === 'bonus' && !flow.starred)) {
       await flow.draw();
@@ -180,9 +189,9 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     };
   }, []);
 
-  // 패널 어디서든 Enter 로 뽑기
+  // 패널 어디서든 Enter 로 무료 뽑기. 포인트 뽑기는 실수로 눌러 포인트가 빠지지 않게 버튼·명령으로만 한다
   useEffect(() => {
-    if (!label) return;
+    if (!freeLabel) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
       if (e.key !== 'Enter' || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -233,18 +242,35 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
           {label && (
             <>
               <br />
-              <button
-                type="button"
-                className="inline-block cursor-pointer whitespace-pre text-[1.15em] leading-[1.25] text-brand-canary animate-[x26-glow_1.8s_ease-in-out_infinite] [text-shadow:0_0_8px_rgba(252,253,156,0.5)] hover:animate-none hover:bg-brand-canary hover:text-black hover:[text-shadow:none] focus-visible:animate-none focus-visible:bg-brand-canary focus-visible:text-black focus-visible:[text-shadow:none] disabled:cursor-wait disabled:opacity-50"
-                aria-label={label}
-                onClick={() => void start()}
-                disabled={flow.pending}
-              >
-                {asciiBox(label)}
-              </button>
+              <span className="inline-flex items-center gap-[1.5em] mobile:flex-col-reverse mobile:items-start mobile:gap-[0.3em]">
+                <button
+                  type="button"
+                  className="inline-block cursor-pointer whitespace-pre text-[1.15em] leading-[1.25] text-brand-canary animate-[x26-glow_1.8s_ease-in-out_infinite] [text-shadow:0_0_8px_rgba(252,253,156,0.5)] hover:animate-none hover:bg-brand-canary hover:text-black hover:[text-shadow:none] focus-visible:animate-none focus-visible:bg-brand-canary focus-visible:text-black focus-visible:[text-shadow:none] disabled:cursor-wait disabled:opacity-50"
+                  aria-label={label}
+                  onClick={() => void start()}
+                  disabled={flow.pending}
+                >
+                  {asciiBox(label)}
+                </button>
+                {coach && (
+                  <span className={cn('whitespace-pre text-[1.15em]', C.gold)} aria-hidden>
+                    <span className="inline-block animate-[x26-nudge_0.8s_ease-in-out_infinite] mobile:hidden">◀</span>
+                    <span className="hidden animate-[x26-nudge-y_0.8s_ease-in-out_infinite] mobile:inline-block">
+                      ▼
+                    </span>
+                    <span className="animate-[x26-blink_1s_steps(1)_infinite]"> start here</span>
+                  </span>
+                )}
+              </span>
               <pre className={cn('mt-[0.5em]', C.dim)}>
-                {'  ↑ click, or press '}
-                <span className={C.hint}>Enter</span>
+                {freeLabel ? (
+                  <>
+                    {'  ↑ click, or press '}
+                    <span className={C.hint}>Enter</span>
+                  </>
+                ) : (
+                  '  ↑ click'
+                )}
               </pre>
             </>
           )}
