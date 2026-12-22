@@ -20,7 +20,6 @@ function GlobalComponent() {
         toastOptions={{
           style: {
             top: '48px',
-            right: '-12px',
           },
           classNames: {
             title: 'toast-title',
