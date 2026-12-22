@@ -6,6 +6,7 @@ import { Blocks, Files, GitBranch, Play, Search } from 'lucide-react';
 
 import { BottomPanel, type PanelTab } from './BottomPanel';
 import { DrawShView, ReadmeView } from './CodeViews';
+import { useDrawStats } from './DrawsLog';
 import { EditorTabs } from './EditorTabs';
 import type { XmasPet } from './event';
 import { XMAS_2026, XMAS_PETS } from './event';
@@ -35,6 +36,7 @@ export function Xmas2026App() {
   const [selectedAt, setSelectedAt] = useState(0);
   const [flash, setFlash] = useState(false);
   const countdown = useCountdown(XMAS_2026.endAt);
+  const stats = useDrawStats();
 
   const selectPet = (type: XmasPet, holdMs = 0) => {
     setSelected(type);
@@ -189,6 +191,7 @@ export function Xmas2026App() {
         <span className="mobile:hidden">⑂ main</span>
         <span className="mobile:hidden">⊗ 0 ⚠ 0</span>
         <span className="mobile:hidden">🎄 xmas-2026</span>
+        {stats.data && <span className="mobile:hidden">🎁 {stats.data.total.toLocaleString()} drawn</span>}
         <span className="ml-auto">
           {countdown && (countdown === 'ended' ? 'event ended' : `event ends in ${countdown}`)}
         </span>
