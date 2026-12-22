@@ -256,7 +256,9 @@
   },
   "Event": {
     "Xmas2026": {
-      "share-tail": "Christmas pets that live in your GitHub README. Free draw until 12/31"
+      "share-tail": "Christmas pets that live in your GitHub README. Free draw until 12/31",
+      "og-title": "GitAnimals Christmas Event 🎄",
+      "og-description": "Draw one of 5 limited Christmas pets. Until 12/31."
     },
     "event-end": "Event has ended.",
     "Halloween": {
