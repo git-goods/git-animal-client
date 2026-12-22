@@ -50,14 +50,14 @@ export function withUtm(url: string, utm: { source: string; medium: string; cont
   return u.toString();
 }
 
-const SHARE_TAIL: Record<string, string> = {
-  'ko-KR': 'GitHub README에 사는 크리스마스 펫, 12/31까지 무료 1회',
-  'en-US': 'Christmas pets that live in your GitHub README. Free draw until 12/31',
+export const petCaption = (type: string) => {
+  const info = XMAS_PETS.find((p) => p.type === type);
+  return info ? `${type}${info.rarity === 'legendary' ? ' ★' : ''} ${info.rate}%` : type;
 };
 
-// 결과 공유 문구. 사이트 언어를 따르고, 모르는 언어는 영어.
-export function shareText(pet: string, locale: string): string {
-  const info = XMAS_PETS.find((p) => p.type === pet);
-  const label = info ? `${pet}${info.rarity === 'legendary' ? ' ★' : ''} ${info.rate}%` : pet;
-  return `$ ./draw.sh\n> ${label}\n\n${SHARE_TAIL[locale] ?? SHARE_TAIL['en-US']}`;
-}
+// 결과 공유 문구. 끝 줄(tail)은 사이트 언어 메시지(Event.Xmas2026.share-tail)에서 받는다.
+export const shareText = (pet: string, tail: string) => `$ ./draw.sh\n> ${petCaption(pet)}\n\n${tail}`;
+
+// 공유 링크 ?pet= 이 목록에 있는 펫이면 그 펫의 OG 카드. 아니면 undefined(레이아웃 기본 이미지).
+export const petOgImage = (pet?: string) =>
+  XMAS_PETS.some((p) => p.type === pet) ? `/event/${XMAS_2026.code}/og-${pet}.png` : undefined;

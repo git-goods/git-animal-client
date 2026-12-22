@@ -249,6 +249,9 @@
     }
   },
   "Event": {
+    "Xmas2026": {
+      "share-tail": "Christmas pets that live in your GitHub README. Free draw until 12/31"
+    },
     "event-end": "Event has ended.",
     "Halloween": {
       "description": "Halloween has come to Gitanimals\nDraw Halloween pet for free!",

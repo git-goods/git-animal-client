@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { cn } from '@gitanimals/ui-tailwind';
 import { toast } from 'sonner';
 
@@ -216,10 +216,10 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
 
 function ResultBlock({ pet, username }: { pet: string; username: string | null }) {
   const legendary = pet === 'POLAR_BEAR';
-  const locale = useLocale();
+  const t = useTranslations('Event.Xmas2026');
   // ?pet= 이 있으면 링크 미리보기(OG)가 그 펫 카드로 뜬다
   const eventUrl = `${window.location.origin}/event/${XMAS_2026.code}?pet=${pet}`;
-  const text = shareText(pet, locale);
+  const shareMsg = shareText(pet, t('share-tail'));
   const xUrl = withUtm(eventUrl, { source: 'x', medium: 'social', content: pet });
   const linkUrl = withUtm(eventUrl, { source: 'share', medium: 'copy_link', content: pet });
   const homeUrl = withUtm(`${window.location.origin}/`, { source: 'github', medium: 'readme' });
@@ -227,7 +227,7 @@ function ResultBlock({ pet, username }: { pet: string; username: string | null }
   const copy = (text: string) => navigator.clipboard.writeText(text).then(() => toast.success('copied'));
   const shareX = () =>
     window.open(
-      `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(xUrl)}`,
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareMsg)}&url=${encodeURIComponent(xUrl)}`,
       '_blank',
       'noopener',
     );
@@ -253,7 +253,7 @@ function ResultBlock({ pet, username }: { pet: string; username: string | null }
         <button type="button" className={TEXT_BTN} onClick={shareX}>
           [ share on X ]
         </button>{' '}
-        <button type="button" className={TEXT_BTN} onClick={() => copy(`${text}\n${linkUrl}`)}>
+        <button type="button" className={TEXT_BTN} onClick={() => copy(`${shareMsg}\n${linkUrl}`)}>
           [ copy ]
         </button>{' '}
         <Link href="/mypage" className={TEXT_BTN}>
