@@ -253,9 +253,12 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
                   {asciiBox(label)}
                 </button>
                 {coach && (
-                  <span className={cn('animate-pulse whitespace-pre', C.canary)} aria-hidden>
-                    <span className="mobile:hidden">◀ start here</span>
-                    <span className="hidden mobile:inline">▼ start here</span>
+                  <span className={cn('whitespace-pre text-[1.15em]', C.gold)} aria-hidden>
+                    <span className="inline-block animate-[x26-nudge_0.8s_ease-in-out_infinite] mobile:hidden">◀</span>
+                    <span className="hidden animate-[x26-nudge-y_0.8s_ease-in-out_infinite] mobile:inline-block">
+                      ▼
+                    </span>
+                    <span className="animate-[x26-blink_1s_steps(1)_infinite]"> start here</span>
                   </span>
                 )}
               </span>
