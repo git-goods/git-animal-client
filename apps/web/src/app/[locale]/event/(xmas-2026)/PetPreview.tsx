@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@gitanimals/ui-tailwind';
 
 import type { XmasPet } from './event';
 import { XMAS_PETS } from './event';
 import { petFile } from './Explorer';
 import { PetImg } from './PetImg';
-import { nextIndex } from './petOrder';
+import { nextIndex, prevIndex } from './petOrder';
 import { C, FLASH } from './styles';
 
 // 진열대 순서: 북극곰을 맨 앞에(목업 순서)
@@ -55,8 +55,26 @@ export function PetPreview({
   }, [selected, selectedAt, onRotate]);
 
   const index = SHOWCASE.indexOf(selected);
+  const asideRef = useRef<HTMLElement>(null);
+
+  // ← → 로도 넘긴다. 입력칸 안이거나 미리보기가 안 보이면(모바일 다른 탭) 무시
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      if ((e.target as HTMLElement).closest('input, textarea, [contenteditable]')) return;
+      if (!asideRef.current?.offsetParent) return;
+      e.preventDefault();
+      const step = e.key === 'ArrowLeft' ? prevIndex : nextIndex;
+      onSelect(SHOWCASE[step(index, SHOWCASE.length)]);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [index, onSelect]);
+
   return (
     <aside
+      ref={asideRef}
       className={cn(
         'relative flex min-h-0 flex-col items-center justify-center overflow-hidden border-l border-solid border-[#2a2a2a] bg-black',
         'mobile:h-full mobile:border-0 mobile:group-data-[m=draw]/x26:hidden mobile:group-data-[m=tree]/x26:hidden',
@@ -77,8 +95,8 @@ export function PetPreview({
         <button
           type="button"
           className={PAGER}
-          aria-label="previous pet"
-          onClick={() => onSelect(SHOWCASE[(index + SHOWCASE.length - 1) % SHOWCASE.length])}
+          aria-label="previous pet (←)"
+          onClick={() => onSelect(SHOWCASE[prevIndex(index, SHOWCASE.length)])}
         >
           ◀
         </button>
@@ -97,7 +115,7 @@ export function PetPreview({
         <button
           type="button"
           className={PAGER}
-          aria-label="next pet"
+          aria-label="next pet (→)"
           onClick={() => onSelect(SHOWCASE[nextIndex(index, SHOWCASE.length)])}
         >
           ▶

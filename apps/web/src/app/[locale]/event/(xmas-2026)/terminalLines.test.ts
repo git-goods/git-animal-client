@@ -19,7 +19,13 @@ test('결과 등급 문구', () => {
 });
 
 describe('terminalState', () => {
-  const base = { phase: 'ready' as const, sessionLoading: false, couponsLoading: false, couponsError: false, starLoading: false };
+  const base = {
+    phase: 'ready' as const,
+    sessionLoading: false,
+    couponsLoading: false,
+    couponsError: false,
+    starLoading: false,
+  };
   test('쿠폰 조회 실패면 ready 대신 error', () => expect(terminalState({ ...base, couponsError: true })).toBe('error'));
   test('bonus 인데 별 확인 중이면 loading', () =>
     expect(terminalState({ ...base, phase: 'bonus', starLoading: true })).toBe('loading'));

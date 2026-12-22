@@ -128,13 +128,32 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     onResult(outcome.pet);
   };
 
-  // 패널 어디서든 Enter 로 뽑기(버튼·링크 위에선 그 요소가 처리)
+  // Tab 으로 옮긴 포커스인지 기억한다. 마우스로 누른 버튼에 남은 포커스는 Enter 를 막지 않는다
+  const tabFocusRef = useRef(false);
+  useEffect(() => {
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') tabFocusRef.current = true;
+    };
+    const onPointer = () => {
+      tabFocusRef.current = false;
+    };
+    window.addEventListener('keydown', onTab);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onTab);
+      window.removeEventListener('pointerdown', onPointer);
+    };
+  }, []);
+
+  // 패널 어디서든 Enter 로 뽑기
   useEffect(() => {
     if (!label) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
       if (e.key !== 'Enter' || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (target.closest('button, a, input, textarea')) return;
+      if (target.closest('input, textarea, [contenteditable]')) return;
+      // Tab 으로 고른 버튼·링크는 그 요소가 Enter 를 받는다
+      if (target.closest('button, a') && tabFocusRef.current) return;
       // 다른 패널 탭·모바일 다른 탭이 열려 있으면(터미널이 안 보이면) 무시
       if (!bottomRef.current?.offsetParent) return;
       e.preventDefault();

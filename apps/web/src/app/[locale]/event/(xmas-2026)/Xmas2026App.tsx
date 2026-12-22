@@ -56,9 +56,9 @@ export function Xmas2026App() {
       data-m={mobile}
       className={cn(
         'group/x26 relative grid h-[calc(100vh-60px)] min-h-[560px] grid-rows-[2.6em_1fr_2em] overflow-hidden bg-black',
-        'text-[length:max(10px,0.8vw)] leading-[1.5] text-[#d4d4d4] [font-variant-ligatures:none] [&_pre]:[font-family:inherit]',
+        'text-[length:max(12px,0.95vw)] leading-[1.5] text-[#d4d4d4] [font-variant-ligatures:none] [&_pre]:[font-family:inherit]',
         'motion-reduce:[&_*]:!animate-none motion-reduce:[&_*]:!transition-none',
-        'mobile:h-[calc(100dvh-60px)] mobile:grid-rows-[1fr_2.4em] mobile:text-[12px]',
+        'mobile:h-[calc(100dvh-60px)] mobile:grid-rows-[1fr_2.4em] mobile:text-[13px]',
       )}
     >
       <div className="flex items-center border-b border-solid border-[#2a2a2a] bg-[#181818] px-[1em] font-[system-ui] text-[0.92em] text-[#9d9d9d] mobile:hidden">
