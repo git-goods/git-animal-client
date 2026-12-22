@@ -17,7 +17,12 @@
     "dev": "Dev",
     "language": "Language",
     "notification": "Notification",
-    "game": "Game"
+    "game": "Game",
+    "event": "Event",
+    "event-pill": "🎄 Free Christmas pet draw · until 12/31 →",
+    "event-popup-title": "5 limited Christmas pets. One free draw.",
+    "event-popup-cta": "Draw now →",
+    "event-popup-later": "Not today"
   },
   "NotFound": {
     "title": "Not Found 🤔",
@@ -37,6 +42,7 @@
     "christmas-line2": "Draw a Christmas pet now!",
     "christmas-go-mypage": "Go To Mypage ->",
     "christmas-login": "Login ->",
+    "christmas-draw": "Draw Christmas Pet ->",
     "christmas-hint-qr": "Tap the tree to see QR code",
     "christmas-hint-tree": "Tap to see the tree"
   },
@@ -250,7 +256,9 @@
   },
   "Event": {
     "Xmas2026": {
-      "share-tail": "Christmas pets that live in your GitHub README. Free draw until 12/31"
+      "share-tail": "Christmas pets that live in your GitHub README. Free draw until 12/31",
+      "og-title": "GitAnimals Christmas Event 🎄",
+      "og-description": "Draw one of 5 limited Christmas pets. Until 12/31."
     },
     "event-end": "Event has ended.",
     "Halloween": {

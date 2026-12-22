@@ -31,7 +31,7 @@ export default async function HomePage({
 
   return (
     <>
-      <GNB mobileHideAtTop />
+      <GNB mobileHideAtTop dark eventPill={false} />
       <main>
         <ChristmasAsciiContent />
         <ErrorBoundary

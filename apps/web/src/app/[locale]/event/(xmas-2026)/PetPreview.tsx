@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@gitanimals/ui-tailwind';
 
+import { DrawsLog } from './DrawsLog';
 import type { XmasPet } from './event';
 import { petCaption } from './event';
 import { petFile } from './Explorer';
@@ -80,42 +81,45 @@ export function PetPreview({
       <span className="absolute left-0 top-0 px-[1em] py-[0.6em] font-[system-ui] text-[0.8em] tracking-[0.06em] text-[#8b8b8b]">
         PREVIEW · {petFile(selected)}
       </span>
-      <pre className={C.dim}>+------------------------------+</pre>
-      <div className="my-[0.6em] flex items-end justify-center">
-        <PetImg type={selected} size={190} />
-      </div>
-      <pre className={C.dim}>+------------------------------+</pre>
-      <pre className={cn('mt-[0.6em]', selected === 'POLAR_BEAR' && C.canary)}>{petCaption(selected)}</pre>
-      <div className={cn('mt-[0.3em] flex items-center gap-[0.6em]', C.dim)}>
-        <button
-          type="button"
-          className={PAGER}
-          aria-label="previous pet (←)"
-          onClick={() => onSelect(SHOWCASE[prevIndex(index, SHOWCASE.length)])}
-        >
-          ◀
-        </button>
-        {SHOWCASE.map((type, i) => (
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center">
+        <pre className={C.dim}>+------------------------------+</pre>
+        <div className="my-[0.6em] flex items-end justify-center">
+          <PetImg type={selected} size={190} />
+        </div>
+        <pre className={C.dim}>+------------------------------+</pre>
+        <pre className={cn('mt-[0.6em]', selected === 'POLAR_BEAR' && C.canary)}>{petCaption(selected)}</pre>
+        <div className={cn('mt-[0.3em] flex items-center gap-[0.6em]', C.dim)}>
           <button
-            key={type}
             type="button"
             className={PAGER}
-            aria-label={type}
-            aria-current={i === index}
-            onClick={() => onSelect(type)}
+            aria-label="previous pet (←)"
+            onClick={() => onSelect(SHOWCASE[prevIndex(index, SHOWCASE.length)])}
           >
-            {i === index ? '●' : '○'}
+            ◀
           </button>
-        ))}
-        <button
-          type="button"
-          className={PAGER}
-          aria-label="next pet (→)"
-          onClick={() => onSelect(SHOWCASE[nextIndex(index, SHOWCASE.length)])}
-        >
-          ▶
-        </button>
+          {SHOWCASE.map((type, i) => (
+            <button
+              key={type}
+              type="button"
+              className={PAGER}
+              aria-label={type}
+              aria-current={i === index}
+              onClick={() => onSelect(type)}
+            >
+              {i === index ? '●' : '○'}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={PAGER}
+            aria-label="next pet (→)"
+            onClick={() => onSelect(SHOWCASE[nextIndex(index, SHOWCASE.length)])}
+          >
+            ▶
+          </button>
+        </div>
       </div>
+      <DrawsLog />
     </aside>
   );
 }

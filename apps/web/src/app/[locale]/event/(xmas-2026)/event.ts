@@ -61,3 +61,12 @@ export const shareText = (pet: string, tail: string) => `$ ./draw.sh\n> ${petCap
 // 공유 링크 ?pet= 이 목록에 있는 펫이면 그 펫의 OG 카드. 아니면 undefined(레이아웃 기본 이미지).
 export const petOgImage = (pet?: string) =>
   XMAS_PETS.some((p) => p.type === pet) ? `/event/${XMAS_2026.code}/og-${pet}.png` : undefined;
+
+// draws.log 의 상대 시각. usedAt·now 는 초(서버가 epoch 초를 준다).
+export const drawAgo = (usedAt: number, now: number) => {
+  const s = Math.max(0, now - usedAt);
+  if (s < 60) return 'now';
+  if (s < 3600) return `${Math.floor(s / 60)}m`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h`;
+  return `${Math.floor(s / 86400)}d`;
+};

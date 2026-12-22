@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { getDrawnPets, getDrawPhase, petOgImage, shareText, withUtm, XMAS_PETS } from './event';
+import { drawAgo, getDrawnPets, getDrawPhase, petOgImage, shareText, withUtm, XMAS_PETS } from './event';
 
 const before = new Date('2026-12-31T23:59:59+09:00');
 const after = new Date('2027-01-01T00:00:00+09:00');
@@ -58,4 +58,16 @@ describe('petOgImage', () => {
     expect(petOgImage(undefined)).toBeUndefined();
     expect(petOgImage('../x')).toBeUndefined();
   });
+});
+
+describe('drawAgo', () => {
+  const now = 1_000_000;
+  test('1분 안은 now', () => expect(drawAgo(now - 59.9, now)).toBe('now'));
+  test('분·시간·일 단위', () => {
+    expect(drawAgo(now - 60, now)).toBe('1m');
+    expect(drawAgo(now - 3599, now)).toBe('59m');
+    expect(drawAgo(now - 3600, now)).toBe('1h');
+    expect(drawAgo(now - 86400 * 2, now)).toBe('2d');
+  });
+  test('서버 시계가 조금 빨라도 now', () => expect(drawAgo(now + 5, now)).toBe('now'));
 });
