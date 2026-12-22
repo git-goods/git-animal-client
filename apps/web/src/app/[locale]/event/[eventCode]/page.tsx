@@ -13,7 +13,8 @@ import { petOgImage, XMAS_2026 } from '../(xmas-2026)/event';
 type EventInfo = {
   endTime: Date;
   Content: ComponentType;
-  footerColor: string;
+  // 없으면 사이트 푸터를 붙이지 않는다(XMAS_2026 은 터미널 한 화면으로 끝낸다)
+  footerColor?: string;
   // 자체 종료 화면을 그리는 이벤트는 공용 종료 오버레이를 띄우지 않는다.
   hideEndOverlay?: boolean;
   // 공유 링크의 쿼리(?pet= 등)와 언어로 링크 미리보기 이미지를 고른다. undefined 면 기본 og-image.png
@@ -28,7 +29,6 @@ const EVENT_INFO: Record<string, EventInfo> = {
   XMAS_2026: {
     endTime: XMAS_2026.endAt,
     Content: Xmas2026Content,
-    footerColor: '#0D0D0F',
     hideEndOverlay: true,
     ogImage: ({ pet }, locale) =>
       petOgImage(typeof pet === 'string' ? pet : undefined) ??
@@ -92,9 +92,11 @@ async function EventPage({ params }: { params: Params }) {
     <div>
       <Content />
       {isEndEvent && !hideEndOverlay && <EventEndOverlay />}
-      <div style={{ backgroundColor: footerColor ?? 'black' }}>
-        <Footer />
-      </div>
+      {footerColor && (
+        <div style={{ backgroundColor: footerColor }}>
+          <Footer />
+        </div>
+      )}
     </div>
   );
 }
