@@ -1,5 +1,7 @@
 import type { Inbox } from '@gitanimals/api';
 
+import { XMAS_2026 } from '@/app/[locale]/event/(xmas-2026)/event';
+
 const MAIN_IMAGE = 'https://avatars.githubusercontent.com/u/171903401?s=200&v=4';
 
 export const INBOX_NOTICE: Inbox[] = [
@@ -23,14 +25,19 @@ export const INBOX_NOTICE: Inbox[] = [
     status: 'UNREAD',
     publishedAt: '',
   },
-  // {
-  //   id: '2',
-  //   image: MAIN_IMAGE,
-  //   title: 'event-christmas-title',
-  //   body: 'event-christmas-body',
-  //   redirectTo: '/event/CHRISTMAS_2024',
-  //   type: 'NOTICE',
-  //   status: 'UNREAD',
-  //   publishedAt: '',
-  // },
+  // 크리스마스 이벤트 기간에만
+  ...(Date.now() < XMAS_2026.endAt.getTime()
+    ? [
+        {
+          id: '2',
+          image: MAIN_IMAGE,
+          title: 'event-christmas-title',
+          body: 'event-christmas-body',
+          redirectTo: `/event/${XMAS_2026.code}`,
+          type: 'NOTICE',
+          status: 'UNREAD',
+          publishedAt: '',
+        } satisfies Inbox,
+      ]
+    : []),
 ];

@@ -17,7 +17,8 @@
     "dev": "Dev",
     "language": "Language",
     "notification": "Notification",
-    "game": "Game"
+    "game": "Game",
+    "event": "Event"
   },
   "NotFound": {
     "title": "Not Found 🤔",
@@ -37,6 +38,7 @@
     "christmas-line2": "Draw a Christmas pet now!",
     "christmas-go-mypage": "Go To Mypage ->",
     "christmas-login": "Login ->",
+    "christmas-draw": "Draw Christmas Pet ->",
     "christmas-hint-qr": "Tap the tree to see QR code",
     "christmas-hint-tree": "Tap to see the tree"
   },

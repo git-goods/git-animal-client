@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { GamepadIcon, HouseIcon, ShoppingCartIcon } from 'lucide-react';
+import { GamepadIcon, HouseIcon, ShoppingCartIcon, TreePineIcon } from 'lucide-react';
+
+import { XMAS_2026 } from '@/app/[locale]/event/(xmas-2026)/event';
 
 export interface NavMenu {
   label: string;
@@ -26,4 +28,9 @@ export const LOGIN_NAV_MENU_LIST: NavMenu[] = [
   },
 ] as const;
 
-export const NON_LOGIN_NAV_MENU_LIST: NavMenu[] = [] as const;
+// 로그인 여부와 무관하게 보이는 메뉴. 크리스마스 이벤트는 마감(12/31)까지만.
+// ponytail: 모듈을 읽을 때 한 번 판단한다. 마감 직후 열린 탭엔 남지만 이벤트 페이지가 종료 화면을 보여 준다
+export const NON_LOGIN_NAV_MENU_LIST: NavMenu[] =
+  Date.now() < XMAS_2026.endAt.getTime()
+    ? [{ label: 'event', href: `/event/${XMAS_2026.code}`, icon: <TreePineIcon size={20} color="#9295A1" /> }]
+    : [];
