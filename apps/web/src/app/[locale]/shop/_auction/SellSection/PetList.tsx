@@ -48,4 +48,5 @@ function PetList(props: Props) {
 
 export default PetList;
 
-const listContainerStyle = 'flex flex-wrap max-h-[582px] overflow-y-scroll gap-[4px] mobile:max-h-[347px]';
+const listContainerStyle =
+  'flex flex-wrap content-start flex-1 min-h-0 overflow-y-auto gap-[4px] mobile:flex-none mobile:max-h-[347px]';
