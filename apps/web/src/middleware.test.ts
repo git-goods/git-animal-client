@@ -23,3 +23,17 @@ describe('위치 기반 첫 진입 언어', () => {
     expect(res.headers.get('location')).toContain('/en-US');
   });
 });
+
+describe('리캡 공개 범위', () => {
+  const visit = (path: string) => middleware(new NextRequest(`https://www.gitanimals.org${path}`));
+
+  it('남의 리캡은 로그인 없이 열린다', async () => {
+    const res = await visit('/ko-KR/recap/sumi-0011');
+    expect(res.headers.get('location')).toBeNull();
+  });
+
+  it('/recap 은 로그인 뒤 돌아오게 홈으로 보낸다', async () => {
+    const res = await visit('/ko-KR/recap');
+    expect(res.headers.get('location')).toContain('callbackUrl=%2Fko-KR%2Frecap');
+  });
+});
