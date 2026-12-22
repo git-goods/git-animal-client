@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { drawCode, phaseLines, pointsOffer, resultLabel, terminalState } from './terminalLines';
+import { drawCode, phaseLines, pointsOffer, resultLabel, runCommand, terminalState } from './terminalLines';
 
 const texts = (...args: Parameters<typeof phaseLines>) => phaseLines(...args).map((l) => l.text);
 
@@ -48,4 +48,27 @@ describe('pointsOffer', () => {
   test('모자라면 부족하다고만 알린다', () =>
     expect(pointsOffer(1500)).toEqual({ canDraw: false, text: 'need 2,000P to draw again · you have 1,500P' }));
   test('포인트를 아직 모르면 아무것도 안 보인다', () => expect(pointsOffer(undefined)).toBeNull());
+});
+
+describe('runCommand', () => {
+  const ctx = { username: 'octocat' };
+  const out = (cmd: string) => {
+    const r = runCommand(cmd, ctx);
+    return 'lines' in r ? r.lines.map((l) => l.text) : r;
+  };
+  test('뽑기 명령은 화면이 뽑기를 돌리게 넘긴다', () => {
+    expect(runCommand('./draw.sh', ctx)).toEqual({ action: 'draw' });
+    expect(runCommand('  draw  ', ctx)).toEqual({ action: 'draw' });
+    expect(runCommand('./draw.sh --points', ctx)).toEqual({ action: 'points' });
+    expect(runCommand('clear', ctx)).toEqual({ action: 'clear' });
+  });
+  test('help 는 쓸 수 있는 명령을 보여 준다', () =>
+    expect(out('help')).toContain('  ./draw.sh     draw a christmas pet'));
+  test('ls, whoami', () => {
+    expect(out('ls')).toEqual(['README.md  draw.sh  pets/  tree.ascii']);
+    expect(out('whoami')).toEqual(['octocat']);
+    expect(runCommand('whoami', { username: null })).toEqual({ lines: [{ text: 'guest', tone: 'plain' }] });
+  });
+  test('빈 입력은 프롬프트만', () => expect(out('   ')).toEqual([]));
+  test('모르는 명령은 zsh 처럼', () => expect(out('rm -rf /')).toEqual(['zsh: command not found: rm']));
 });
