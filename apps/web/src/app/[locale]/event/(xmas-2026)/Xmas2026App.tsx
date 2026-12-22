@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import { cn } from '@gitanimals/ui-tailwind';
+import { Blocks, Files, GitBranch, Play, Search } from 'lucide-react';
 
 import { BottomPanel, type PanelTab } from './BottomPanel';
 import { DrawShView, ReadmeView } from './CodeViews';
@@ -72,14 +73,20 @@ export function Xmas2026App() {
 
       <div className="grid min-h-0 grid-cols-[3.4%_14%_minmax(0,1fr)_25%] mobile:block mobile:overflow-hidden">
         <div
-          className="flex flex-col items-center gap-[1.4em] border-r border-solid border-[#2a2a2a] bg-[#181818] pt-[1em] text-[1.25em] text-[#6e6e6e] mobile:hidden"
+          className="flex flex-col border-r border-solid border-[#2a2a2a] bg-[#181818] pt-[0.4em] text-[#858585] mobile:hidden"
           aria-hidden
         >
-          <span className="border-l-2 border-solid border-[#7dff9b] pl-[0.3em] text-white">❐</span>
-          <span>⌕</span>
-          <span>⑂</span>
-          <span>▷</span>
-          <span>⧉</span>
+          {[Files, Search, GitBranch, Play, Blocks].map((Icon, i) => (
+            <span
+              key={i}
+              className={cn(
+                'flex justify-center border-0 border-l-2 border-solid border-transparent py-[0.7em]',
+                i === 0 && 'border-[#7dff9b] text-white',
+              )}
+            >
+              <Icon className="size-[1.6em]" strokeWidth={1.5} />
+            </span>
+          ))}
         </div>
 
         <Explorer selected={selected} onSelectPet={(type) => selectPet(type)} onOpen={openFile} />
