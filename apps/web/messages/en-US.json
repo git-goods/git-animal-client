@@ -18,7 +18,8 @@
     "language": "Language",
     "notification": "Notification",
     "game": "Game",
-    "event": "Event"
+    "event": "Event",
+    "event-pill": "🎄 Free Christmas pet draw · until 12/31 →"
   },
   "NotFound": {
     "title": "Not Found 🤔",

@@ -35,7 +35,7 @@ async function ShopPage({
 
   return (
     <div>
-      <GNB />
+      <GNB dark />
       <FloatingPointSection />
       <main>
         <PetGotcha />
