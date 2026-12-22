@@ -1,6 +1,7 @@
 import { JetBrains_Mono } from 'next/font/google';
 import { getTranslations } from 'next-intl/server';
 
+import { XMAS_2026 } from '@/app/[locale]/event/(xmas-2026)/event';
 import { getServerAuth } from '@/auth';
 
 import { AsciiCta } from './AsciiCta';
@@ -14,6 +15,8 @@ const QR_LINK = 'https://www.gitanimals.org';
 export async function ChristmasAsciiContent() {
   const [session, t] = await Promise.all([getServerAuth(), getTranslations('Landing')]);
   const isAuth = Boolean(session);
+  // 이벤트 기간엔 "크리스마스 펫을 뽑아보세요" 문구 바로 아래 버튼이 이벤트 페이지로 간다
+  const eventOpen = Date.now() < XMAS_2026.endAt.getTime();
 
   return (
     <section
@@ -28,7 +31,11 @@ export async function ChristmasAsciiContent() {
           <span className="animate-[blink_1s_steps(1)_infinite] motion-reduce:animate-none">_</span>
         </p>
         <div className="mobile:mt-auto">
-          <AsciiCta isAuth={isAuth} label={isAuth ? t('christmas-go-mypage') : t('christmas-login')} />
+          {eventOpen ? (
+            <AsciiCta isAuth={isAuth} href={`/event/${XMAS_2026.code}`} label={t('christmas-draw')} />
+          ) : (
+            <AsciiCta isAuth={isAuth} label={isAuth ? t('christmas-go-mypage') : t('christmas-login')} />
+          )}
         </div>
       </div>
 

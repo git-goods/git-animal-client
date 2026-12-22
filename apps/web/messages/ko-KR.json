@@ -17,7 +17,8 @@
     "language": "언어",
     "notification": "알림",
     "guild": "길드",
-    "game": "게임"
+    "game": "게임",
+    "event": "이벤트"
   },
   "NotFound": {
     "title": "Not Found 🤔",
@@ -54,6 +55,7 @@
     "christmas-line2": "지금 크리스마스 펫을 뽑아보세요!",
     "christmas-go-mypage": "마이페이지로 ->",
     "christmas-login": "로그인 ->",
+    "christmas-draw": "크리스마스 펫 뽑기 ->",
     "christmas-hint-qr": "트리를 누르면 QR 이 보여요",
     "christmas-hint-tree": "누르면 트리로 돌아가요"
   },

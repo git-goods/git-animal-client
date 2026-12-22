@@ -24,10 +24,11 @@ function AsciiBox({ label }: { label: string }) {
 const boxClass =
   'pointer-events-auto m-0 w-fit whitespace-pre font-[inherit] text-[18px] leading-[1.25] text-brand-canary [text-shadow:0_0_8px_rgba(252,253,156,0.5)] transition-colors hover:bg-brand-canary hover:text-black hover:[text-shadow:none] mobile:text-[clamp(12px,3.4vw,16px)]';
 
-export function AsciiCta({ isAuth, label }: { isAuth: boolean; label: string }) {
-  if (isAuth) {
+// href 를 주면 로그인 여부와 무관하게 그곳으로 보낸다(이벤트 페이지는 로그인을 스스로 처리한다)
+export function AsciiCta({ isAuth, label, href }: { isAuth: boolean; label: string; href?: string }) {
+  if (href || isAuth) {
     return (
-      <Link href="/mypage" className="pointer-events-auto">
+      <Link href={href ?? '/mypage'} className="pointer-events-auto">
         <AsciiBox label={label} />
       </Link>
     );
