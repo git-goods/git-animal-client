@@ -303,14 +303,15 @@ function ResultBlock({ pet, username }: { pet: string; username: string | null }
 
   return (
     <>
-      <pre>
+      {/* 모바일은 위 결과 카드가 같은 내용을 크게 보여 줘서 숨긴다 */}
+      <pre className="mobile:hidden">
         {legendary ? (
           <span className={C.gold}>!!! LEGENDARY — you got POLAR_BEAR ★ (1%) !!!</span>
         ) : (
           <span className={C.grn}>✔ you got a new pet!</span>
         )}
       </pre>
-      <div className="mb-[0.2em] mt-[0.4em] flex items-end gap-[1.4em]">
+      <div className="mb-[0.2em] mt-[0.4em] flex items-end gap-[1.4em] mobile:hidden">
         <PetImg type={pet} size={120} />
         <pre>
           <span className={cn('text-[1.2em]', C.canary)}>{pet}</span>
