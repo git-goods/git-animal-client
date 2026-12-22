@@ -7,7 +7,7 @@ import { ChristmasContent } from '../(christmas)';
 import { EventEndOverlay } from '../(common)/EventEndOverlay';
 import { HalloweenContent } from '../(halloween)/Content';
 import { Xmas2026Content } from '../(xmas-2026)';
-import { XMAS_2026 } from '../(xmas-2026)/event';
+import { petOgImage, XMAS_2026 } from '../(xmas-2026)/event';
 
 type EventInfo = {
   endTime: Date;
@@ -48,6 +48,16 @@ const EVENT_INFO: Record<string, EventInfo> = {
 
 interface Params {
   eventCode: string;
+}
+
+// 결과 공유 링크(?pet=POLAR_BEAR)만 그 펫 카드로 미리보기를 바꾼다. 나머지는 레이아웃의 기본 OG.
+export function generateMetadata({ params, searchParams }: { params: Params; searchParams: { pet?: string } }) {
+  const image = params.eventCode === XMAS_2026.code ? petOgImage(searchParams.pet) : undefined;
+  if (!image) return {};
+  return {
+    openGraph: { images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', images: [image] },
+  };
 }
 
 async function EventPage({ params }: { params: Params }) {

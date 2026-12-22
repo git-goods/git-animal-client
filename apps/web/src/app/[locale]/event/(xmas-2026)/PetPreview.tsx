@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@gitanimals/ui-tailwind';
 
 import type { XmasPet } from './event';
-import { XMAS_PETS } from './event';
+import { petCaption } from './event';
 import { petFile } from './Explorer';
 import { PetImg } from './PetImg';
 import { nextIndex, prevIndex } from './petOrder';
@@ -18,11 +18,6 @@ export const SHOWCASE: XmasPet[] = [
   'GINGERBREAD_DOT',
   'GINGERBREAD_ICING',
 ];
-
-export const petCaption = (type: string) => {
-  const info = XMAS_PETS.find((p) => p.type === type);
-  return info ? `${type}${info.rarity === 'legendary' ? ' ★' : ''} ${info.rate}%` : type;
-};
 
 const PAGER = 'cursor-pointer px-[0.15em] hover:text-white focus-visible:text-white';
 const ROTATE_MS = 3000;

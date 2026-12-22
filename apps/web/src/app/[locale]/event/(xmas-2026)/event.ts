@@ -49,3 +49,15 @@ export function withUtm(url: string, utm: { source: string; medium: string; cont
   if (utm.content) u.searchParams.set('utm_content', utm.content);
   return u.toString();
 }
+
+export const petCaption = (type: string) => {
+  const info = XMAS_PETS.find((p) => p.type === type);
+  return info ? `${type}${info.rarity === 'legendary' ? ' ★' : ''} ${info.rate}%` : type;
+};
+
+// 결과 공유 문구. 끝 줄(tail)은 사이트 언어 메시지(Event.Xmas2026.share-tail)에서 받는다.
+export const shareText = (pet: string, tail: string) => `$ ./draw.sh\n> ${petCaption(pet)}\n\n${tail}`;
+
+// 공유 링크 ?pet= 이 목록에 있는 펫이면 그 펫의 OG 카드. 아니면 undefined(레이아웃 기본 이미지).
+export const petOgImage = (pet?: string) =>
+  XMAS_PETS.some((p) => p.type === pet) ? `/event/${XMAS_2026.code}/og-${pet}.png` : undefined;

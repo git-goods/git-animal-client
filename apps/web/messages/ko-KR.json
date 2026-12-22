@@ -250,6 +250,9 @@
     }
   },
   "Event": {
+    "Xmas2026": {
+      "share-tail": "GitHub README에 사는 크리스마스 펫, 12/31까지 무료 1회"
+    },
     "event-end": "이벤트가 종료되었습니다.",
     "Halloween": {
       "description": "할로윈이 Gitanimals에 찾아왔어요.\n공짜 할로윈 펫을 뽑아보세요!",
