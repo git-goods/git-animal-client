@@ -13,7 +13,7 @@ import { asciiBox } from '../../landing/(christmas-ascii)/layout';
 import { shareText, withUtm, XMAS_2026, XMAS_PETS } from './event';
 import { PetImg } from './PetImg';
 import { C, TEXT_BTN } from './styles';
-import { ctaLabel, phaseLines, resultLabel } from './terminalLines';
+import { ctaLabel, phaseLines, resultLabel, runCommand } from './terminalLines';
 import { useDrawFlow } from './useDrawFlow';
 
 type LogLine = { cls?: string; node: ReactNode };
@@ -28,18 +28,24 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
   const logRef = useRef<LogLine[]>([]);
   const [result, setResult] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const [shell, setShell] = useState<LogLine[]>([]);
+  const [input, setInput] = useState('');
   const user = flow.username ?? 'guest';
   const prompt = `${user}@gitanimals xmas-2026 % `;
   const view = flow.view;
-  const label = busy || view === 'loading' || view === 'error' ? null : ctaLabel(view, flow.starred);
+  const idle = !busy && view !== 'loading' && view !== 'error';
+  const freeLabel = idle ? ctaLabel(view, flow.starred) : null;
+  // 무료를 다 썼으면 포인트 뽑기가 같은 버튼·Enter 자리를 쓴다
+  const points = idle && !freeLabel && flow.offer?.canDraw;
+  const label = freeLabel ?? (points ? 'DRAW AGAIN WITH 2,000P' : null);
 
   // 페이지 전체가 아니라 터미널 칸만 맨 아래로 내린다
   useEffect(() => {
     const pane = bottomRef.current?.closest('[data-pane]');
     if (pane) pane.scrollTop = pane.scrollHeight;
-  }, [log, result, view]);
+  }, [log, result, view, shell]);
 
-  const start = async () => {
+  const start = async (usePoints = points) => {
     if (busy || flow.pending) return;
     // 로그인 이동·별 누르러 가기는 연출 없이 바로
     if (view === 'guest' || (view === 'bonus' && !flow.starred)) {
@@ -63,14 +69,15 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     logRef.current = [];
     commit();
     onStart();
-    const request = flow.draw();
+    setShell([]);
+    const request = usePoints ? flow.drawPoints() : flow.draw();
     let settled = false;
     request.finally(() => {
       settled = true;
     });
 
     const typing = push({ cls: C.dim, node: prompt });
-    const cmd = './draw.sh';
+    const cmd = usePoints ? './draw.sh --points' : './draw.sh';
     for (let i = 1; i <= cmd.length && !fast; i++) {
       typing({ cls: C.dim, node: prompt + cmd.slice(0, i) });
       await wait(28);
@@ -129,6 +136,28 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     onResult(outcome.pet);
   };
 
+  const run = (raw: string) => {
+    const res = runCommand(raw, { username: flow.username });
+    const echo: LogLine = { cls: C.dim, node: prompt + raw };
+    const say = (...lines: LogLine[]) => setShell((prev) => [...prev, echo, ...lines]);
+    if ('lines' in res)
+      return say(...res.lines.map((l) => ({ cls: l.tone === 'plain' ? undefined : C[l.tone], node: l.text })));
+    if (res.action === 'clear') {
+      logRef.current = [];
+      setLog([]);
+      setResult(null);
+      setShell([]);
+      return;
+    }
+    if (res.action === 'points') {
+      if (flow.offer?.canDraw) return void start(true);
+      return say({ cls: C.red, node: flow.offer?.text ?? 'error: use your free draw first (./draw.sh)' });
+    }
+    if (freeLabel) return void start(false);
+    if (flow.offer?.canDraw) return say({ node: 'free draws used. try ./draw.sh --points' });
+    say({ cls: C.dim, node: 'nothing to draw right now.' });
+  };
+
   // Tab 으로 옮긴 포커스인지 기억한다. 마우스로 누른 버튼에 남은 포커스는 Enter 를 막지 않는다
   const tabFocusRef = useRef(false);
   useEffect(() => {
@@ -185,6 +214,12 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
                 {l.text}
               </pre>
             ))}
+          {idle && !freeLabel && flow.offer && (
+            <>
+              <br />
+              <pre className={flow.offer.canDraw ? C.c : C.dim}>{flow.offer.text}</pre>
+            </>
+          )}
           {flow.error && <pre className={C.red}>{flow.error}</pre>}
           {label && (
             <>
@@ -205,8 +240,33 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
             </>
           )}
           <br />
-          {/* ponytail: 입력은 안 받는다. 깜빡이는 커서는 입력칸으로 오해해서 뺐다. 진짜 셸은 고도화 때 */}
-          <pre className={C.dim}>{prompt}</pre>
+          {shell.map((line, i) => (
+            <pre key={i} className={line.cls}>
+              {line.node}
+            </pre>
+          ))}
+          <form
+            className="flex"
+            onSubmit={(e) => {
+              e.preventDefault();
+              run(input);
+              setInput('');
+            }}
+          >
+            <label htmlFor="x26-shell" className={cn('whitespace-pre', C.dim)}>
+              {prompt}
+            </label>
+            <input
+              id="x26-shell"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              placeholder="type help"
+              className="min-w-0 flex-1 border-0 bg-transparent p-0 text-inherit caret-[#7dff9b] outline-none [font:inherit] placeholder:text-[#555]"
+            />
+          </form>
         </>
       )}
       <div ref={bottomRef} />

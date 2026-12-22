@@ -39,7 +39,8 @@ export const parseGotchaResponse = (response: unknown): PostGotchaResponse => {
 
 export const postGotcha = async (request?: PostGotchaRequest): Promise<PostGotchaResponse> => {
   const response = await safePost(PostGotchaResponseSchema)(
-    `/gotchas?count=${request?.count}`,
+    // 서버는 type 을 쿼리로 읽는다(body 의 gotcha-type 은 무시). 없으면 서버 기본값 DEFAULT
+    `/gotchas?count=${request?.count}${request?.gotchaType ? `&type=${request.gotchaType}` : ''}`,
     request ? convertCamelObjToKebab(request) : undefined,
     {
       headers: {

@@ -2,7 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { couponQueries, renderQueries, useUsingCoupon } from '@gitanimals/react-query';
+import { postGotcha } from '@gitanimals/api';
+import { couponQueries, renderQueries, userQueries, useUsingCoupon } from '@gitanimals/react-query';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { sendMessageToErrorChannel } from '@/apis/slack/sendMessage';
@@ -12,7 +13,7 @@ import { trackEvent } from '@/lib/analytics';
 
 import type { DrawPhase } from './event';
 import { getDrawnPets, getDrawPhase, XMAS_2026 } from './event';
-import { drawCode, terminalState } from './terminalLines';
+import { drawCode, pointsOffer, terminalState } from './terminalLines';
 
 export type DrawOutcome = { pet: string } | null;
 
@@ -29,6 +30,8 @@ export function useDrawFlow() {
     refetchOnWindowFocus: true,
   });
   const { mutateAsync } = useUsingCoupon();
+  // 무료 뽑기를 다 쓴 뒤 포인트 뽑기에만 쓴다
+  const user = useQuery({ ...userQueries.userOptions(), enabled: Boolean(session) });
 
   const pendingRef = useRef(false);
   const [pending, setPending] = useState(false);
@@ -90,5 +93,31 @@ export function useDrawFlow() {
     }
   };
 
-  return { phase, view, drawnPets, starred, pending, error, username, draw };
+  const offer = view === 'done' && user.data ? pointsOffer(Number(user.data.points)) : null;
+
+  // 포인트 2,000P 로 한 번 더. 서버가 마감·잔액을 다시 확인한다
+  const drawPoints = async (): Promise<DrawOutcome> => {
+    if (pendingRef.current || phaseAt(new Date()) !== 'done') return null;
+    pendingRef.current = true;
+    setPending(true);
+    setError(null);
+    try {
+      const res = await postGotcha({ count: 1, gotchaType: XMAS_2026.code });
+      const pet = res.gotchaResults[0].name;
+      trackEvent(XMAS_2026.code, { type: 'points-success', pet });
+      return { pet };
+    } catch (e) {
+      const err = e as Error;
+      setError('error: point draw failed — your points were not used. try again');
+      sendMessageToErrorChannel(`이벤트 포인트 뽑기 실패, 사용자: ${username}\n${err.message} ${err.name}`);
+      trackEvent(XMAS_2026.code, { type: 'points-error' });
+      return null;
+    } finally {
+      void queryClient.invalidateQueries({ queryKey: userQueries.allKey() });
+      pendingRef.current = false;
+      setPending(false);
+    }
+  };
+
+  return { phase, view, drawnPets, starred, pending, error, username, draw, offer, drawPoints };
 }
