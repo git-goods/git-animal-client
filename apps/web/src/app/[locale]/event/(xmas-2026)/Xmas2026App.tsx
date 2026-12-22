@@ -6,11 +6,12 @@ import { Blocks, Files, GitBranch, Play, Search } from 'lucide-react';
 
 import { BottomPanel, type PanelTab } from './BottomPanel';
 import { DrawShView, ReadmeView } from './CodeViews';
-import { useDrawStats } from './DrawsLog';
+import { DrawsLog, useDrawStats } from './DrawsLog';
 import { EditorTabs } from './EditorTabs';
 import type { XmasPet } from './event';
 import { XMAS_2026, XMAS_PETS } from './event';
 import { Explorer, type FileOpen, petFile } from './Explorer';
+import { MobileHero } from './MobileHero';
 import { PetPreview, PetSvgView } from './PetPreview';
 import { C } from './styles';
 import { Terminal } from './Terminal';
@@ -95,11 +96,11 @@ export function Xmas2026App() {
 
         <main
           className={cn(
-            'grid min-h-0 [transition:grid-template-rows_0.5s_ease] mobile:block mobile:h-full mobile:group-data-[m=pets]/x26:hidden',
+            'grid min-h-0 [transition:grid-template-rows_0.5s_ease] mobile:flex mobile:h-full mobile:flex-col mobile:group-data-[m=pets]/x26:hidden',
             expanded ? 'grid-rows-[34%_66%]' : 'grid-rows-[56%_44%]',
           )}
         >
-          <div className="grid min-h-0 grid-cols-[52%_48%] border-b border-solid border-[#2a2a2a] mobile:block mobile:h-full mobile:border-0 mobile:group-data-[m=draw]/x26:hidden">
+          <div className="grid min-h-0 grid-cols-[52%_48%] border-b border-solid border-[#2a2a2a] mobile:block mobile:min-h-0 mobile:flex-1 mobile:border-0 mobile:group-data-[m=draw]/x26:hidden">
             <div className={cn(GROUP, 'border-r border-solid border-[#2a2a2a] mobile:hidden')}>
               <EditorTabs<LeftTab>
                 tabs={[
@@ -155,6 +156,7 @@ export function Xmas2026App() {
             </div>
           </div>
 
+          <MobileHero selected={selected} onPick={(type) => selectPet(type)} />
           <BottomPanel
             tab={panel}
             onTab={setPanel}
@@ -168,6 +170,10 @@ export function Xmas2026App() {
               />
             }
           />
+          {/* 모바일 0:draw 는 터미널 아래가 비어서 다른 사람 뽑기 기록을 둔다(데스크톱은 진열대 아래) */}
+          <div className="hidden flex-none mobile:group-data-[m=draw]/x26:block">
+            <DrawsLog />
+          </div>
         </main>
 
         <PetPreview selected={selected} selectedAt={selectedAt} onRotate={rotate} onSelect={selectPet} flash={flash} />

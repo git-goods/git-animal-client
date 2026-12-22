@@ -20,7 +20,13 @@ export function phaseLines(phase: DrawPhase, drawnPets: string[] = []): Line[] {
       ];
     case 'done':
       return [
-        { text: `error: already drawn (${drawnPets.join(', ')})`, tone: 'red' },
+        { text: `✔ all draws used. you got ${drawnPets.length} christmas pets`, tone: 'grn' },
+        ...drawnPets.map(
+          (pet): Line => ({
+            text: `  · ${pet}${pet === 'POLAR_BEAR' ? ' ★' : ''}`,
+            tone: pet === 'POLAR_BEAR' ? 'canary' : 'plain',
+          }),
+        ),
         { text: 'your pets are waiting at gitanimals.org/mypage', tone: 'dim' },
       ];
     case 'ended':

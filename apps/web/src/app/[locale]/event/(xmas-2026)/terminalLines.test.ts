@@ -6,8 +6,16 @@ const texts = (...args: Parameters<typeof phaseLines>) => phaseLines(...args).ma
 
 test('guest 는 login required 줄을 낸다', () => expect(texts('guest')).toContain('error: login required'));
 test('ended 는 종료 줄', () => expect(texts('ended')).toContain('error: event XMAS_2026 has ended.'));
-test('done 은 이미 뽑은 펫을 보여 준다', () =>
-  expect(texts('done', ['GINGERBREAD_ICING'])).toContain('error: already drawn (GINGERBREAD_ICING)'));
+test('done 은 오류가 아니라 받은 펫 목록이다(한 줄에 하나)', () => {
+  const lines = phaseLines('done', ['GINGERBREAD_ICING', 'POLAR_BEAR']);
+  expect(lines.map((l) => l.text)).toEqual([
+    '✔ all draws used. you got 2 christmas pets',
+    '  · GINGERBREAD_ICING',
+    '  · POLAR_BEAR ★',
+    'your pets are waiting at gitanimals.org/mypage',
+  ]);
+  expect(lines.some((l) => l.tone === 'red')).toBe(false);
+});
 test('drawCode', () => {
   expect(drawCode('ready')).toBe('XMAS_2026');
   expect(drawCode('bonus')).toBe('XMAS_2026_STAR_BONUS');

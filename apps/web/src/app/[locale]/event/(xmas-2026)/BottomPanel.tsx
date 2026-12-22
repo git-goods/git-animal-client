@@ -5,7 +5,9 @@ import { cn } from '@gitanimals/ui-tailwind';
 
 import { C } from './styles';
 
-const PANE = 'min-h-0 flex-1 overflow-y-auto px-[1.4em] py-[0.4em] [scrollbar-width:thin]';
+// 모바일은 폭이 좁아 긴 줄(이미 뽑은 펫 목록 등)이 잘리므로 줄바꿈한다
+const PANE =
+  'min-h-0 flex-1 overflow-y-auto px-[1.4em] py-[0.4em] [scrollbar-width:thin] mobile:[&_pre]:whitespace-pre-wrap mobile:[&_pre]:break-words';
 
 export type PanelTab = 'problems' | 'terminal' | 'debug' | 'ports';
 
@@ -27,7 +29,7 @@ export function BottomPanel({
   terminal: ReactNode;
 }) {
   return (
-    <section className="flex min-h-0 flex-col mobile:h-full mobile:group-data-[m=tree]/x26:hidden">
+    <section className="flex min-h-0 flex-col mobile:flex-1 mobile:group-data-[m=tree]/x26:hidden">
       <div
         className="flex flex-none gap-[1.8em] px-[1.2em] py-[0.5em] font-[system-ui] text-[0.82em] tracking-[0.05em] text-[#8b8b8b] mobile:hidden"
         role="tablist"
