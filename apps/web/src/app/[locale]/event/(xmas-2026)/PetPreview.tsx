@@ -24,6 +24,7 @@ export const petCaption = (type: string) => {
   return info ? `${type}${info.rarity === 'legendary' ? ' ★' : ''} ${info.rate}%` : type;
 };
 
+const PAGER = 'cursor-pointer px-[0.15em] hover:text-white focus-visible:text-white';
 const ROTATE_MS = 3000;
 const PAUSE_MS = 8000;
 
@@ -32,11 +33,13 @@ export function PetPreview({
   selected,
   selectedAt,
   onRotate,
+  onSelect,
   flash,
 }: {
   selected: XmasPet;
   selectedAt: number;
   onRotate: (type: XmasPet) => void;
+  onSelect: (type: XmasPet) => void;
   flash: boolean;
 }) {
   const [, force] = useState(0);
@@ -70,9 +73,36 @@ export function PetPreview({
       </div>
       <pre className={C.dim}>+------------------------------+</pre>
       <pre className={cn('mt-[0.6em]', selected === 'POLAR_BEAR' && C.canary)}>{petCaption(selected)}</pre>
-      <pre className={cn('mt-[0.3em]', C.dim)}>
-        {`◀  ${SHOWCASE.map((_, i) => (i === index ? '●' : '○')).join(' ')}  ▶`}
-      </pre>
+      <div className={cn('mt-[0.3em] flex items-center gap-[0.6em]', C.dim)}>
+        <button
+          type="button"
+          className={PAGER}
+          aria-label="previous pet"
+          onClick={() => onSelect(SHOWCASE[(index + SHOWCASE.length - 1) % SHOWCASE.length])}
+        >
+          ◀
+        </button>
+        {SHOWCASE.map((type, i) => (
+          <button
+            key={type}
+            type="button"
+            className={PAGER}
+            aria-label={type}
+            aria-current={i === index}
+            onClick={() => onSelect(type)}
+          >
+            {i === index ? '●' : '○'}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={PAGER}
+          aria-label="next pet"
+          onClick={() => onSelect(SHOWCASE[nextIndex(index, SHOWCASE.length)])}
+        >
+          ▶
+        </button>
+      </div>
     </aside>
   );
 }

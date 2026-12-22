@@ -5,12 +5,13 @@ import { cn } from '@gitanimals/ui-tailwind';
 export function PetImg({ type, size, className }: { type: string; size: number; className?: string }) {
   return (
     <Image
-      className={cn('block [image-rendering:pixelated]', className)}
+      className={cn('block select-none [image-rendering:pixelated]', className)}
       src={`/event/XMAS_2026/pets/${type}.png`}
       alt={type}
       width={size}
       height={size}
       unoptimized
+      draggable={false}
     />
   );
 }

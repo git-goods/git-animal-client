@@ -161,7 +161,7 @@ export function Xmas2026App() {
           />
         </main>
 
-        <PetPreview selected={selected} selectedAt={selectedAt} onRotate={rotate} flash={flash} />
+        <PetPreview selected={selected} selectedAt={selectedAt} onRotate={rotate} onSelect={selectPet} flash={flash} />
       </div>
 
       <TipToast />

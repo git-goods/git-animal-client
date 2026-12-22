@@ -14,10 +14,10 @@ export async function generateMetadata({ params }: { params: { eventCode: string
   };
 }
 
-function EventLayout({ children }: { children: React.ReactNode }) {
+function EventLayout({ children, params }: { children: React.ReactNode; params: { eventCode: string } }) {
   return (
     <div>
-      <GNB />
+      <GNB dark={params.eventCode === 'XMAS_2026'} />
       {children}
     </div>
   );
