@@ -28,6 +28,7 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
   const logRef = useRef<LogLine[]>([]);
   const [result, setResult] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [shell, setShell] = useState<LogLine[]>([]);
   const [input, setInput] = useState('');
   const user = flow.username ?? 'guest';
@@ -39,10 +40,14 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
   const points = idle && !freeLabel && flow.offer?.canDraw;
   const label = freeLabel ?? (points ? 'DRAW AGAIN WITH 2,000P' : null);
 
-  // 페이지 전체가 아니라 터미널 칸만 맨 아래로 내린다
+  // 페이지 전체가 아니라 터미널 칸만 내린다. 방금 뽑은 결과는 펫이 보이게 결과 블록 맨 위에 맞춘다(모바일은 칸이 낮아 맨 아래로 내리면 펫이 가려진다)
   useEffect(() => {
-    const pane = bottomRef.current?.closest('[data-pane]');
-    if (pane) pane.scrollTop = pane.scrollHeight;
+    const pane = bottomRef.current?.closest<HTMLElement>('[data-pane]');
+    if (!pane) return;
+    const block = result && shell.length === 0 ? resultRef.current : null;
+    pane.scrollTop = block
+      ? pane.scrollTop + block.getBoundingClientRect().top - pane.getBoundingClientRect().top
+      : pane.scrollHeight;
   }, [log, result, view, shell]);
 
   const start = async (usePoints = points) => {
@@ -200,7 +205,11 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
           {line.node}
         </pre>
       ))}
-      {result && <ResultBlock pet={result} username={flow.username} />}
+      {result && (
+        <div ref={resultRef}>
+          <ResultBlock pet={result} username={flow.username} />
+        </div>
+      )}
       {!busy && (
         <>
           {log.length === 0 && !result && <pre className={C.dim}>{`${prompt}./draw.sh`}</pre>}
