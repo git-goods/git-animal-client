@@ -1,0 +1,270 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { cn } from '@gitanimals/ui-tailwind';
+import { toast } from 'sonner';
+
+import { Link } from '@/i18n/routing';
+
+import { asciiBox } from '../../landing/(christmas-ascii)/layout';
+
+import { withUtm, XMAS_2026, XMAS_PETS } from './event';
+import { PetImg } from './PetImg';
+import { C, TEXT_BTN } from './styles';
+import { ctaLabel, phaseLines, resultLabel } from './terminalLines';
+import { useDrawFlow } from './useDrawFlow';
+
+type LogLine = { cls?: string; node: ReactNode };
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const NAMES = XMAS_PETS.map((p) => p.type);
+
+export function Terminal({ onStart, onResult }: { onStart: () => void; onResult: (pet: string) => void }) {
+  const flow = useDrawFlow();
+  const [busy, setBusy] = useState(false);
+  const [log, setLog] = useState<LogLine[]>([]);
+  const logRef = useRef<LogLine[]>([]);
+  const [result, setResult] = useState<string | null>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const user = flow.username ?? 'guest';
+  const prompt = `${user}@gitanimals xmas-2026 % `;
+  const view = flow.view;
+  const label = busy || view === 'loading' || view === 'error' ? null : ctaLabel(view, flow.starred);
+
+  // 페이지 전체가 아니라 터미널 칸만 맨 아래로 내린다
+  useEffect(() => {
+    const pane = bottomRef.current?.closest('[data-pane]');
+    if (pane) pane.scrollTop = pane.scrollHeight;
+  }, [log, result, view]);
+
+  const start = async () => {
+    if (busy || flow.pending) return;
+    // 로그인 이동·별 누르러 가기는 연출 없이 바로
+    if (view === 'guest' || (view === 'bonus' && !flow.starred)) {
+      await flow.draw();
+      return;
+    }
+    const fast = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wait = (ms: number) => (fast ? Promise.resolve() : sleep(ms));
+    const commit = () => setLog([...logRef.current]);
+    const push = (line: LogLine) => {
+      const index = logRef.current.push(line) - 1;
+      commit();
+      return (next: LogLine) => {
+        logRef.current[index] = next;
+        commit();
+      };
+    };
+
+    setBusy(true);
+    setResult(null);
+    logRef.current = [];
+    commit();
+    onStart();
+    const request = flow.draw();
+    let settled = false;
+    request.finally(() => {
+      settled = true;
+    });
+
+    const typing = push({ cls: C.dim, node: prompt });
+    const cmd = './draw.sh';
+    for (let i = 1; i <= cmd.length && !fast; i++) {
+      typing({ cls: C.dim, node: prompt + cmd.slice(0, i) });
+      await wait(28);
+    }
+    typing({ cls: C.dim, node: prompt + cmd });
+    await wait(250);
+    push({
+      node: (
+        <>
+          connecting to north pole... <span className={C.grn}>ok</span>
+        </>
+      ),
+    });
+    const bar = push({ node: '' });
+    for (let i = 0; i <= 20; i++) {
+      bar({
+        node: (
+          <>
+            [<span className={C.grn}>{'█'.repeat(i)}</span>
+            <span className={C.dim}>{'.'.repeat(20 - i)}</span>] {i * 5}% shaking capsules...
+          </>
+        ),
+      });
+      if (fast) break;
+      await wait(45);
+    }
+    // 응답이 올 때까지 이름을 돌리고, 오면 그 펫에서 멈춘다
+    const roll = push({ node: '' });
+    for (let i = 0; !fast && (i < 16 || !settled); i++) {
+      roll({
+        node: (
+          <>
+            rolling: <span className={C.canary}>{NAMES[i % NAMES.length]}</span>
+          </>
+        ),
+      });
+      await wait(60 + Math.min(i, 16) * 12);
+    }
+    const outcome = await request;
+    if (!outcome) {
+      logRef.current = [];
+      commit();
+      setBusy(false);
+      return;
+    }
+    roll({
+      node: (
+        <>
+          rolling: <span className={C.canary}>{outcome.pet}</span> <span className={C.grn}>✔</span>
+        </>
+      ),
+    });
+    await wait(300);
+    setResult(outcome.pet);
+    setBusy(false);
+    onResult(outcome.pet);
+  };
+
+  // Tab 으로 옮긴 포커스인지 기억한다. 마우스로 누른 버튼에 남은 포커스는 Enter 를 막지 않는다
+  const tabFocusRef = useRef(false);
+  useEffect(() => {
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') tabFocusRef.current = true;
+    };
+    const onPointer = () => {
+      tabFocusRef.current = false;
+    };
+    window.addEventListener('keydown', onTab);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onTab);
+      window.removeEventListener('pointerdown', onPointer);
+    };
+  }, []);
+
+  // 패널 어디서든 Enter 로 뽑기
+  useEffect(() => {
+    if (!label) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (e.key !== 'Enter' || e.repeat || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (target.closest('input, textarea, [contenteditable]')) return;
+      // Tab 으로 고른 버튼·링크는 그 요소가 Enter 를 받는다
+      if (target.closest('button, a') && tabFocusRef.current) return;
+      // 다른 패널 탭·모바일 다른 탭이 열려 있으면(터미널이 안 보이면) 무시
+      if (!bottomRef.current?.offsetParent) return;
+      e.preventDefault();
+      void start();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  return (
+    <div aria-live="polite">
+      {log.map((line, i) => (
+        <pre key={i} className={line.cls}>
+          {line.node}
+        </pre>
+      ))}
+      {result && <ResultBlock pet={result} username={flow.username} />}
+      {!busy && (
+        <>
+          {log.length === 0 && !result && <pre className={C.dim}>{`${prompt}./draw.sh`}</pre>}
+          {view === 'loading' && <pre className={C.dim}>loading...</pre>}
+          {view === 'error' && <pre className={C.red}>error: could not load your coupons — reload the page</pre>}
+          {view !== 'loading' &&
+            view !== 'error' &&
+            !result &&
+            phaseLines(view, flow.drawnPets).map((l) => (
+              <pre key={l.text} className={l.tone === 'plain' ? undefined : C[l.tone]}>
+                {l.text}
+              </pre>
+            ))}
+          {flow.error && <pre className={C.red}>{flow.error}</pre>}
+          {label && (
+            <>
+              <br />
+              <button
+                type="button"
+                className="inline-block cursor-pointer whitespace-pre text-[1.15em] leading-[1.25] text-brand-canary animate-[x26-glow_1.8s_ease-in-out_infinite] [text-shadow:0_0_8px_rgba(252,253,156,0.5)] hover:animate-none hover:bg-brand-canary hover:text-black hover:[text-shadow:none] focus-visible:animate-none focus-visible:bg-brand-canary focus-visible:text-black focus-visible:[text-shadow:none] disabled:cursor-wait disabled:opacity-50"
+                aria-label={label}
+                onClick={() => void start()}
+                disabled={flow.pending}
+              >
+                {asciiBox(label)}
+              </button>
+              <pre className={cn('mt-[0.5em]', C.dim)}>
+                {'  ↑ click, or press '}
+                <span className={C.hint}>Enter</span>
+              </pre>
+            </>
+          )}
+          <br />
+          {/* ponytail: 입력은 안 받는다. 깜빡이는 커서는 입력칸으로 오해해서 뺐다. 진짜 셸은 고도화 때 */}
+          <pre className={C.dim}>{prompt}</pre>
+        </>
+      )}
+      <div ref={bottomRef} />
+    </div>
+  );
+}
+
+function ResultBlock({ pet, username }: { pet: string; username: string | null }) {
+  const legendary = pet === 'POLAR_BEAR';
+  const eventUrl = `${window.location.origin}/event/${XMAS_2026.code}`;
+  const xUrl = withUtm(eventUrl, { source: 'x', medium: 'social', content: pet });
+  const linkUrl = withUtm(eventUrl, { source: 'share', medium: 'copy_link', content: pet });
+  const homeUrl = withUtm(`${window.location.origin}/`, { source: 'github', medium: 'readme' });
+  const readme = `[![gitanimals](https://render.gitanimals.org/lines/${username ?? ''})](${homeUrl})`;
+  const copy = (text: string) => navigator.clipboard.writeText(text).then(() => toast.success('copied'));
+  const shareX = () =>
+    window.open(
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+        `I got ${pet} from the gitanimals christmas draw 🎄`,
+      )}&url=${encodeURIComponent(xUrl)}`,
+      '_blank',
+      'noopener',
+    );
+
+  return (
+    <>
+      <pre>
+        {legendary ? (
+          <span className={C.gold}>!!! LEGENDARY — you got POLAR_BEAR ★ (1%) !!!</span>
+        ) : (
+          <span className={C.grn}>✔ you got a new pet!</span>
+        )}
+      </pre>
+      <div className="mb-[0.2em] mt-[0.4em] flex items-end gap-[1.4em]">
+        <PetImg type={pet} size={120} />
+        <pre>
+          <span className={cn('text-[1.2em]', C.canary)}>{pet}</span>
+          {'\n'}
+          <span className={C.dim}>{resultLabel(pet)}</span>
+        </pre>
+      </div>
+      <pre>
+        <button type="button" className={TEXT_BTN} onClick={shareX}>
+          [ share on X ]
+        </button>{' '}
+        <button type="button" className={TEXT_BTN} onClick={() => copy(linkUrl)}>
+          [ copy link ]
+        </button>{' '}
+        <Link href="/mypage" className={TEXT_BTN}>
+          [ open mypage → ]
+        </Link>
+      </pre>
+      <pre className={C.dim}># put it in your README:</pre>
+      <pre>
+        {readme}{' '}
+        <button type="button" className={TEXT_BTN} onClick={() => copy(readme)}>
+          [copy]
+        </button>
+      </pre>
+    </>
+  );
+}

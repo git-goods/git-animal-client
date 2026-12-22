@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { GithubIcon } from '@gitanimals/ui-icon';
+import { cn } from '@gitanimals/ui-tailwind';
 import { ChevronRightIcon } from 'lucide-react';
 
 import { getServerAuth } from '@/auth';
@@ -17,16 +18,21 @@ import { DesktopLanguageSelector } from './LanguageSelector';
 import type { NavMenu } from './menu.constants';
 import { LOGIN_NAV_MENU_LIST, NON_LOGIN_NAV_MENU_LIST } from './menu.constants';
 
-export async function DesktopGNB() {
+export async function DesktopGNB({ dark = false }: { dark?: boolean }) {
   const session = await getServerAuth();
 
   const isLogin = Boolean(session);
 
   return (
     <>
-      <header className="fixed top-0 z-header flex h-[60px] w-full items-center justify-between bg-white px-[20px] shadow-[0_1px_4px_0_rgba(0,0,0,0.1)] mobile:hidden">
+      <header
+        className={cn(
+          'fixed top-0 z-header flex h-[60px] w-full items-center justify-between bg-white px-[20px] shadow-[0_1px_4px_0_rgba(0,0,0,0.1)] mobile:hidden',
+          dark && 'border-0 border-b border-solid border-[#1d1d1d] bg-black text-[#aaa] shadow-none',
+        )}
+      >
         <Link href="/">
-          <Image src="/main/gnb_right_logo.svg" width={154} height={42} alt="logo" />
+          <Image src="/main/gnb_right_logo.svg" width={154} height={42} alt="logo" className={cn(dark && 'invert')} />
         </Link>
         <div className="flex items-center">
           <ul className="glyph16-regular flex items-center gap-[32px] uppercase">
@@ -41,24 +47,18 @@ export async function DesktopGNB() {
             <Link href="/mypage" className="flex items-center pl-[32px]">
               <>
                 <div className="h-[45px] w-[45px] overflow-hidden rounded-full bg-white">
-                  <img
-                    src={session.user.image}
-                    alt="profile"
-                    width={160}
-                    height={160}
-                    className="h-full w-full"
-                  />
+                  <img src={session.user.image} alt="profile" width={160} height={160} className="h-full w-full" />
                 </div>
                 <button className="flex items-center justify-center">
-                  <span className="glyph16-regular ml-[12px] mr-[4px] text-black-alpha-75">
+                  <span className={cn('glyph16-regular ml-[12px] mr-[4px] text-black-alpha-75', dark && 'text-[#ddd]')}>
                     {session.user.name}
                   </span>
-                  <ChevronRightIcon size={16} color="#000" />
+                  <ChevronRightIcon size={16} color={dark ? '#ddd' : '#000'} />
                 </button>
               </>
             </Link>
           )}
-          <div className="mx-[32px] flex items-center gap-[32px] [&>*]:h-[24px]">
+          <div className={cn('mx-[32px] flex items-center gap-[32px] [&>*]:h-[24px]', dark && 'invert')}>
             {isLogin && <Notification />}
             <DesktopLanguageSelector />
             <a href={GIT_ANIMALS_MAIN_URL} target="_blank">

@@ -7,7 +7,15 @@ import { resolveLegacyLocalePath } from './i18n/legacyLocaleRedirect';
 import { routing } from './i18n/routing';
 import { isBackendTokenExpired } from './utils/backendToken';
 
-const publicPages = ['/', '/auth', '/auth/desktop', '/event/HALLOWEEN_2024', '/event/CHRISTMAS_2024', '/test/ranking'];
+const publicPages = [
+  '/',
+  '/auth',
+  '/auth/desktop',
+  '/event/HALLOWEEN_2024',
+  '/event/CHRISTMAS_2024',
+  '/event/XMAS_2026',
+  '/test/ranking',
+];
 
 const intlMiddleware = createMiddleware({
   ...routing,
