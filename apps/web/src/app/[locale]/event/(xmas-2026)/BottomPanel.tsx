@@ -7,7 +7,7 @@ import { C } from './styles';
 
 // 모바일은 폭이 좁아 긴 줄(이미 뽑은 펫 목록 등)이 잘리므로 줄바꿈한다
 const PANE =
-  'min-h-0 flex-1 overflow-y-auto px-[1.4em] py-[0.4em] [scrollbar-width:thin] mobile:[&_pre]:whitespace-pre-wrap mobile:[&_pre]:break-words';
+  'min-h-0 flex-1 overflow-y-auto mobile:group-data-[m=draw]/x26:overflow-visible px-[1.4em] py-[0.4em] [scrollbar-width:thin] mobile:[&_pre]:whitespace-pre-wrap mobile:[&_pre]:[overflow-wrap:anywhere]';
 
 export type PanelTab = 'problems' | 'terminal' | 'debug' | 'ports';
 
