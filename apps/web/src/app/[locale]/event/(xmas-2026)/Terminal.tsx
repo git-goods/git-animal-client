@@ -204,10 +204,8 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
             </>
           )}
           <br />
-          <pre className={C.dim}>
-            {prompt}
-            <span className={C.blink}>█</span>
-          </pre>
+          {/* ponytail: 입력은 안 받는다. 깜빡이는 커서는 입력칸으로 오해해서 뺐다. 진짜 셸은 고도화 때 */}
+          <pre className={C.dim}>{prompt}</pre>
         </>
       )}
       <div ref={bottomRef} />
