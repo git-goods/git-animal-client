@@ -1,0 +1,17 @@
+/* Tailwind 로 못 쓰는 키프레임만 둔다. 쓰는 곳: animate-[x26-*] (styles.ts, Terminal, TipToast) */
+@keyframes x26-glow {
+  50% {
+    text-shadow: 0 0 18px rgba(252, 253, 156, 0.95);
+  }
+}
+@keyframes x26-tin {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+@keyframes x26-flash {
+  50% {
+    filter: brightness(2.2) saturate(1.6);
+  }
+}

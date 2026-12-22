@@ -1,11 +1,29 @@
+import type { ComponentType } from 'react';
 import { notFound } from 'next/navigation';
 
 import { Footer } from '@/components/Footer';
+
 import { ChristmasContent } from '../(christmas)';
 import { EventEndOverlay } from '../(common)/EventEndOverlay';
 import { HalloweenContent } from '../(halloween)/Content';
+import { Xmas2026Content } from '../(xmas-2026)';
+import { petOgImage, XMAS_2026 } from '../(xmas-2026)/event';
 
-const EVENT_INFO = {
+type EventInfo = {
+  endTime: Date;
+  Content: ComponentType;
+  footerColor: string;
+  // 자체 종료 화면을 그리는 이벤트는 공용 종료 오버레이를 띄우지 않는다.
+  hideEndOverlay?: boolean;
+};
+
+const EVENT_INFO: Record<string, EventInfo> = {
+  XMAS_2026: {
+    endTime: XMAS_2026.endAt,
+    Content: Xmas2026Content,
+    footerColor: '#0D0D0F',
+    hideEndOverlay: true,
+  },
   HALLOWEEN_2024: {
     endTime: new Date('2024-11-07'),
     Content: HalloweenContent,
@@ -26,12 +44,20 @@ const EVENT_INFO = {
     Content: ChristmasContent,
     footerColor: '#559FC3',
   },
-} as const;
-
-type EventCode = keyof typeof EVENT_INFO;
+};
 
 interface Params {
   eventCode: string;
+}
+
+// 결과 공유 링크(?pet=POLAR_BEAR)만 그 펫 카드로 미리보기를 바꾼다. 나머지는 레이아웃의 기본 OG.
+export function generateMetadata({ params, searchParams }: { params: Params; searchParams: { pet?: string } }) {
+  const image = params.eventCode === XMAS_2026.code ? petOgImage(searchParams.pet) : undefined;
+  if (!image) return {};
+  return {
+    openGraph: { images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', images: [image] },
+  };
 }
 
 async function EventPage({ params }: { params: Params }) {
@@ -39,7 +65,7 @@ async function EventPage({ params }: { params: Params }) {
     notFound();
   }
 
-  const { endTime, Content, footerColor } = EVENT_INFO[params.eventCode as EventCode];
+  const { endTime, Content, footerColor, hideEndOverlay } = EVENT_INFO[params.eventCode];
 
   const now = new Date();
   const isEndEvent = now.getTime() > endTime.getTime();
@@ -47,7 +73,7 @@ async function EventPage({ params }: { params: Params }) {
   return (
     <div>
       <Content />
-      {isEndEvent && <EventEndOverlay />}
+      {isEndEvent && !hideEndOverlay && <EventEndOverlay />}
       <div style={{ backgroundColor: footerColor ?? 'black' }}>
         <Footer />
       </div>

@@ -104,6 +104,16 @@
   gap: 12px;
 }
 
+/* sonner 는 600px 이하에서 토스트를 화면 폭에 맞춘다. 그보다 넓으면 줄어든 폭 그대로 가운데 둔다.
+   transform 은 sonner 가 애니메이션에 쓰므로 translate 로 옮긴다. */
+@media (min-width: 601px) {
+  .toast-container {
+    left: 50%;
+    width: max-content;
+    translate: -50%;
+  }
+}
+
 .evolution-rainbow-gradient-text {
   /* Level 1 */
 

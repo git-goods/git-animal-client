@@ -14,6 +14,10 @@ import { customScrollStyle } from '@/styles/scrollStyle';
 import { getPersonaImage } from '@/utils/image';
 
 const EVENT = {
+  CHRISTMAS_2026: {
+    label: 'Christmas 2026 🎄',
+    personaTypeList: ['GINGERBREAD', 'GINGERBREAD_SMILE', 'GINGERBREAD_DOT', 'GINGERBREAD_ICING', 'POLAR_BEAR'],
+  },
   CHRISTMAS: {
     label: 'Christmas 2024 🎄',
     personaTypeList: [

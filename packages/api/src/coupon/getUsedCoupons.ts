@@ -6,6 +6,8 @@ const CouponSchema = z.object({
   id: z.string(),
   usedAt: z.string(),
   userId: z.string(),
+  // 이벤트 쿠폰에서 뽑은 펫. 서버 배포 전 응답엔 없으므로 nullish.
+  pet: z.string().nullish(),
 });
 
 const GetUsedCouponsSchema = z.object({

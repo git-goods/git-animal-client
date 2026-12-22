@@ -26,7 +26,7 @@ const menuItemClass =
 
 const SHOW_AFTER_SCROLL_Y = 40;
 
-export const MobileGNB = ({ hideAtTop = false }: { hideAtTop?: boolean }) => {
+export const MobileGNB = ({ hideAtTop = false, dark = false }: { hideAtTop?: boolean; dark?: boolean }) => {
   const t = useTranslations('Layout');
 
   const { status, data } = useClientSession();
@@ -57,15 +57,21 @@ export const MobileGNB = ({ hideAtTop = false }: { hideAtTop?: boolean }) => {
     <>
       {!hideAtTop && <div className="h-[60px]" />}
       <header
-        className={`${mobileHeaderClass} transition-transform duration-[250ms] ${isHidden ? '-translate-y-full' : 'translate-y-0'}`}
+        className={`${mobileHeaderClass} transition-transform duration-[250ms] ${isHidden ? '-translate-y-full' : 'translate-y-0'} ${dark ? 'border-0 border-b border-solid border-[#1d1d1d] !bg-black' : ''}`}
       >
         <div className="relative flex h-[44px] w-full items-center justify-between">
           <button onClick={toggleMenu}>
-            <Menu size={24} color="black" />
+            <Menu size={24} color={dark ? 'white' : 'black'} />
           </button>
 
           <Link href="/" className="absolute left-1/2 w-fit -translate-x-1/2">
-            <Image src="/main/gnb_right_logo.svg" alt="gitanimals-logo" width={80} height={22} />
+            <Image
+              src="/main/gnb_right_logo.svg"
+              alt="gitanimals-logo"
+              width={80}
+              height={22}
+              className={dark ? 'invert' : undefined}
+            />
           </Link>
 
           {isAuth && (
