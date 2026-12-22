@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { drawCode, phaseLines, resultLabel, terminalState } from './terminalLines';
+import { drawCode, phaseLines, pointsOffer, resultLabel, terminalState } from './terminalLines';
 
 const texts = (...args: Parameters<typeof phaseLines>) => phaseLines(...args).map((l) => l.text);
 
@@ -39,4 +39,13 @@ describe('terminalState', () => {
     expect(terminalState({ ...base, phase: 'bonus', starLoading: true })).toBe('loading'));
   test('ready 는 별 확인을 기다리지 않는다', () => expect(terminalState({ ...base, starLoading: true })).toBe('ready'));
   test('세션 확인 중이면 loading', () => expect(terminalState({ ...base, sessionLoading: true })).toBe('loading'));
+});
+
+describe('pointsOffer', () => {
+  test('2,000P 이상이면 포인트 뽑기를 권한다', () =>
+    expect(pointsOffer(5000)).toEqual({ canDraw: true, text: '$ ./draw.sh --points   # 2,000P · you have 5,000P' }));
+  test('딱 2,000P 도 뽑을 수 있다', () => expect(pointsOffer(2000)?.canDraw).toBe(true));
+  test('모자라면 부족하다고만 알린다', () =>
+    expect(pointsOffer(1500)).toEqual({ canDraw: false, text: 'need 2,000P to draw again · you have 1,500P' }));
+  test('포인트를 아직 모르면 아무것도 안 보인다', () => expect(pointsOffer(undefined)).toBeNull());
 });

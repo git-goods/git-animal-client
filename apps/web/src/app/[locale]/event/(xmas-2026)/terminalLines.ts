@@ -73,3 +73,13 @@ export function terminalState(input: {
   if (phase === 'bonus' && input.starLoading) return 'loading';
   return phase;
 }
+
+// 무료 뽑기를 다 쓴 뒤의 포인트 뽑기(POST /gotchas?type=XMAS_2026). 가격은 서버 GotchaType.XMAS_2026 과 같다.
+export const POINT_PRICE = 2000;
+export function pointsOffer(points: number | undefined): { canDraw: boolean; text: string } | null {
+  if (points === undefined) return null;
+  const fmt = (n: number) => `${n.toLocaleString('en-US')}P`;
+  return points >= POINT_PRICE
+    ? { canDraw: true, text: `$ ./draw.sh --points   # ${fmt(POINT_PRICE)} · you have ${fmt(points)}` }
+    : { canDraw: false, text: `need ${fmt(POINT_PRICE)} to draw again · you have ${fmt(points)}` };
+}

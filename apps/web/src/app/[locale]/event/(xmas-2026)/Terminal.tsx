@@ -31,7 +31,11 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
   const user = flow.username ?? 'guest';
   const prompt = `${user}@gitanimals xmas-2026 % `;
   const view = flow.view;
-  const label = busy || view === 'loading' || view === 'error' ? null : ctaLabel(view, flow.starred);
+  const idle = !busy && view !== 'loading' && view !== 'error';
+  const freeLabel = idle ? ctaLabel(view, flow.starred) : null;
+  // 무료를 다 썼으면 포인트 뽑기가 같은 버튼·Enter 자리를 쓴다
+  const points = idle && !freeLabel && flow.offer?.canDraw;
+  const label = freeLabel ?? (points ? 'DRAW AGAIN WITH 2,000P' : null);
 
   // 페이지 전체가 아니라 터미널 칸만 맨 아래로 내린다
   useEffect(() => {
@@ -63,14 +67,14 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
     logRef.current = [];
     commit();
     onStart();
-    const request = flow.draw();
+    const request = points ? flow.drawPoints() : flow.draw();
     let settled = false;
     request.finally(() => {
       settled = true;
     });
 
     const typing = push({ cls: C.dim, node: prompt });
-    const cmd = './draw.sh';
+    const cmd = points ? './draw.sh --points' : './draw.sh';
     for (let i = 1; i <= cmd.length && !fast; i++) {
       typing({ cls: C.dim, node: prompt + cmd.slice(0, i) });
       await wait(28);
@@ -185,6 +189,12 @@ export function Terminal({ onStart, onResult }: { onStart: () => void; onResult:
                 {l.text}
               </pre>
             ))}
+          {idle && !freeLabel && flow.offer && (
+            <>
+              <br />
+              <pre className={flow.offer.canDraw ? C.c : C.dim}>{flow.offer.text}</pre>
+            </>
+          )}
           {flow.error && <pre className={C.red}>{flow.error}</pre>}
           {label && (
             <>
