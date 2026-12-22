@@ -49,3 +49,15 @@ export function withUtm(url: string, utm: { source: string; medium: string; cont
   if (utm.content) u.searchParams.set('utm_content', utm.content);
   return u.toString();
 }
+
+const SHARE_TAIL: Record<string, string> = {
+  'ko-KR': 'GitHub README에 사는 크리스마스 펫, 12/31까지 무료 1회',
+  'en-US': 'Christmas pets that live in your GitHub README. Free draw until 12/31',
+};
+
+// 결과 공유 문구. 사이트 언어를 따르고, 모르는 언어는 영어.
+export function shareText(pet: string, locale: string): string {
+  const info = XMAS_PETS.find((p) => p.type === pet);
+  const label = info ? `${pet}${info.rarity === 'legendary' ? ' ★' : ''} ${info.rate}%` : pet;
+  return `$ ./draw.sh\n> ${label}\n\n${SHARE_TAIL[locale] ?? SHARE_TAIL['en-US']}`;
+}

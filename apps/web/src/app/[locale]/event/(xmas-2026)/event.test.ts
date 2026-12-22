@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { getDrawnPets, getDrawPhase, withUtm, XMAS_PETS } from './event';
+import { getDrawnPets, getDrawPhase, shareText, withUtm, XMAS_PETS } from './event';
 
 const before = new Date('2026-12-31T23:59:59+09:00');
 const after = new Date('2027-01-01T00:00:00+09:00');
@@ -43,5 +43,16 @@ describe('withUtm', () => {
       withUtm('https://www.gitanimals.org/', { source: 'share', medium: 'copy_link', content: 'POLAR_BEAR' }),
     ).toBe(
       'https://www.gitanimals.org/?utm_source=share&utm_medium=copy_link&utm_campaign=xmas_2026&utm_content=POLAR_BEAR',
+    ));
+});
+
+describe('shareText', () => {
+  test('한국어 사이트면 한국어로, 펫 이름과 확률을 터미널 모양으로', () =>
+    expect(shareText('POLAR_BEAR', 'ko-KR')).toBe(
+      '$ ./draw.sh\n> POLAR_BEAR ★ 1%\n\nGitHub README에 사는 크리스마스 펫, 12/31까지 무료 1회',
+    ));
+  test('그 밖의 언어는 영어로, 일반 펫엔 별이 없다', () =>
+    expect(shareText('GINGERBREAD', 'en-US')).toBe(
+      '$ ./draw.sh\n> GINGERBREAD 50%\n\nChristmas pets that live in your GitHub README. Free draw until 12/31',
     ));
 });

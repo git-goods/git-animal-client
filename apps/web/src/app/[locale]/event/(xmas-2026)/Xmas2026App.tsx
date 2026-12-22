@@ -70,7 +70,7 @@ export function Xmas2026App() {
         <span className="mx-auto">xmas-2026 — gitanimals</span>
       </div>
 
-      <div className="grid min-h-0 grid-cols-[3.4%_14%_1fr_25%] mobile:block mobile:overflow-hidden">
+      <div className="grid min-h-0 grid-cols-[3.4%_14%_minmax(0,1fr)_25%] mobile:block mobile:overflow-hidden">
         <div
           className="flex flex-col items-center gap-[1.4em] border-r border-solid border-[#2a2a2a] bg-[#181818] pt-[1em] text-[1.25em] text-[#6e6e6e] mobile:hidden"
           aria-hidden
