@@ -19,7 +19,10 @@
     "notification": "Notification",
     "game": "Game",
     "event": "Event",
-    "event-pill": "🎄 Free Christmas pet draw · until 12/31 →"
+    "event-pill": "🎄 Free Christmas pet draw · until 12/31 →",
+    "event-popup-title": "5 limited Christmas pets. One free draw.",
+    "event-popup-cta": "Draw now →",
+    "event-popup-later": "Not today"
   },
   "NotFound": {
     "title": "Not Found 🤔",

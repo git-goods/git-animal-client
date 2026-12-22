@@ -19,7 +19,10 @@
     "guild": "길드",
     "game": "게임",
     "event": "이벤트",
-    "event-pill": "🎄 크리스마스 한정 펫 무료 뽑기 · 12/31까지 →"
+    "event-pill": "🎄 크리스마스 한정 펫 무료 뽑기 · 12/31까지 →",
+    "event-popup-title": "크리스마스 한정 펫 5종, 무료로 한 번 뽑아요",
+    "event-popup-cta": "뽑으러 가기 →",
+    "event-popup-later": "오늘은 그만 보기"
   },
   "NotFound": {
     "title": "Not Found 🤔",
