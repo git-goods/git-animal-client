@@ -7,7 +7,21 @@ import { cn } from '@gitanimals/ui-tailwind';
 
 import { type Brush, loadPet } from './brush';
 import { getStreakIndex, getStreakMonths, KIND_PET, type Recap, type SceneId } from './data';
-import { Art, asciiBox, C, clamp01, easeOut, fmt, Frame, Gauge, padCells, shortName, TEXT_BTN, typed } from './parts';
+import {
+  Art,
+  asciiBox,
+  C,
+  clamp01,
+  easeOut,
+  fmt,
+  Frame,
+  Gauge,
+  isTyping,
+  padCells,
+  shortName,
+  TEXT_BTN,
+  typed,
+} from './parts';
 
 export type SceneProps = {
   /** 이 장면이 시작된 뒤 흐른 시간(ms). 멈추면 같이 멈춘다. */
@@ -95,6 +109,7 @@ function Guess({ t, data, page, onAnswer }: SceneProps) {
   useEffect(() => {
     if (!ready || pick) return;
     const onKey = (e: KeyboardEvent) => {
+      if (isTyping(e)) return;
       const value = data.guesses[Number(e.key) - 1];
       if (value !== undefined) chooseRef.current(value);
     };

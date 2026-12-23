@@ -34,6 +34,10 @@ export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 export const easeOut = (p: number) => 1 - (1 - p) ** 3;
 export const fmt = (v: number) => v.toLocaleString('en-US');
 
+/** 입력칸(전역 피드백 폼 등)에 글을 치는 중인 키는 리캡 단축키로 쓰지 않는다 */
+export const isTyping = (e: KeyboardEvent) =>
+  e.target instanceof HTMLElement && (e.target.isContentEditable || !!e.target.closest('input, textarea, select'));
+
 /** 장면 시계(t)가 바뀔 때마다 다시 그리는 캔버스. 글자 층 아래에 깔린다. */
 export function Art({ t, draw }: { t: number; draw: (g: Brush, sec: number) => void }) {
   const ref = useRef<HTMLCanvasElement>(null);

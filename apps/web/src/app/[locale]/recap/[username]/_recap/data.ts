@@ -134,12 +134,13 @@ export function getScenes(r: Recap): SceneId[] {
 
 /** 연속 기여 달력에 보여 줄 달. 두 달까지만 그릴 자리가 있어 길면 마지막 두 달. */
 export function getStreakMonths({ from, to }: { from: YMD; to: YMD }): number[] {
-  return from.m === to.m ? [to.m] : [to.m - 1, to.m];
+  // 작년 12월에 시작해 1월에 끝난 연속은 작년 달력을 그릴 수 없어 1월만 보여 준다
+  return (from.y === to.y && from.m === to.m) || to.m === 1 ? [to.m] : [to.m - 1, to.m];
 }
 
-/** 연속 기여의 며칠째인지(0부터). 기간 밖이면 -1. */
-export function getStreakIndex({ from, days }: { from: YMD; days: number }, m: number, d: number): number {
-  const index = dayNumber({ y: from.y, m, d }) - dayNumber(from);
+/** 연속 기여의 며칠째인지(0부터). 달력은 끝난 해(to.y) 기준. 기간 밖이면 -1. */
+export function getStreakIndex({ from, to, days }: { from: YMD; to: YMD; days: number }, m: number, d: number): number {
+  const index = dayNumber({ y: to.y, m, d }) - dayNumber(from);
   return index >= 0 && index < days ? index : -1;
 }
 

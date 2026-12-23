@@ -4,7 +4,7 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@gitanimals/ui-tailwind';
 
 import { getScenes, type Recap } from './data';
-import { d2coding } from './parts';
+import { d2coding, isTyping } from './parts';
 import { SCENES } from './scenes';
 
 const FRAME_MS = 33;
@@ -96,6 +96,7 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (isTyping(e)) return;
       if (e.key === 'ArrowLeft') go(at - 1);
       if (e.key === 'ArrowRight') go(at + 1);
       // 버튼에 초점이 있으면 스페이스는 그 버튼을 누르는 키다
@@ -132,7 +133,8 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
     />
   );
 
-  const sceneTime = calm ? 1e7 : t;
+  // 움직임 줄이기면 시계가 서 있으니, 맞히기에서 고른 뒤엔 시각을 한 번 더 건너뛰어 결과까지 다 보여 준다
+  const sceneTime = calm ? (answeredAt === null ? 1e7 : 2e7) : t;
   const page = `${String(at + 1).padStart(2, '0')}/${String(scenes.length).padStart(2, '0')}`;
 
   return (

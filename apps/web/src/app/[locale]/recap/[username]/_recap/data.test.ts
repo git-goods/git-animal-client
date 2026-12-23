@@ -47,9 +47,15 @@ describe('연속 기여 달력', () => {
     expect(getStreakMonths(at('2026-01-01', '2026-12-22'))).toEqual([11, 12]);
   });
   test('달을 넘겨도 며칠째인지 센다', () => {
-    const streak = { from: parseYmd('2026-09-22'), days: 23 };
+    const streak = { from: parseYmd('2026-09-22'), to: parseYmd('2026-10-14'), days: 23 };
     expect(getStreakIndex(streak, 10, 14)).toBe(22);
     expect(getStreakIndex(streak, 10, 15)).toBe(-1);
     expect(getStreakIndex(streak, 9, 21)).toBe(-1);
+  });
+  test('작년에 시작한 연속은 올해 1월만 그리고 날짜를 이어 센다', () => {
+    const streak = { from: parseYmd('2025-12-28'), to: parseYmd('2026-01-05'), days: 9 };
+    expect(getStreakMonths(streak)).toEqual([1]);
+    expect(getStreakIndex(streak, 1, 1)).toBe(4);
+    expect(getStreakIndex(streak, 1, 5)).toBe(8);
   });
 });
