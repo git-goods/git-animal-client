@@ -15,6 +15,8 @@ const publicPages = [
   '/event/CHRISTMAS_2024',
   '/event/XMAS_2026',
   '/test/ranking',
+  // 리캡은 공유 링크라 로그인 없이 본다. '/recap'(내 리캡으로 이동)은 로그인이 필요해 넣지 않는다.
+  '/recap/[^/]+',
 ];
 
 const intlMiddleware = createMiddleware({

@@ -385,5 +385,79 @@
     "errorRetryDefault": "Sign in again",
     "errorGoHome": "Back to home",
     "loginLoading": "Our turtle is running at full speed"
+  },
+  "Recap": {
+    "meta-title": "{username}'s 2026 Recap",
+    "meta-description": "Look back on a year of GitHub with your pets.",
+    "boot": "Loaded {username}'s year",
+    "guess": {
+      "question": "How many contributions\ndid you make this year?",
+      "option": "{count}",
+      "right": "Exactly right!",
+      "low": "{count}? It was more",
+      "high": "{count}? A bit too high"
+    },
+    "diff": {
+      "more": "{count} more than last year",
+      "less": "{count} fewer than last year",
+      "same": "Same as last year"
+    },
+    "year": {
+      "progress": "Building up, month by month",
+      "best": "{month} was your busiest month"
+    },
+    "busiest": "Your busiest day was\n{date}",
+    "streak": {
+      "progress": "Not a day missed…",
+      "done": "{days} days in a row\nfrom {from}"
+    },
+    "new-pets": "{count, plural, one {# new pet} other {# new pets}} joined",
+    "rarest": {
+      "title": "Rarest arrival of the year",
+      "limited": "limited"
+    },
+    "top": {
+      "progress": "Your highest-level pet is…",
+      "title": "Your highest-level pet"
+    },
+    "whoami": {
+      "active": "Active days",
+      "weekday": "Weekdays"
+    },
+    "kind": {
+      "steady": {
+        "name": "Steady Capybara",
+        "description": "Never in a hurry, always there"
+      },
+      "relaxed": {
+        "name": "Easygoing Sloth",
+        "description": "Drops by now and then, and leaves a mark"
+      },
+      "weekend": {
+        "name": "Weekend Cat",
+        "description": "Quiet on weekdays, up on weekends"
+      },
+      "burst": {
+        "name": "Sprinting Rabbit",
+        "description": "Picks one day and runs"
+      },
+      "weekday": {
+        "name": "Commuting Penguin",
+        "description": "Busy on weekdays, off on weekends"
+      },
+      "curious": {
+        "name": "Curious Quokka",
+        "description": "Stops by on any day of the week"
+      }
+    },
+    "empty": "A quiet year",
+    "see-mine": "see my recap",
+    "share-text": "I made {count} contributions on GitHub in {year}. My year with my pets",
+    "error": {
+      "not-found": "Can't make this recap",
+      "not-found-hint": "{username} isn't on GitAnimals yet.",
+      "busy": "Please try again in a moment",
+      "busy-hint": "The recap can't be loaded right now."
+    }
   }
 }

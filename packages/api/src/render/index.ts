@@ -8,3 +8,4 @@ export * from './getMyBackground';
 export * from './changeMyBackground';
 export * from './mergePersonaLevel';
 export * from './evolution';
+export * from './getRecap';
