@@ -386,5 +386,79 @@
     "errorRetryDefault": "다시 로그인",
     "errorGoHome": "처음으로",
     "loginLoading": "거북이가 전속력으로 달리는 중이에요"
+  },
+  "Recap": {
+    "meta-title": "{username}의 2026 리캡",
+    "meta-description": "GitHub에서 보낸 1년을 펫들과 함께 돌아봐요.",
+    "boot": "{username}의 1년을 불러왔어요",
+    "guess": {
+      "question": "올해 GitHub에 몇 번\n기여했을까요?",
+      "option": "{count} 번",
+      "right": "딱 맞혔어요!",
+      "low": "{count}번? 그보다 많았어요",
+      "high": "{count}번? 조금 욕심냈네요"
+    },
+    "diff": {
+      "more": "작년보다 {count}번 더 자랐어요",
+      "less": "작년보다 {count}번 쉬어 갔어요",
+      "same": "작년과 똑같이 기여했어요"
+    },
+    "year": {
+      "progress": "한 달씩 쌓아 온 기여",
+      "best": "가장 바빴던 달은 {month}이에요"
+    },
+    "busiest": "가장 바빴던 하루는\n{date}",
+    "streak": {
+      "progress": "하루도 빠지지 않고…",
+      "done": "{from}부터\n{days}일을 이어 갔어요"
+    },
+    "new-pets": "새 식구 {count}마리가 왔어요",
+    "rarest": {
+      "title": "올해 가장 귀한 손님",
+      "limited": "한정"
+    },
+    "top": {
+      "progress": "레벨이 가장 높은 펫은…",
+      "title": "지금 레벨이 가장 높은 펫"
+    },
+    "whoami": {
+      "active": "기여한 날",
+      "weekday": "평일 기여"
+    },
+    "kind": {
+      "steady": {
+        "name": "꾸준한 카피바라",
+        "description": "서두르지 않는데, 돌아보면 늘 와 있어요"
+      },
+      "relaxed": {
+        "name": "느긋한 나무늘보",
+        "description": "가끔 오지만, 올 때는 꼭 남기고 가요"
+      },
+      "weekend": {
+        "name": "주말의 고양이",
+        "description": "평일엔 조용하다가 주말에 움직여요"
+      },
+      "burst": {
+        "name": "몰아치는 토끼",
+        "description": "하루를 정해 두고 한꺼번에 달려요"
+      },
+      "weekday": {
+        "name": "출근하는 펭귄",
+        "description": "평일에 모으고 주말엔 쉬어요"
+      },
+      "curious": {
+        "name": "궁금한 쿼카",
+        "description": "요일을 가리지 않고 들러요"
+      }
+    },
+    "empty": "올해는 조용히 쉬었어요",
+    "see-mine": "내 리캡 보기",
+    "share-text": "{year}년 GitHub에 {count}번 기여했어요. 내 펫들과 돌아본 1년",
+    "error": {
+      "not-found": "리캡을 만들 수 없어요",
+      "not-found-hint": "{username} 님은 아직 GitAnimals에 없어요.",
+      "busy": "잠시 후 다시 시도해 주세요",
+      "busy-hint": "지금은 리캡을 불러올 수 없어요."
+    }
   }
 }
