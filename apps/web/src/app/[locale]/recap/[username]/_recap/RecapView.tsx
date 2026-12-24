@@ -12,9 +12,10 @@ import { toast } from 'sonner';
 
 import { useClientUser } from '@/hooks/clientAuth';
 import { Link } from '@/i18n/routing';
+import { addNumberComma } from '@/utils/number';
 
 import { getRecapUrl, RECAP_YEAR, toRecap } from './data';
-import { C, fmt, TEXT_BTN } from './parts';
+import { C, TEXT_BTN } from './parts';
 import { Player, Stage } from './Player';
 
 // 개발 서버에서만: /recap/아무이름?mock=sample|empty|extreme (API 배포 전 화면 확인용). 운영 번들에는 들어가지 않는다.
@@ -89,7 +90,7 @@ function Actions({ username, total, replay }: { username: string; total: number;
   const urlFor = (source: string) => getRecapUrl(window.location.origin, locale, username, source);
 
   const shareOnX = () => {
-    const text = msg('share-text', { year: RECAP_YEAR, count: fmt(total) });
+    const text = msg('share-text', { year: RECAP_YEAR, count: addNumberComma(total) });
     window.open(
       `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(urlFor('x'))}`,
       '_blank',

@@ -75,7 +75,7 @@ export function createBrush(
   // 도트 한 칸 = 옅은 네모 + 일렁이는 글자 두 개
   const cell = (x: number, y: number, c: number, color: string, seed: number, glyphs: string) => {
     ctx.fillStyle = color;
-    ctx.globalAlpha = c < 1.15 ? 0.55 : 0.36;
+    ctx.globalAlpha = 0.36;
     ctx.fillRect(x * u, y * u, c * u + 0.5, c * u + 0.5);
     ctx.globalAlpha = 1;
     for (let k = 0; k < 2; k++) {
@@ -90,7 +90,7 @@ export function createBrush(
     ctx.fillText(str, x * u, y * u);
   };
 
-  /** 발끝이 (cx, bottom) 에 오게, w×h 칸 안에 꽉 차게 그린다. 실제로 그린 높이를 돌려준다. */
+  /** 발끝이 (cx, bottom) 에 오게, w×h 칸 안에 꽉 차게 그린다. */
   const pet = (type: string, cx: number, bottom: number, w: number, h: number, option: PetOption = {}) => {
     const { flip = false, show = 1, silhouette = false } = option;
     const img = loadPet(type, redraw);
@@ -117,7 +117,7 @@ export function createBrush(
     }
 
     // 등장: 위에서부터 12단으로 끊어 드러난다
-    const shown = Math.min(1, Math.round(show * 12) / 12);
+    const shown = Math.round(show * 12) / 12;
     ctx.save();
     ctx.imageSmoothingEnabled = false;
     ctx.translate(cx * u, bottom * u - dh);

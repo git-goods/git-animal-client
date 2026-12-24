@@ -5,6 +5,8 @@ import { useEffect, useLayoutEffect, useReducer, useRef } from 'react';
 import localFont from 'next/font/local';
 import { cn } from '@gitanimals/ui-tailwind';
 
+import { cellWidth } from '../../../landing/(christmas-ascii)/layout';
+
 import { type Brush, createBrush, STAGE_W } from './brush';
 
 // 한글 한 글자 = 영문 두 글자 폭이라 달력·표·상자가 맞는다. 자주 쓰는 한글 2,350자만 담은 파일(OFL, font/LICENSE.txt).
@@ -32,11 +34,22 @@ export const TEXT_BTN = cn(
 
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 export const easeOut = (p: number) => 1 - (1 - p) ** 3;
-export const fmt = (v: number) => v.toLocaleString('en-US');
 
 /** 입력칸(전역 피드백 폼 등)에 글을 치는 중인 키는 리캡 단축키로 쓰지 않는다 */
-export const isTyping = (e: KeyboardEvent) =>
+const isTyping = (e: KeyboardEvent) =>
   e.target instanceof HTMLElement && (e.target.isContentEditable || !!e.target.closest('input, textarea, select'));
+
+export function useHotkey(onKey: (e: KeyboardEvent) => void) {
+  const latest = useRef(onKey);
+  latest.current = onKey;
+  useEffect(() => {
+    const listen = (e: KeyboardEvent) => {
+      if (!isTyping(e)) latest.current(e);
+    };
+    window.addEventListener('keydown', listen);
+    return () => window.removeEventListener('keydown', listen);
+  }, []);
+}
 
 /** 장면 시계(t)가 바뀔 때마다 다시 그리는 캔버스. 글자 층 아래에 깔린다. */
 export function Art({ t, draw }: { t: number; draw: (g: Brush, sec: number) => void }) {
@@ -123,21 +136,17 @@ export function Frame({
   );
 }
 
-export function Gauge({ value, width = 20 }: { value: number; width?: number }) {
-  const on = Math.round(clamp01(value) * width);
+const GAUGE_CELLS = 20;
+
+export function Gauge({ value }: { value: number }) {
+  const on = Math.round(clamp01(value) * GAUGE_CELLS);
   return (
     <>
       [<span className={C.grn}>{'█'.repeat(on)}</span>
-      <span className={C.dim}>{'.'.repeat(width - on)}</span>]
+      <span className={C.dim}>{'.'.repeat(GAUGE_CELLS - on)}</span>]
     </>
   );
 }
 
-const cells = (s: string) => Array.from(s).reduce((sum, ch) => sum + (ch.charCodeAt(0) > 0x2e80 ? 2 : 1), 0);
 /** 한글을 두 칸으로 세어 오른쪽을 채운다 */
-export const padCells = (s: string, width: number) => s + ' '.repeat(Math.max(0, width - cells(s)));
-
-export const asciiBox = (s: string) => {
-  const edge = `+${'-'.repeat(cells(s) + 6)}+`;
-  return `${edge}\n|   ${s}   |\n${edge}`;
-};
+export const padCells = (s: string, width: number) => s + ' '.repeat(Math.max(0, width - cellWidth(s)));

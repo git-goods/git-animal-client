@@ -1,17 +1,16 @@
 import z from 'zod';
 import { safeRenderGet } from '../_instance/safe';
-import { PersonaGradeSchema } from './schema';
+import { PersonaSchema } from './schema';
 
 const RecapDaySchema = z.object({ date: z.string(), count: z.number() });
 
-const RecapPetSchema = z.object({
-  id: z.string(),
-  type: z.string(),
-  level: z.string(),
-  grade: PersonaGradeSchema,
-  dropRate: z.string(),
-  joinedAt: z.string(),
-});
+const RecapPetSchema = PersonaSchema.pick({
+  id: true,
+  type: true,
+  level: true,
+  grade: true,
+  dropRate: true,
+}).extend({ joinedAt: z.string() });
 
 const GetRecapResponseSchema = z.object({
   username: z.string(),

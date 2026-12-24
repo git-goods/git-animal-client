@@ -75,7 +75,7 @@ export const extremeRecap: GetRecapResponse = {
     weekdayRate: 100,
   },
   pets: {
-    newPets: Object.keys(Object.fromEntries(NEW_PETS.split(' ').map((t) => [t, t])))
+    newPets: Array.from(new Set(NEW_PETS.split(' ')))
       .concat('UNICORN', 'DESSERT_FOX_COLLABORATOR', 'CAT', 'PENGUIN', 'GOOSE')
       .flatMap((type, i) => [pet(i * 2, type, 1), pet(i * 2 + 1, type, 1)]),
     rarest: pet(300, 'DESSERT_FOX_COLLABORATOR', 1, '0%'),

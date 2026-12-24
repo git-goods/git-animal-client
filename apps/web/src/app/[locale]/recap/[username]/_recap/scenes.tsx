@@ -1,27 +1,17 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@gitanimals/ui-tailwind';
 
+import { addNumberComma } from '@/utils/number';
+
+import { asciiBox } from '../../../landing/(christmas-ascii)/layout';
+
 import { type Brush, loadPet } from './brush';
 import { getStreakIndex, getStreakMonths, KIND_PET, type Recap, type SceneId } from './data';
-import {
-  Art,
-  asciiBox,
-  C,
-  clamp01,
-  easeOut,
-  fmt,
-  Frame,
-  Gauge,
-  isTyping,
-  padCells,
-  shortName,
-  TEXT_BTN,
-  typed,
-} from './parts';
+import { Art, C, clamp01, easeOut, Frame, Gauge, padCells, shortName, TEXT_BTN, typed, useHotkey } from './parts';
 
 export type SceneProps = {
   /** 이 장면이 시작된 뒤 흐른 시간(ms). 멈추면 같이 멈춘다. */
@@ -29,6 +19,8 @@ export type SceneProps = {
   data: Recap;
   /** '03/11' */
   page: string;
+  /** 맞히기에서 보기를 고른 시각(t 기준). 고르기 전엔 null */
+  answeredAt: number | null;
   /** 맞히기에서 보기를 골랐다 */
   onAnswer: () => void;
   /** 공유 카드 아래 버튼들 */
@@ -93,32 +85,24 @@ const CROWD = [
   { type: 'GOOSE', x: 64, w: 14, h: 12 },
 ];
 
-function Guess({ t, data, page, onAnswer }: SceneProps) {
+function Guess({ t, data, page, answeredAt, onAnswer }: SceneProps) {
   const msg = useTranslations('Recap');
   const cmd = './guess.sh';
-  const [pick, setPick] = useState<{ value: number; at: number } | null>(null);
+  const [pick, setPick] = useState<number | null>(null);
   const ready = t > typed(cmd);
 
   const choose = (value: number) => {
-    setPick({ value, at: t });
+    setPick(value);
     onAnswer();
   };
-  const chooseRef = useRef(choose);
-  chooseRef.current = choose;
+  useHotkey((e) => {
+    if (!ready || pick !== null) return;
+    const value = data.guesses[Number(e.key) - 1];
+    if (value !== undefined) choose(value);
+  });
 
-  useEffect(() => {
-    if (!ready || pick) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (isTyping(e)) return;
-      const value = data.guesses[Number(e.key) - 1];
-      if (value !== undefined) chooseRef.current(value);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [ready, pick, data.guesses]);
-
-  const p = pick ? clamp01((t - pick.at) / 900) : 0;
-  const won = pick?.value === data.total;
+  const p = answeredAt === null ? 0 : clamp01((t - answeredAt) / 900);
+  const won = pick === data.total;
 
   return (
     <Frame
@@ -127,35 +111,37 @@ function Guess({ t, data, page, onAnswer }: SceneProps) {
       user={data.username}
       page={page}
       draw={(g, s) => {
-        if (pick) g.number(fmt(Math.round(data.total * easeOut(p))), 48, 2.3, won ? '#7dff9b' : '#fcfd9c');
+        if (pick !== null)
+          g.number(addNumberComma(Math.round(data.total * easeOut(p))), 48, 2.3, won ? '#7dff9b' : '#fcfd9c');
         CROWD.forEach(({ type, x, w, h }, i) => {
-          const hop = pick ? Math.max(0, Math.sin(s * 9 + i)) * 5 : Math.max(0, Math.sin(s * 1.4 + i * 2) - 0.9) * 20;
+          const hop =
+            pick !== null ? Math.max(0, Math.sin(s * 9 + i)) * 5 : Math.max(0, Math.sin(s * 1.4 + i * 2) - 0.9) * 20;
           g.pet(type, x, 118 - hop, w, h);
         });
         g.text('"\'^"\'"^\'"^"\'"^\'"\'^"\'"^\'"^"\'"^\'"', 0, 121, 4.2, '#2f8f4b');
       }}
     >
       <pre className={C.head}>{msg('guess.question')}</pre>
-      {!pick && (
+      {pick === null && (
         <div className="mt-[0.7em] grid justify-items-start gap-[0.35em]">
           {data.guesses.map((value, i) => (
             <button
               key={value}
               type="button"
               className={TEXT_BTN}
-              aria-label={msg('guess.option', { count: fmt(value) })}
+              aria-label={msg('guess.option', { count: addNumberComma(value) })}
               onClick={() => choose(value)}
             >
-              {asciiBox(`[${i + 1}]  ${msg('guess.option', { count: fmt(value).padStart(7) })}`)}
+              {asciiBox(`[${i + 1}]  ${msg('guess.option', { count: addNumberComma(value).padStart(7) })}`)}
             </button>
           ))}
         </div>
       )}
-      {pick && (
+      {pick !== null && (
         <pre className={won ? C.grn : C.red}>
           {won
             ? `✔ exit 0: ${msg('guess.right')}`
-            : `✘ exit 1: ${msg(pick.value < data.total ? 'guess.low' : 'guess.high', { count: fmt(pick.value) })}`}
+            : `✘ exit 1: ${msg(pick < data.total ? 'guess.low' : 'guess.high', { count: addNumberComma(pick) })}`}
         </pre>
       )}
       {p >= 1 && <pre className={C.dim}>avg {data.perDay.toFixed(1)} contributions / day</pre>}
@@ -188,17 +174,19 @@ function Diff({ t, data, page }: SceneProps) {
       }}
     >
       <pre className={C.dim}>
-        @@ -{fmt(data.lastYear)} +{fmt(data.total)} @@
+        @@ -{addNumberComma(data.lastYear)} +{addNumberComma(data.total)} @@
       </pre>
       <pre className={C.red}>
-        - {data.year - 1} {fmt(Math.round(data.lastYear * e)).padStart(7)} contributions
+        - {data.year - 1} {addNumberComma(Math.round(data.lastYear * e)).padStart(7)} contributions
       </pre>
       <pre className={C.grn}>
-        + {data.year} {fmt(Math.round(data.total * e)).padStart(7)} contributions
+        + {data.year} {addNumberComma(Math.round(data.total * e)).padStart(7)} contributions
       </pre>
       {p >= 1 && (
         <pre className={C.head}>
-          {msg(more > 0 ? 'diff.more' : more < 0 ? 'diff.less' : 'diff.same', { count: fmt(Math.abs(more)) })}
+          {msg(more > 0 ? 'diff.more' : more < 0 ? 'diff.less' : 'diff.same', {
+            count: addNumberComma(Math.abs(more)),
+          })}
         </pre>
       )}
     </Frame>
@@ -234,7 +222,7 @@ function Year({ t, data, page }: SceneProps) {
       page={page}
       draw={(g) => {
         if (t < typed(cmd)) return;
-        g.number(`+${fmt(sum)}`, 35, 2, '#fcfd9c');
+        g.number(`+${addNumberComma(sum)}`, 35, 2, '#fcfd9c');
         const x = p * (HILL_COLS - 1);
         tops.forEach((top, i) => {
           for (let r = 0; r < top; r++) {
@@ -254,7 +242,7 @@ function Year({ t, data, page }: SceneProps) {
           g.text(best === 0 ? '##>' : '<##', best === 0 ? fx + 2 : fx - 6, fy - 5, 4, '#ff6b6b');
         }
         g.text(label(utc(data.year, shownMonth + 1, 1), { month: 'short' }), 4, 126.4, 3.6, '#fff');
-        g.text(`${fmt(data.months[shownMonth])} contributions`.padStart(20), 34, 126.4, 3.6, '#8b8b90');
+        g.text(`${addNumberComma(data.months[shownMonth])} contributions`.padStart(20), 34, 126.4, 3.6, '#8b8b90');
       }}
     >
       <pre className={C.head}>
@@ -287,7 +275,7 @@ function Busiest({ t, data, page }: SceneProps) {
       page={page}
       draw={(g) => {
         if (a < 0) return;
-        g.number(fmt(shown), 42, 2.6, '#fcfd9c');
+        g.number(addNumberComma(shown), 42, 2.6, '#fcfd9c');
         for (let i = 0; i < blocks; i++) {
           const q = (a - i * 110) / 420;
           if (q < 0) break;
@@ -307,7 +295,7 @@ function Busiest({ t, data, page }: SceneProps) {
         })}
       </pre>
       <pre className={C.dim}>
-        {fmt(shown)}/{fmt(count)} contributions
+        {addNumberComma(shown)}/{addNumberComma(count)} contributions
       </pre>
     </Frame>
   );
@@ -590,11 +578,17 @@ function Whoami({ t, data, page }: SceneProps) {
 
 const LAWN_COLORS = ['#2c2c31', '#23683a', '#3fae5e', '#7dff9b', '#fcfd9c'];
 
+/** 공유 카드 등장이 다 끝나 그림이 더 바뀌지 않는 시각(잔디 366칸 × 4ms + 900ms 이후) */
+export const SHARE_CARD_SETTLED_MS = 2400;
+
 function ShareCard({ t, data, actions }: SceneProps) {
   const msg = useTranslations('Recap');
   const more = data.total - data.lastYear;
   const rows: [string, string][] = [
-    ['contrib', `${fmt(data.total)}  (${more >= 0 ? '+' : '-'}${fmt(Math.abs(more))} vs ${data.year - 1})`],
+    [
+      'contrib',
+      `${addNumberComma(data.total)}  (${more >= 0 ? '+' : '-'}${addNumberComma(Math.abs(more))} vs ${data.year - 1})`,
+    ],
     ['streak', `${data.streak?.days ?? 0} days`],
     ['pets', `+${data.newPetCount} new`],
   ];

@@ -2,10 +2,11 @@
 
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { cn } from '@gitanimals/ui-tailwind';
+import { useReducedMotion } from 'framer-motion';
 
 import { getScenes, type Recap } from './data';
-import { d2coding, isTyping } from './parts';
-import { SCENES } from './scenes';
+import { d2coding, useHotkey } from './parts';
+import { SCENES, SHARE_CARD_SETTLED_MS } from './scenes';
 
 const FRAME_MS = 33;
 const HOLD_MS = 250;
@@ -53,7 +54,7 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
   const [t, setT] = useState(0);
   const [paused, setPaused] = useState(false);
   const [answeredAt, setAnsweredAt] = useState<number | null>(null);
-  const [calm, setCalm] = useState(false);
+  const calm = !!useReducedMotion();
   const pressedAt = useRef(0);
 
   const id = scenes[at];
@@ -71,13 +72,12 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
     [scenes.length],
   );
 
-  useEffect(() => {
-    setCalm(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
+  // 마지막 카드는 다 나오면 그대로 머무니 같은 그림을 계속 다시 그리지 않는다
+  const settled = id === 'share_card' && t >= SHARE_CARD_SETTLED_MS;
 
   // 장면 시계. 움직임 줄이기면 돌리지 않고 다 나온 화면을 바로 보여 주며, 넘기는 건 사용자가 한다.
   useEffect(() => {
-    if (paused || calm) return;
+    if (paused || calm || settled) return;
     let last = performance.now();
     let raf = requestAnimationFrame(function tick(now) {
       raf = requestAnimationFrame(tick);
@@ -88,26 +88,21 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
       setT((prev) => prev + passed);
     });
     return () => cancelAnimationFrame(raf);
-  }, [paused, calm]);
+  }, [paused, calm, settled]);
 
   useEffect(() => {
     if (!calm && t >= end) go(at + 1);
   }, [calm, t, end, at, go]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (isTyping(e)) return;
-      if (e.key === 'ArrowLeft') go(at - 1);
-      if (e.key === 'ArrowRight') go(at + 1);
-      // 버튼에 초점이 있으면 스페이스는 그 버튼을 누르는 키다
-      if (e.key === ' ' && !(e.target instanceof HTMLElement && e.target.closest('button, a'))) {
-        e.preventDefault();
-        setPaused((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [at, go]);
+  useHotkey((e) => {
+    if (e.key === 'ArrowLeft') go(at - 1);
+    if (e.key === 'ArrowRight') go(at + 1);
+    // 버튼에 초점이 있으면 스페이스는 그 버튼을 누르는 키다
+    if (e.key === ' ' && !(e.target instanceof HTMLElement && e.target.closest('button, a'))) {
+      e.preventDefault();
+      setPaused((prev) => !prev);
+    }
+  });
 
   const press = () => {
     pressedAt.current = performance.now();
@@ -133,8 +128,8 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
     />
   );
 
-  // 움직임 줄이기면 시계가 서 있으니, 맞히기에서 고른 뒤엔 시각을 한 번 더 건너뛰어 결과까지 다 보여 준다
-  const sceneTime = calm ? (answeredAt === null ? 1e7 : 2e7) : t;
+  // 움직임 줄이기면 시계가 서 있으니(t = 0), 다 나온 뒤의 시각을 넘겨 끝 화면을 보여 준다
+  const sceneTime = calm ? 1e7 : t;
   const page = `${String(at + 1).padStart(2, '0')}/${String(scenes.length).padStart(2, '0')}`;
 
   return (
@@ -182,6 +177,7 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
           t={sceneTime}
           data={data}
           page={page}
+          answeredAt={answeredAt}
           onAnswer={() => setAnsweredAt(t)}
           actions={renderActions(() => go(0))}
         />
@@ -192,7 +188,7 @@ export function Player({ data, renderActions }: { data: Recap; renderActions: (r
             <div
               className="h-full bg-[#7dff9b]"
               style={{
-                width: `${i < at || (end === Infinity && id === 'share_card') ? 100 : i > at ? 0 : Math.min(100, (t / end) * 100)}%`,
+                width: `${i < at || id === 'share_card' ? 100 : i > at ? 0 : Math.min(100, (t / end) * 100)}%`,
               }}
             />
           </div>
